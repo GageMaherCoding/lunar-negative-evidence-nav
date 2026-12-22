@@ -59,3 +59,33 @@ registration-sanitize: | build
 	./build/registration_test_san
 
 check: build/retrieve_repeat
+
+LANDMARKS = src/landmarks.cpp include/lunar/landmarks.hpp
+RANK_SOURCES = src/scoring.cpp src/registration.cpp src/pgm.cpp src/repeat_data.cpp src/landmarks.cpp src/rank_repeat.cpp
+.PHONY: landmark-test landmark-sanitize rank-repeat
+all: build/rank_repeat build/landmarks_test
+build/landmarks_test: tests/landmarks_test.cpp $(LANDMARKS) $(CORE) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/scoring.cpp src/landmarks.cpp tests/landmarks_test.cpp -o $@
+
+build/rank_repeat: $(RANK_SOURCES) $(CORE) $(REGISTRATION) $(REPEAT_DATA) $(LANDMARKS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(RANK_SOURCES) -o $@
+
+rank-repeat: build/rank_repeat
+	./build/rank_repeat data build/repeat
+
+landmark-test: build/landmarks_test
+	./build/landmarks_test
+
+landmark-sanitize: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer src/scoring.cpp src/landmarks.cpp tests/landmarks_test.cpp -o build/landmarks_test_san
+	./build/landmarks_test_san
+
+test: landmark-test
+sanitize: landmark-sanitize
+check: build/rank_repeat
+
+.PHONY: repeat-check
+repeat-check: retrieval rank-repeat
+	python3 scripts/validate_repeat.py data build/repeat
+	python3 scripts/summarize_retrieval.py build/repeat/retrieval.csv build/repeat/retrieval-summary.json
+	python3 scripts/summarize_rankings.py build/repeat build/repeat/ranking-summary.json

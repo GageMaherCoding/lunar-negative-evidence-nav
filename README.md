@@ -67,6 +67,27 @@ Low exposure and reversed visibility produce worse calibration; the method
 should not be considered validated. These are generated scenes and a single
 seed, not empirical evidence of lunar navigation performance.
 
+## Milestones 1–2: real repeat-pass images
+
+Implemented four C++ image-similarity methods and rank fusion on 128
+real LROC map-registered windows, with complete near-correct shortlist recall.
+On opposite-sun Apollo 17 tile 22, unsigned gradient alignment was correct
+within 4 pixels on 30/32 windows versus 5/32 for ordinary intensity NCC.
+
+The C++ detectability calibration uses 456 unique development-pass label
+observations; it improves the separate-site Brier score from 0.1811 (size)
+to 0.1744 (size+incidence). The missed-evidence ranker, however, did **not**
+beat its positive-only ablation or the strongest image baseline. See
+[retrieval](docs/retrieval-results.md), [ranking](docs/ranking-results.md),
+and the [frozen protocol](docs/real-imagery-protocol.md). These are translation-
+only repeat-image results, not flight navigation. All following changes to
+the method must treat these inspected tiles as development data.
+
+```sh
+../lunar-crater-illumination/.venv/bin/python scripts/export_repeat_pairs.py ../lunar-crater-illumination data
+make repeat-check
+```
+
 ## Work ahead
 
 1. Reproduce orbital map registration on repeat lunar observations. Freeze

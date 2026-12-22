@@ -1,0 +1,4 @@
+model,intercept,size_coefficient,incidence_cosine_coefficient,training_samples,training_passes,unmatched_detections,clutter_per_pixel
+constant,-0.300486344698,0,0,456,5,66,0.000202941894531
+size,0.143063527939,1.77701596142,0,456,5,66,0.000202941894531
+size_and_incidence,2.14145319969,1.84531900722,-2.81356887376,456,5,66,0.000202941894531
