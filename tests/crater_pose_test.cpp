@@ -24,6 +24,9 @@ void tests(){
     const lunar::SimilarityPose truth{128,128,15,1};
     const auto camera=lunar::camera_circles(detections,truth,96);
     require(camera.size()==3,"camera clipping wrong");
+    const auto calibration=lunar::calibrate_at_known_pose(catalog,camera,truth,96);
+    require(calibration.samples.size()==4&&calibration.unmatched_observations==0,"known-pose calibration count wrong");
+    require(std::count_if(calibration.samples.begin(),calibration.samples.end(),[](const auto& s){return s.sample.detected;})==3,"calibration matching differs");
     const auto candidates=lunar::crater_pose_candidates(catalog,camera,models,.0005,96);
     require(!candidates.empty(),"no generated pose");
     const auto best=std::max_element(candidates.begin(),candidates.end(),[](const auto& a,const auto& b){return a.scores[0]<b.scores[0];});

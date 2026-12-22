@@ -8,6 +8,7 @@
 #include <set>
 #include <stdexcept>
 #include <tuple>
+#include <utility>
 
 namespace lunar {
 namespace {
@@ -105,14 +106,13 @@ struct Edge {
     std::size_t cat,obs;
     double residual;
 };
-CraterPoseCandidate score(const SimilarityPose& pose,const std::vector<CatalogCircle>& catalog,
-                          std::span<const CraterCircle> observations,double clutter,int size) {
-    const double a=pose.roll_deg*pi/180,co=std::cos(a),si=std::sin(a);
-    std::vector<Projected> projected;
-    for(std::size_t i=0;i<catalog.size();++i) {
-        const auto p=project(catalog[i].geometry,pose,co,si);
-        if(fully_visible(p,size))projected.push_back({p,i});
-    }
+struct CircleMatches {
+    std::vector<bool> used_catalog;
+    std::vector<double> residual;
+    std::size_t matched;
+    double match_residual;
+};
+CircleMatches match_circles(std::span<const Projected> projected,std::span<const CraterCircle> observations) {
     std::vector<Edge> edges;
     for(std::size_t i=0;i<projected.size();++i) for(std::size_t j=0;j<observations.size();++j) {
         const auto& p=projected[i].geometry;const auto& q=observations[j];
@@ -124,15 +124,30 @@ CraterPoseCandidate score(const SimilarityPose& pose,const std::vector<CatalogCi
     std::stable_sort(edges.begin(),edges.end(),[](const Edge& l,const Edge& r){return l.residual<r.residual;});
     std::vector<bool> used_catalog(projected.size()),used_obs(observations.size());
     std::vector<double> residual(projected.size());
-    CraterPoseCandidate result{pose,projected.size(),0,{}};
+    std::size_t matched=0;
     double match_residual=0;
     for(const auto& e:edges) {
         if(used_catalog[e.cat]||used_obs[e.obs])continue;
         used_catalog[e.cat]=used_obs[e.obs]=true;
         residual[e.cat]=e.residual;
         match_residual+=e.residual;
-        ++result.matched;
+        ++matched;
     }
+    return {std::move(used_catalog),std::move(residual),matched,match_residual};
+}
+CraterPoseCandidate score(const SimilarityPose& pose,const std::vector<CatalogCircle>& catalog,
+                          std::span<const CraterCircle> observations,double clutter,int size) {
+    const double a=pose.roll_deg*pi/180,co=std::cos(a),si=std::sin(a);
+    std::vector<Projected> projected;
+    for(std::size_t i=0;i<catalog.size();++i) {
+        const auto p=project(catalog[i].geometry,pose,co,si);
+        if(fully_visible(p,size))projected.push_back({p,i});
+    }
+    const auto matches=match_circles(projected,observations);
+    const auto& used_catalog=matches.used_catalog;
+    const auto& residual=matches.residual;
+    const double match_residual=matches.match_residual;
+    CraterPoseCandidate result{pose,projected.size(),matches.matched,{}};
     if(result.matched<2)return result;
     // The fractional term breaks ties without ever overriding one more match.
     result.scores[0]=static_cast<double>(result.matched)+.5/(1+match_residual);
@@ -191,6 +206,29 @@ std::vector<CraterPoseCandidate> crater_pose_candidates(
     for(const auto& key:grid) {
         auto candidate=score(decode(key),catalog,observed,clutter,size);
         if(candidate.matched>=2) result.push_back(candidate);
+    }
+    return result;
+}
+
+FrameCalibration calibrate_at_known_pose(std::span<const CatalogEntry> labels,
+                                         std::span<const CraterCircle> observed,
+                                         const SimilarityPose& truth,int size) {
+    if(!valid_camera(truth,size))throw std::invalid_argument("invalid known pose");
+    for(const auto& q:observed)
+        if(!valid_circle(q)||!fully_visible(q,size))throw std::invalid_argument("invalid observation");
+    const double a=truth.roll_deg*pi/180,co=std::cos(a),si=std::sin(a);
+    std::vector<Projected> projected;
+    for(std::size_t i=0;i<labels.size();++i) {
+        const auto c=circle(labels[i].box);
+        if(!valid_circle(c))throw std::invalid_argument("invalid catalog geometry");
+        const auto p=project(c,truth,co,si);
+        if(fully_visible(p,size))projected.push_back({p,i});
+    }
+    const auto matches=match_circles(projected,observed);
+    FrameCalibration result{{},observed.size()-matches.matched};
+    for(std::size_t i=0;i<projected.size();++i) {
+        const auto& entry=labels[projected[i].catalog_index];
+        result.samples.push_back({entry.id,{diameter(entry.box),entry.incidence_deg,matches.used_catalog[i]}});
     }
     return result;
 }

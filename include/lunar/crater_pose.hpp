@@ -34,6 +34,20 @@ struct CraterPoseCandidate {
     std::span<const CatalogEntry> catalog,std::span<const CraterCircle> observed,
     const std::array<DetectionModel,3>& models,double clutter_per_map_pixel,int size);
 
+// Training/evaluation labels only: this function requires a known camera
+// pose, and must never be called to choose a navigation hypothesis.
+struct ProjectedCalibrationSample {
+    int label_id;
+    CalibrationSample sample;
+};
+struct FrameCalibration {
+    std::vector<ProjectedCalibrationSample> samples;
+    std::size_t unmatched_observations{};
+};
+[[nodiscard]] FrameCalibration calibrate_at_known_pose(
+    std::span<const CatalogEntry> catalog,std::span<const CraterCircle> observed,
+    const SimilarityPose& truth,int size);
+
 // Exact lower-tail count probability for independent Bernoulli trials.
 [[nodiscard]] double detection_count_lower_tail(std::span<const double> probabilities,std::size_t matched);
 struct CountConsistency {double nominal_tail;double latent_tail;};

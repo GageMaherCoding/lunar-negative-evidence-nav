@@ -40,3 +40,11 @@ out of 32 without losing more than one King success. No tuning after
 results. Camera frames are synthetic warps of real images and the
 test uses already inspected geography, so this is a pilot transfer
 study, not a calibrated flight system.
+
+## Posthoc diagnostic (added after primary results)
+
+The frozen calibration results improve Brier scores but worsen full
+pose ranking. As a diagnostic only, swap the old/new learned p models
+and the old/new clutter densities independently. This 2x2 comparison
+uses the same evaluated test frames and unchanged ranking; it is not
+a new validation set and does not select production parameters.

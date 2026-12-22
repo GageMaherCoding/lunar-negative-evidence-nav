@@ -1,0 +1,661 @@
+{
+  "calibration": {
+    "train_development": {
+      "label_frame_observations": 156,
+      "detected": 91,
+      "frames_with_visible_labels": 12,
+      "models": {
+        "old_constant": {
+          "brier": 0.26798630347806524,
+          "log_loss": 0.7294320068271349
+        },
+        "old_size": {
+          "brier": 0.2436170980230427,
+          "log_loss": 0.6770201429114193
+        },
+        "old_conditioned": {
+          "brier": 0.23107523088821227,
+          "log_loss": 0.6516566351434837
+        },
+        "new_constant": {
+          "brier": 0.24305555555555555,
+          "log_loss": 0.6791932659915256
+        },
+        "new_size": {
+          "brier": 0.22774434171054686,
+          "log_loss": 0.6420222086520897
+        },
+        "new_conditioned": {
+          "brier": 0.220101512031686,
+          "log_loss": 0.6265160097670518
+        }
+      }
+    },
+    "test_development": {
+      "label_frame_observations": 240,
+      "detected": 144,
+      "frames_with_visible_labels": 12,
+      "models": {
+        "old_constant": {
+          "brier": 0.27047168359503193,
+          "log_loss": 0.7344401125721134
+        },
+        "old_size": {
+          "brier": 0.2634738388298124,
+          "log_loss": 0.7259386776128112
+        },
+        "old_conditioned": {
+          "brier": 0.23760855318070245,
+          "log_loss": 0.6677896069088066
+        },
+        "new_constant": {
+          "brier": 0.2402777777777889,
+          "log_loss": 0.673585395381195
+        },
+        "new_size": {
+          "brier": 0.23141304275922936,
+          "log_loss": 0.6542828014382154
+        },
+        "new_conditioned": {
+          "brier": 0.21605450826874745,
+          "log_loss": 0.6222170773844531
+        }
+      }
+    },
+    "test_transfer": {
+      "label_frame_observations": 232,
+      "detected": 120,
+      "frames_with_visible_labels": 8,
+      "models": {
+        "old_constant": {
+          "brier": 0.25813048577285264,
+          "log_loss": 0.7095722771487725
+        },
+        "old_size": {
+          "brier": 0.22933536148925987,
+          "log_loss": 0.6474798590842823
+        },
+        "old_conditioned": {
+          "brier": 0.21265476987051796,
+          "log_loss": 0.6108880306737838
+        },
+        "new_constant": {
+          "brier": 0.25407088122600957,
+          "log_loss": 0.7014313735842164
+        },
+        "new_size": {
+          "brier": 0.20753465525132048,
+          "log_loss": 0.6047798224614992
+        },
+        "new_conditioned": {
+          "brier": 0.19874992347117987,
+          "log_loss": 0.5864204646296242
+        }
+      }
+    }
+  },
+  "primary": {
+    "controlled": {
+      "whole_tile": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        }
+      },
+      "frame": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        }
+      }
+    },
+    "controlled_same_sun": {
+      "whole_tile": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        }
+      },
+      "frame": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        }
+      }
+    },
+    "controlled_tile59": {
+      "whole_tile": {
+        "image": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        }
+      },
+      "frame": {
+        "image": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        }
+      }
+    },
+    "controlled_king": {
+      "whole_tile": {
+        "image": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        }
+      },
+      "frame": {
+        "image": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        }
+      }
+    },
+    "all": {
+      "whole_tile": {
+        "image": {
+          "cases": 32,
+          "joint_success": 25,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        }
+      },
+      "frame": {
+        "image": {
+          "cases": 32,
+          "joint_success": 25,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 32,
+          "joint_success": 15,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 32,
+          "joint_success": 15,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        }
+      }
+    }
+  },
+  "posthoc": {
+    "controlled": {
+      "old_p_frame_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 6,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 5,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        }
+      },
+      "frame_p_old_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 1
+        }
+      }
+    },
+    "controlled_same_sun": {
+      "old_p_frame_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 6,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 5,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        }
+      },
+      "frame_p_old_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 1
+        }
+      }
+    },
+    "controlled_tile59": {
+      "old_p_frame_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        }
+      },
+      "frame_p_old_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 4,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "vetoes": 0
+        }
+      }
+    },
+    "controlled_king": {
+      "old_p_frame_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        }
+      },
+      "frame_p_old_clutter": {
+        "image": {
+          "cases": 8,
+          "joint_success": 7,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "vetoes": 0
+        }
+      }
+    },
+    "all": {
+      "old_p_frame_clutter": {
+        "image": {
+          "cases": 32,
+          "joint_success": 25,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 32,
+          "joint_success": 20,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 32,
+          "joint_success": 18,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        }
+      },
+      "frame_p_old_clutter": {
+        "image": {
+          "cases": 32,
+          "joint_success": 25,
+          "vetoes": 0
+        },
+        "positive_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "all_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "latent_fallback": {
+          "cases": 32,
+          "joint_success": 22,
+          "vetoes": 0
+        },
+        "nominal_veto": {
+          "cases": 32,
+          "joint_success": 24,
+          "vetoes": 2
+        }
+      }
+    }
+  }
+}

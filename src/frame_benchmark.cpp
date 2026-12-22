@@ -1,6 +1,7 @@
 #include "lunar/crater_pose.hpp"
 #include "lunar/synthetic.hpp"
 #include "repeat_calibration.hpp"
+#include "frame_case_io.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -34,22 +35,7 @@ void write_camera(const std::filesystem::path& path,const lunar::Image& img) {
     }
     if(!out)throw std::runtime_error("failed camera raster export");
 }
-std::vector<lunar::CraterCircle> read_circles(const std::filesystem::path& path) {
-    std::ifstream in(path);
-    if(!in)throw std::runtime_error("missing detector output: "+path.string());
-    std::vector<lunar::CraterCircle> circles;
-    std::string line;
-    while(std::getline(in,line)) {
-        std::istringstream row(line);
-        lunar::CraterCircle c;
-        std::string extra;
-        if(!(row>>c.x>>c.y>>c.diameter) || row>>extra)
-            throw std::runtime_error("invalid camera detector rows");
-        circles.push_back(c);
-    }
-    if(in.bad())throw std::runtime_error("failed reading camera detector rows");
-    return circles;
-}
+using lunar::experiment::read_circles;
 const lunar::CraterPoseCandidate& best(const std::vector<lunar::CraterPoseCandidate>& candidates,std::size_t method) {
     return *std::max_element(candidates.begin(),candidates.end(),[&](const auto& a,const auto& b){return a.scores[method]<b.scores[method];});
 }
@@ -86,8 +72,7 @@ void evaluate(const Pair& pair,char side,const Fitted& fitted,const std::filesys
     const auto& map=side=='a'?pair.b:pair.a;
     std::mt19937_64 rng(seed);
     for(int trial=0;trial<trials;++trial) {
-        const lunar::SimilarityPose truth{80+96*lunar::synthetic::unit(rng),80+96*lunar::synthetic::unit(rng),
-                                         -27+54*lunar::synthetic::unit(rng),.8+.4*lunar::synthetic::unit(rng)};
+        const auto truth=lunar::experiment::sample_pose(rng);
         const auto frame=lunar::render_query(query.image,truth,size);
         const std::string name=pair.spec.name+"_"+side+"_"+std::to_string(trial);
         if(exporting) {

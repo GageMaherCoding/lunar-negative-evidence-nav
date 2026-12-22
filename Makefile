@@ -261,7 +261,7 @@ hybrid-inspector: pose-check hybrid-check
 
 FRAME_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/frame_benchmark.cpp
 .PHONY: frame-export frame-evaluate
-build/frame_benchmark: $(FRAME_SOURCES) $(CRATER_POSE_DEPS) | build
+build/frame_benchmark: $(FRAME_SOURCES) $(CRATER_POSE_DEPS) src/frame_case_io.hpp | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FRAME_SOURCES) -o $@
 
 all: build/frame_benchmark
@@ -329,3 +329,28 @@ full-inspector: | build
 	mkdir -p build/repeat
 	python3 scripts/build_pose_inspector.py data results docs/pose-inspector-template.html build/repeat/full-inspector.html --hybrid-results results --frame-results results --scale-resized results/native-scale/resized --scale-native results/native-scale/native
 	node scripts/test_pose_inspector.mjs build/repeat/full-inspector.html
+
+FRAME_CALIBRATION_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/frame_calibration.cpp
+.PHONY: frame-calibration
+all: build/frame_calibration
+check: build/frame_calibration
+build/frame_calibration: $(FRAME_CALIBRATION_SOURCES) $(CRATER_POSE_DEPS) src/frame_case_io.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FRAME_CALIBRATION_SOURCES) -o $@
+frame-calibration: build/frame_calibration
+	./build/frame_calibration data build/frames build/calibrated-frames
+
+.PHONY: frame-calibration-replay frame-calibration-data-sanitize
+frame-calibration-replay: frame-export build/frame_calibration
+	python3 scripts/infer_frame_detections.py build/frames --replay results/frame-observations.csv
+	./build/frame_benchmark data build/calibrated-frames export 20270129
+	python3 scripts/infer_frame_detections.py build/calibrated-frames --replay results/frame-calibration/frame-observations.csv
+	cp results/frame-calibration/frame-observations.csv results/frame-calibration/frame-detector-provenance.json build/calibrated-frames/
+	./build/frame_calibration data build/frames build/calibrated-frames
+	python3 scripts/summarize_frame_calibration.py build/calibrated-frames build/calibrated-frames/frame-calibration-summary.json
+	for kind in labels models cases factorial; do cmp results/frame-calibration/frame-calibration-$$kind.csv build/calibrated-frames/frame-calibration-$$kind.csv || exit 1; done
+	cmp results/frame-calibration/frame-calibration-summary.json build/calibrated-frames/frame-calibration-summary.json
+
+frame-calibration-data-sanitize: frame-calibration-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FRAME_CALIBRATION_SOURCES) -o build/frame_calibration_san
+	./build/frame_calibration_san data build/frames build/calibrated-frames
+	for kind in labels models cases factorial; do cmp results/frame-calibration/frame-calibration-$$kind.csv build/calibrated-frames/frame-calibration-$$kind.csv || exit 1; done

@@ -193,23 +193,39 @@ make full-inspector
 open build/repeat/full-inspector.html  # macOS
 ```
 
+## Milestone 9: calibration on real detector outputs
+
+Fitting detectability on actually inferred frame detections improves
+conditioned Brier scores on new pose draws from 0.2376 to 0.2161 on
+Apollo and 0.2127 to 0.1987 on King. But all-observation localization
+loses seven joint successes (22/32 to 15/32) relative to conditioned
+positive-only, despite identical proposals and associations. The
+probabilistic model needs more than better marginal calibration to
+solve the association and catalog mismatch. See
+[protocol](docs/frame-calibration-protocol.md) and
+[results](docs/frame-calibration-results.md).
+
 ## Work ahead
 
-1. Reproduce orbital map registration on repeat lunar observations. Freeze
-   geographic development and external evaluation splits before tuning.
-2. Use a measured crater catalog, camera model and elevation model to project
-   landmarks. Retain several candidates with SIFT/ORB and learned matchers.
-3. Fit a detector reliability model on labeled, repeat-pass scenes. Evaluate
-   calibration on withheld sites and illumination, and explicitly test unseen
-   sensor degradation. Independent detections and complete catalogs are
-   assumptions to audit, not guarantees.
-4. Compare positive-only, constant missed-detection and conditioned missed-
-   detection scoring with identical candidates. Report localization error,
-   confident false localization at matched coverage, Brier score, latency and
-   calibration. Target a 25% relative reduction in wrong localizations at
-   matched availability; this is a research target, not an existing result.
-5. Extend to calibrated 3D pose and inertial fusion only after evidence supports
-   the approach. Test with independent simulated descent sequences.
+1. Acquire new LROC maps from previously unseen sites, with complete
+   coverage, matched detector-scale labels and frozen site-level splits.
+   The four existing tiles are no longer suitable for a new held-out
+   geographic claim. Reproduction and source product hashes are in
+   the results directory.
+2. Evaluate actual camera detector inputs at appropriate ground sampling
+   distance and compare against stronger geometric feature matchers
+   (SIFT/ORB, calibrated 2D-3D correspondence), not just our fixed grid.
+   Calibrate probabilities and clutter on separate camera training data.
+3. Investigate association uncertainty, spatially varying clutter,
+   censored catalog entries and shared reliability. Test whether a
+   calibrated missing-landmark veto can reduce false confident
+   localization at matched availability on external sites.
+4. Build calibrated camera projection using a lunar DEM, then evaluate
+   full 6-DoF pose and inertial fusion in independent simulated descent
+   sequences. Do not describe current planar estimates as flight pose.
+5. Benchmark compiler/runtime performance, memory and uncertainty under
+   unseen sensor faults. A validated negative-evidence contribution,
+   rather than simply more code, is the research objective.
 
 Prior work:
 - [JPL Terrain Relative Navigation](https://robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-2020-rover/terrain-relative-navigation/)
