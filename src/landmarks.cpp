@@ -192,7 +192,9 @@ EvidenceTerms landmark_evidence(std::span<const CatalogEntry> catalog,
                                  std::span<const Detection> detections,
                                  std::span<const Association> associations,
                                  const DetectionModel& model,double clutter_per_pixel,
-                                 bool reverse_incidence) {
+                                 bool reverse_incidence,double frame_reliability) {
+    if(!std::isfinite(frame_reliability) || frame_reliability<=0 || frame_reliability>1)
+        throw std::invalid_argument("frame reliability must be in (0,1]");
     if(!std::isfinite(clutter_per_pixel) || clutter_per_pixel<=0)
         throw std::invalid_argument("clutter intensity must be positive");
     std::vector<bool> used_c(catalog.size(),false),used_d(detections.size(),false);
@@ -207,7 +209,7 @@ EvidenceTerms landmark_evidence(std::span<const CatalogEntry> catalog,
         const auto& landmark=catalog[match.catalog_index];
         const auto& observation=detections[match.detection_index];
         const double d=diameter(landmark.box);
-        const double p=model.predict(d,reverse_incidence?180-landmark.incidence_deg:landmark.incidence_deg).value();
+        const double p=Probability(frame_reliability*model.predict(d,reverse_incidence?180-landmark.incidence_deg:landmark.incidence_deg).value()).value();
         const double sigma=std::max(2.0,0.2*d);
         const double dx=((landmark.box.x1+landmark.box.x2)-(observation.box.x1+observation.box.x2))/2;
         const double dy=((landmark.box.y1+landmark.box.y2)-(observation.box.y1+observation.box.y2))/2;
@@ -217,7 +219,7 @@ EvidenceTerms landmark_evidence(std::span<const CatalogEntry> catalog,
     }
     for(std::size_t i=0;i<catalog.size();++i) if(!used_c[i]) {
         const auto& entry=catalog[i];
-        const double p=model.predict(diameter(entry.box),reverse_incidence?180-entry.incidence_deg:entry.incidence_deg).value();
+        const double p=Probability(frame_reliability*model.predict(diameter(entry.box),reverse_incidence?180-entry.incidence_deg:entry.incidence_deg).value()).value();
         result.misses+=std::log1p(-p);
     }
     return result;

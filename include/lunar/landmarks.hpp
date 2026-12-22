@@ -57,5 +57,6 @@ struct EvidenceTerms {
                                                 std::span<const Association> associations,
                                                 const DetectionModel& model,
                                                 double clutter_per_pixel,
-                                                bool reverse_incidence=false);
+                                                bool reverse_incidence=false,
+                                                double frame_reliability=1.0);
 }

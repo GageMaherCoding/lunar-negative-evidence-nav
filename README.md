@@ -88,6 +88,24 @@ the method must treat these inspected tiles as development data.
 make repeat-check
 ```
 
+## Milestone 3: reliability-aware negative evidence
+
+Added a shared latent frame reliability model that marginalizes over
+possible common detection degradation. In a new 20,000-trial synthetic
+mixed-exposure condition, it reduced incorrect rankings at 50% matched
+availability from 2,869 to 2,549 (11.15% relative; below the predeclared
+20% goal), with 0.325 percentage-point loss of nominal accuracy. A real-
+imagery diagnostic recovered three Apollo windows versus fixed all-
+observation scoring but did not beat the strongest geometric baseline.
+See [protocol](docs/reliability-protocol.md) and [results](docs/reliability-results.md).
+
+Generate the interactive real-image results and source walkthrough:
+
+```sh
+make inspector
+open build/repeat/inspector.html   # open the generated self-contained file
+```
+
 ## Work ahead
 
 1. Reproduce orbital map registration on repeat lunar observations. Freeze

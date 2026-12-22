@@ -1,4 +1,5 @@
 #include "lunar/scoring.hpp"
+#include "lunar/synthetic.hpp"
 
 #include <algorithm>
 #include <array>
@@ -12,18 +13,13 @@
 
 namespace {
 
-constexpr std::size_t slot_count = 12;
-constexpr std::size_t candidate_count = 4;
+using lunar::synthetic::candidate_count;
+using lunar::synthetic::Candidate;
+using lunar::synthetic::Frame;
+using lunar::synthetic::make_candidates;
+using lunar::synthetic::simulate;
 constexpr std::size_t trials = 10000;
 constexpr double acceptance_threshold = 0.90;
-
-struct Slot {
-    bool has_crater;
-    double visibility;
-};
-
-using Candidate = std::array<Slot, slot_count>;
-using Frame = std::array<bool, slot_count>;
 
 struct Scenario {
     std::string_view name;
@@ -58,62 +54,12 @@ struct Metrics {
     double brier_sum = 0.0;
 };
 
-double unit(std::mt19937_64& rng) {
-    // Explicit mapping for identical random draws across standard libraries.
-    return static_cast<double>(rng() >> 11U) * 0x1.0p-53;
-}
-
-std::array<Candidate, candidate_count> make_candidates(std::mt19937_64& rng) {
-    std::array<Candidate, candidate_count> candidates{};
-    // Shared landmark positions represent ambiguous geometry between map locations.
-    for (std::size_t slot = 0; slot < slot_count; ++slot) {
-        const bool shared = slot < 4;
-        const double common_visibility = unit(rng);
-        for (auto& candidate : candidates) {
-            candidate[slot] = {shared || unit(rng) < 0.55,
-                               shared ? common_visibility : unit(rng)};
-        }
-    }
-    return candidates;
-}
-
-Frame simulate(const Candidate& truth, double exposure, std::mt19937_64& rng) {
-    Frame frame{};
-    for (std::size_t i = 0; i < truth.size(); ++i) {
-        const Slot slot = truth[i];
-        // The observation generator uses a different curve from the scoring model.
-        // Exposure is shared across a frame, but unknown to the scorer.
-        const double p = slot.has_crater
-                             ? 0.04 + exposure * (0.08 + 0.80 * std::pow(slot.visibility, 1.3))
-                             : 0.04;
-        frame[i] = unit(rng) < p;
-    }
-    return frame;
-}
-
-std::vector<lunar::Probability> predictions(const Candidate& candidate,
-                                            const Method& method,
-                                            const Scenario& scenario) {
-    std::vector<lunar::Probability> probabilities;
-    probabilities.reserve(candidate.size());
-    for (Slot slot : candidate) {
-        const double visibility = scenario.reversed_visibility_model
-                                      ? 1.0 - slot.visibility
-                                      : slot.visibility;
-        const double p = !slot.has_crater ? 0.04
-                         : method.condition_on_visibility ? 0.08 + 0.85 * visibility
-                                                          : 0.45;
-        probabilities.emplace_back(p);
-    }
-    return probabilities;
-}
-
 void evaluate(const std::array<Candidate, candidate_count>& candidates,
               const Frame& frame, std::size_t truth, const Method& method,
               const Scenario& scenario, Metrics& metrics) {
     std::array<double, candidate_count> scores{};
     for (std::size_t i = 0; i < scores.size(); ++i) {
-        const auto predicted = predictions(candidates[i], method, scenario);
+        const auto predicted = lunar::synthetic::predictions(candidates[i], method.condition_on_visibility, scenario.reversed_visibility_model);
         scores[i] = lunar::log_score(predicted, frame, method.evidence);
     }
     const auto best_it = std::max_element(scores.begin(), scores.end());

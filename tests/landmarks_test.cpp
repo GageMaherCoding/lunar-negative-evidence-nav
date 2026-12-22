@@ -37,6 +37,10 @@ void tests() {
     require(terms.matched==2 && terms.expected==3 && std::abs(terms.misses-std::log(.5))<1e-12,"missed-landmark term is incorrect");
     const auto replay=landmark_evidence(catalog,detections,matches,constant,0.001,true);
     require(terms.detections==replay.detections && terms.misses==replay.misses,"constant must ignore illumination reversal");
+    const auto degraded=landmark_evidence(catalog,detections,matches,constant,.001,false,.5);
+    require(std::abs(degraded.misses-std::log(.75))<1e-12,"latent reliability must reduce missing penalty");
+    require(std::abs(degraded.detections-terms.detections-2*std::log(.5))<1e-12,"latent reliability must also reduce positive evidence");
+    reject([&]{static_cast<void>(landmark_evidence(catalog,detections,matches,constant,.001,false,0));});
     const std::array<Association,2> duplicate{{{0,0,1},{0,1,.5}}};
     reject([&]{static_cast<void>(landmark_evidence(catalog,detections,duplicate,constant,.001));});
     reject([&]{static_cast<void>(landmark_evidence(catalog,detections,matches,constant,0));});

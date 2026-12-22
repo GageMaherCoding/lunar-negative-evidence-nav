@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar negative-evidence navigation · Experiment inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#10151b;--panel:#1a222c;--edge:#334453;--muted:#9eafbd;--text:#edf3f7;--accent:#75deca;--truth:#ffc86b;--bad:#ff8b87}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0 auto;max-width:1200px;padding:30px;font:15px/1.55 system-ui,sans-serif}h1{font-size:clamp(24px,4vw,38px);line-height:1.1;margin:10px 0}h2{font-size:21px;line-height:1.3;margin:0 0 12px}p{color:var(--muted);margin:8px 0 15px}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.tag{font-size:12px;padding:5px 10px;border:1px solid var(--edge);border-radius:20px;color:var(--muted)}.card{background:var(--panel);border:1px solid var(--edge);padding:20px;margin:16px 0;border-radius:14px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.control{display:flex;flex-direction:column;gap:4px}label{font-size:12px;color:var(--muted)}select{background:#111a22;color:var(--text);border:1px solid #4c5b69;border-radius:6px;padding:8px;font:inherit;width:100%}.views{display:grid;grid-template-columns:1fr 1fr;gap:18px}.view{min-width:0}.view h3{margin:0 0 6px;font-size:16px}.canvas{width:100%;max-height:395px;aspect-ratio:1/1;object-fit:contain;background:#090d11;border:1px solid var(--edge);border-radius:8px;image-rendering:pixelated}canvas{display:block}.small{width:124px;height:124px;image-rendering:pixelated;border:1px solid var(--edge);border-radius:6px} .patches{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.smallLabel{font-size:12px;color:var(--muted);margin:5px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:12px;margin:14px 0}.stat{padding:12px;background:#111a21;border:1px solid var(--edge);border-radius:8px}.statvalue{font-size:25px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.statlabel{font-size:12px;color:var(--muted)}.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;align-items:center;font-size:12px;color:var(--muted)}.key{display:inline-block;width:13px;height:13px;border:2px solid;vertical-align:middle;margin-right:4px}.key.truth{border-color:var(--truth)}.key.pred{border-color:var(--accent)}.key.query{border-color:#fff}.item{display:grid;grid-template-columns:minmax(150px,1fr) 1fr 64px;gap:10px;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px solid #253440}.track{height:12px;background:#0c1318;border-radius:8px;overflow:hidden}.bar{height:100%;background:#708a9b}.bar.active{background:var(--accent)}.count{font-variant-numeric:tabular-nums;text-align:right}.notice{border-left:3px solid var(--truth);padding-left:12px}.code{background:#0c1318;padding:16px;border-radius:8px;white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.accent{color:var(--accent)}.danger{color:var(--bad)}@media(max-width:700px){body{padding:14px}.views{grid-template-columns:1fr}.item{grid-template-columns:minmax(100px,1fr) 1fr 50px}.card{padding:15px}.canvas{max-height:300px}}
+</style>
+</head>
+<body>
+<div class="top"><div><h1>Lunar terrain-relative localization</h1><p>Inspect actual C++ experiment results on repeat-pass LROC imagery.</p></div><span class="tag">Translation-only research prototype</span></div>
+<div class="card">
+  <h2>Choose an observation</h2>
+  <div class="controls">
+    <div class="control"><label for="pair">Lunar repeat pair</label><select id="pair"></select></div>
+    <div class="control"><label for="side">Query observation</label><select id="side"><option value="a">Pass A</option><option value="b">Pass B</option></select></div>
+    <div class="control"><label for="window">64 × 64 query origin</label><select id="window"></select></div>
+    <div class="control"><label for="method">C++ ranking method</label><select id="method"></select></div>
+  </div>
+  <p id="passes"></p>
+  <div class="legend"><span><i class="key query"></i>Query crop</span><span><i class="key pred"></i>Predicted map window</span><span><i class="key truth"></i>Nominal truth</span><label><input id="truth" type="checkbox" checked> Show truth</label><label><input id="shortlist" type="checkbox" checked> Show candidate centers</label></div>
+  <div class="views">
+    <div class="view"><h3>Camera observation (from repeat image)</h3><canvas id="query" width="256" height="256" class="canvas" aria-label="Query image with crop"></canvas></div>
+    <div class="view"><h3>Orbital map and candidate locations</h3><canvas id="map" width="256" height="256" class="canvas" aria-label="Map with predicted location and nominal truth"></canvas></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div id="error" class="statvalue">—</div><div class="statlabel">Nominal error</div></div>
+    <div class="stat"><div id="rank" class="statvalue">—</div><div class="statlabel">Candidate fused rank</div></div>
+    <div class="stat"><div id="matches" class="statvalue">—</div><div class="statlabel">Matched / expected craters</div></div>
+    <div class="stat"><div id="reliability" class="statvalue">—</div><div class="statlabel">Latent reliability mean</div></div>
+  </div>
+  <div class="patches"><div><div class="smallLabel">Observed patch</div><canvas id="queryPatch" width="64" height="64" class="small"></canvas></div><div><div class="smallLabel">Predicted map patch</div><canvas id="mapPatch" width="64" height="64" class="small"></canvas></div><div id="verdict"></div></div>
+  <p class="notice">Images are real map-projected observations, stretched for display only. The onboard-view geometry is simplified to a translated crop; the yellow box is nominal archive alignment, not flight truth.</p>
+</div>
+<div class="card"><h2>Success within four pixels · selected pair</h2><p>All 32 windows (both directions), not just the illustrated case.</p><div id="metrics"></div></div>
+<div class="card"><h2>How the code works</h2><p id="explain"></p><pre id="code" class="code"></pre><p>Open the corresponding C++ source in the repository. The inspector only displays recorded outputs—it does not rerun localization in JavaScript.</p></div>
+<script>
+const DATA=/*INSPECTOR_DATA*/;
+const methods=[
+ ["intensity_ncc","Intensity NCC"],["absolute_ncc","Absolute NCC"],["gradient_magnitude_ncc","Gradient magnitude"],["unsigned_gradient","Unsigned gradient"],["rank_fusion","Rank fusion"],
+ ["constant_positive","Constant · positive only"],["constant_all","Constant · all observations"],["size_positive","Size · positive only"],["size_all","Size · all observations"],["conditioned_positive","Size + incidence · positive only"],["conditioned_all","Size + incidence · all observations"],["reversed_conditioned_all","Reversed visibility · stress"],["latent_all","Shared latent reliability"]
+];
+const pairNames={controlled:"Apollo 17 tile 22 — opposite Sun",controlled_same_sun:"Apollo 17 tile 22 — same direction",controlled_tile59:"Apollo 17 tile 59 — opposite Sun",controlled_king:"King Ejecta — separate-site pilot"};
+const $=id=>document.getElementById(id);
+function option(select,value,label){const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o);}
+DATA.pairs.forEach(p=>option($("pair"),p.pair,pairNames[p.pair]||p.pair));
+for(const y of [24,72,120,168]) for(const x of [24,72,120,168])option($("window"),x+","+y,"x "+x+" · y "+y);
+methods.forEach(([m,label])=>option($("method"),m,label));
+$("method").value="latent_all";
+const rows=[...DATA.retrieval,...DATA.rankings.map(r=>r),...DATA.latent.map(r=>({...r,method:"latent_all"}))];
+function paint(canvas,img){const c=canvas.getContext("2d");c.clearRect(0,0,256,256);c.drawImage(img,0,0);return c;}
+function rect(c,x,y,color,dashed=false){c.save();c.strokeStyle=color;c.lineWidth=1.8;if(dashed)c.setLineDash([4,3]);c.strokeRect(x+.5,y+.5,63,63);c.restore();}
+function patch(canvas,img,x,y){const c=canvas.getContext("2d");c.clearRect(0,0,64,64);if(x>=0)c.drawImage(img,x,y,64,64,0,0,64,64);}
+function load(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});}
+let generation=0;
+async function render(){
+ const token=++generation, pair=$("pair").value, side=$("side").value, method=$("method").value;
+ const [x,y]=$("window").value.split(",").map(Number), mapSide=side==="a"?"b":"a";
+ const meta=DATA.pairs.find(p=>p.pair===pair);
+ const row=rows.find(r=>r.pair===pair&&r.query_side===side&&Number(r.query_x)===x&&Number(r.query_y)===y&&r.method===method);
+ if(!row)throw new Error("Missing recorded result");
+ const [q,m]=await Promise.all([load(DATA.images[pair][side]),load(DATA.images[pair][mapSide])]);
+ if(token!==generation)return;
+ const px=Number(row.map_x), py=Number(row.map_y);
+ $("passes").textContent="Query: "+meta.pass_ids[side]+" · Map: "+meta.pass_ids[mapSide];
+ const qc=paint($("query"),q),mc=paint($("map"),m);rect(qc,x,y,"#fff");
+ if($("shortlist").checked){
+  for(const c of DATA.shortlist.filter(r=>r.pair===pair&&r.query_side===side&&Number(r.query_x)===x&&Number(r.query_y)===y)){
+    mc.fillStyle="rgba(117,222,202,.7)";mc.beginPath();mc.arc(Number(c.map_x)+32,Number(c.map_y)+32,1.8,0,Math.PI*2);mc.fill();
+  }
+ }
+ if($("truth").checked)rect(mc,x,y,"#ffc86b",true);
+ if(px>=0)rect(mc,px,py,"#75deca");
+ patch($("queryPatch"),q,x,y);patch($("mapPatch"),m,px,py);
+ const error=Number(row.error_px),meters=error*meta.geotransform[1];
+ $("error").textContent=error>=0?meters.toFixed(1)+" m":"Unresolved";
+ $("error").className="statvalue "+(error>=0&&error<=4?"accent":"danger");
+ const candidate=DATA.shortlist.find(r=>r.pair===pair&&r.query_side===side&&Number(r.query_x)===x&&Number(r.query_y)===y&&Number(r.map_x)===px&&Number(r.map_y)===py);
+ $("rank").textContent=row.visual_rank||candidate?.fused_rank||"—";
+ $("matches").textContent=row.matched===undefined?"—":row.matched+" / "+row.expected;
+ $("reliability").textContent=row.posterior_mean_reliability===undefined?"—":Number(row.posterior_mean_reliability).toFixed(2);
+ $("verdict").textContent=error>=0&&error<=4?"Within four pixels of nominal truth":"Incorrect or unresolved at four-pixel tolerance";
+ $("verdict").className=error>=0&&error<=4?"accent":"danger";
+ const metrics=$("metrics");metrics.replaceChildren();
+ for(const [key,label] of methods){
+   const rs=rows.filter(r=>r.pair===pair&&r.method===key), count=rs.filter(r=>Number(r.error_px)>=0&&Number(r.error_px)<=4).length;
+   const node=document.createElement("div");node.className="item";const name=document.createElement("span");name.textContent=label;
+   const track=document.createElement("div");track.className="track";const bar=document.createElement("div");bar.className="bar"+(key===method?" active":"");bar.style.width=(rs.length?100*count/rs.length:0)+"%";track.append(bar);
+   const c=document.createElement("span");c.className="count";c.textContent=count+"/"+rs.length;node.append(name,track,c);metrics.append(node);
+ }
+ if(method==="latent_all"){
+   $("explain").textContent="src/reliability.cpp: mix complete frame likelihoods over shared reliability modes. This avoids counting correlated failures as independent proof that a location is wrong.";
+   $("code").textContent="const double weight = std::exp(logScore + std::log(priorMass) - maxWeighted);\n// Sum over reliability modes, then normalize.\nlogMarginal = maxWeighted + std::log(denominator);";
+ }else if(method.includes("positive")||method.includes("_all")){
+   $("explain").textContent="src/landmarks.cpp: project map crater boxes, associate detections by intersection-over-union, then accumulate evidence from matched and missing landmarks.";
+   $("code").textContent="logScore = visualPrior + matchedEvidence;\nif (useMisses) logScore += missedEvidence;\n// Each miss contributes log(1 - predicted detection probability).";
+ }else{
+   $("explain").textContent="src/registration.cpp: evaluate brightness and gradient similarity for every translated candidate; rank fusion and diversified shortlist are calculated in C++.";
+   $("code").textContent="absDot += std::abs(map.dx * query.dx + map.dy * query.dy);\n// Contrast-polarity tolerant gradient score.\nunsignedScore = absDot / std::sqrt(mapEnergy * queryEnergy);";
+ }
+}
+for(const id of ["pair","side","window","method","truth","shortlist"])$(id).addEventListener("change",()=>render().catch(e=>{$("verdict").textContent=e.message;}));
+render().catch(e=>{$("verdict").textContent=e.message;});
+</script>
+</body>
+</html>

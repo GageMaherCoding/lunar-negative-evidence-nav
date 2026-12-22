@@ -1,5 +1,6 @@
 #include "lunar/landmarks.hpp"
 #include "lunar/registration.hpp"
+#include "lunar/reliability.hpp"
 #include "lunar/repeat_data.hpp"
 
 #include <algorithm>
@@ -98,13 +99,15 @@ struct Scored {
     lunar::Candidate candidate;
     std::array<double,names.size()> values{};
     std::array<lunar::EvidenceTerms,4> terms;
+    double latent_score{};
+    double latent_mean_reliability{};
 };
 Scored score(const lunar::Candidate& candidate,std::span<const lunar::CatalogEntry> map_catalog,
              std::span<const lunar::Detection> query_detections,const Fitted& fitted) {
     const auto projected=lunar::catalog_window(map_catalog,candidate.origin,patch_size);
     const auto matches=lunar::associate(projected,query_detections);
     const double visual=-std::log(static_cast<double>(candidate.ranks.back()));
-    Scored output{candidate,{},{}};
+    Scored output{candidate,{},{},0,0};
     output.values[0]=visual;
     for(std::size_t m=0;m<fitted.models.size();++m) {
         const auto terms=lunar::landmark_evidence(projected,query_detections,matches,fitted.models[m],fitted.clutter);
@@ -114,11 +117,20 @@ Scored score(const lunar::Candidate& candidate,std::span<const lunar::CatalogEnt
     }
     output.terms[3]=lunar::landmark_evidence(projected,query_detections,matches,fitted.models[2],fitted.clutter,true);
     output.values.back()=visual+output.terms[3].detections+output.terms[3].misses;
+    std::array<double,lunar::broad_reliability_prior.size()> conditional{};
+    for(std::size_t i=0;i<conditional.size();++i) {
+        const auto terms=lunar::landmark_evidence(projected,query_detections,matches,fitted.models[2],
+                                                  fitted.clutter,false,lunar::broad_reliability_prior[i].factor);
+        conditional[i]=terms.detections+terms.misses;
+    }
+    const auto marginal=lunar::marginalize_reliability(conditional,lunar::broad_reliability_prior);
+    output.latent_score=visual+marginal.log_score;
+    output.latent_mean_reliability=marginal.posterior_mean_reliability;
     return output;
 }
 void rank_direction(const lunar::PairSpec& pair,char side,const lunar::PassData& map,
                     const lunar::PassData& query,const Fitted& fitted,
-                    std::ostream& rankings,std::ostream& evidence) {
+                    std::ostream& rankings,std::ostream& evidence,std::ostream& replay) {
     if(map.image.width()!=256 || map.image.height()!=256 || query.image.width()!=256 || query.image.height()!=256)
         throw std::runtime_error("benchmark requires 256x256 tiles");
     for(int y:origins) for(int x:origins) {
@@ -140,6 +152,18 @@ void rank_direction(const lunar::PairSpec& pair,char side,const lunar::PassData&
             for(double value:c.values) evidence<<','<<value;
             evidence<<'\n';
         }
+        std::vector<std::size_t> latent_order(candidates.size());
+        std::iota(latent_order.begin(),latent_order.end(),std::size_t{0});
+        std::stable_sort(latent_order.begin(),latent_order.end(),[&](std::size_t lhs,std::size_t rhs){
+            return candidates[lhs].latent_score>candidates[rhs].latent_score;
+        });
+        const auto& latent=candidates[latent_order.front()];
+        const double latent_gap=latent_order.size()>1?latent.latent_score-candidates[latent_order[1]].latent_score:0;
+        const double latent_error=lunar::distance(latent.candidate.origin,nominal);
+        replay<<pair.name<<','<<pair.split<<','<<side<<','<<x<<','<<y<<','
+              <<latent.candidate.origin.x<<','<<latent.candidate.origin.y<<','<<latent_error<<','
+              <<latent_gap<<','<<latent.latent_mean_reliability<<','<<latent.candidate.ranks.back()<<','
+              <<detection.size()<<','<<latent.terms[0].expected<<','<<latent.terms[0].matched<<'\n';
         for(std::size_t method=0;method<names.size();++method) {
             std::vector<std::size_t> order(candidates.size());
             std::iota(order.begin(),order.end(),std::size_t{0});
@@ -170,8 +194,8 @@ int main(int argc,char** argv) {
             pairs.push_back({spec,lunar::load_pass(data,spec,'a'),lunar::load_pass(data,spec,'b')});
         const auto fitted=fit_development(pairs);
         std::ofstream models(output/"models.csv"),calibration_file(output/"calibration.csv"),
-                      rankings(output/"rankings.csv"),evidence(output/"candidate_evidence.csv");
-        if(!models || !calibration_file || !rankings || !evidence) throw std::runtime_error("cannot create result files");
+                      rankings(output/"rankings.csv"),evidence(output/"candidate_evidence.csv"),replay(output/"latent_replay.csv");
+        if(!models || !calibration_file || !rankings || !evidence || !replay) throw std::runtime_error("cannot create result files");
         models<<std::setprecision(12)<<"model,intercept,size_coefficient,incidence_cosine_coefficient,training_samples,training_passes,unmatched_detections,clutter_per_pixel\n";
         for(std::size_t i=0;i<fitted.models.size();++i) {
             const auto& beta=fitted.models[i].coefficients();
@@ -184,12 +208,13 @@ int main(int argc,char** argv) {
         evidence<<std::setprecision(12)<<"pair,split,query_side,query_x,query_y,map_x,map_y,fused_rank,observed,expected,matched,constant_detections,constant_misses,size_detections,size_misses,conditioned_detections,conditioned_misses,reversed_detections,reversed_misses";
         for(auto name:names) evidence<<','<<name;
         evidence<<'\n';
+        replay<<std::setprecision(12)<<"pair,split,query_side,query_x,query_y,map_x,map_y,error_px,gap,posterior_mean_reliability,visual_rank,observed,expected,matched\n";
         for(const auto& pair:pairs) {
-            rank_direction(pair.spec,'a',pair.b,pair.a,fitted,rankings,evidence);
-            rank_direction(pair.spec,'b',pair.a,pair.b,fitted,rankings,evidence);
+            rank_direction(pair.spec,'a',pair.b,pair.a,fitted,rankings,evidence,replay);
+            rank_direction(pair.spec,'b',pair.a,pair.b,fitted,rankings,evidence,replay);
             std::cout<<"Ranked landmark hypotheses for "<<pair.spec.name<<'\n';
         }
-        if(!models || !calibration_file || !rankings || !evidence) throw std::runtime_error("failed writing results");
+        if(!models || !calibration_file || !rankings || !evidence || !replay) throw std::runtime_error("failed writing results");
     } catch(const std::exception& e) {
         std::cerr<<e.what()<<'\n';
         return 1;

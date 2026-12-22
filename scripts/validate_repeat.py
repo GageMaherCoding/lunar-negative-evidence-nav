@@ -69,6 +69,18 @@ def validate(data, results):
         require(math.isclose(best,float(fused["shortlist_error_px"]),rel_tol=1e-9,abs_tol=1e-9), "Shortlist recall mismatch")
         require(len(candidates[key])==int(fused["shortlist_size"]), "Shortlist count mismatch")
 
+    replay = read_csv(results/"latent_replay.csv")
+    require(len(replay)==len(expected) and {case(r) for r in replay}==expected, "Incomplete latent reliability replay")
+    for row in replay:
+        key=case(row)
+        pos=int(row["map_x"]),int(row["map_y"])
+        require(pos in candidates[key], "Latent candidate escaped shortlist")
+        require(math.isclose(float(row["error_px"]),float(candidates[key][pos]["error_px"]),rel_tol=1e-9,abs_tol=1e-9), "Latent replay error mismatch")
+        require(int(row["visual_rank"])==int(candidates[key][pos]["fused_rank"]), "Incorrect latent visual rank")
+        require(0.20-1e-12<=float(row["posterior_mean_reliability"])<=1+1e-12, "Invalid reliability posterior")
+        require(math.isfinite(float(row["gap"])) and float(row["gap"])>=0, "Invalid latent score gap")
+        require(int(row["matched"])<=min(int(row["expected"]),int(row["observed"])), "Invalid latent association cardinality")
+
     models = read_csv(results/"models.csv")
     calib = read_csv(results/"calibration.csv")
     labels = set()
