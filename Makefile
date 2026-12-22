@@ -258,3 +258,40 @@ hybrid-data-sanitize: hybrid-check
 .PHONY: hybrid-inspector
 hybrid-inspector: pose-check hybrid-check
 	python3 scripts/build_pose_inspector.py data build/pose-stable docs/pose-inspector-template.html build/repeat/hybrid-inspector.html --hybrid-results build/hybrid-stable
+
+FRAME_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/frame_benchmark.cpp
+.PHONY: frame-export frame-evaluate
+build/frame_benchmark: $(FRAME_SOURCES) $(CRATER_POSE_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FRAME_SOURCES) -o $@
+
+all: build/frame_benchmark
+check: build/frame_benchmark
+frame-export: build/frame_benchmark
+	./build/frame_benchmark data build/frames export
+
+frame-evaluate: build/frame_benchmark
+	./build/frame_benchmark data build/frames evaluate
+
+# The frozen observed circles allow pose reproduction without running PyTorch.
+.PHONY: frame-replay frame-reproduce frame-data-sanitize
+frame-replay: frame-export
+	python3 scripts/infer_frame_detections.py build/frames --replay results/frame-observations.csv
+	cp results/frame-observations.csv build/frames/frame-observations.csv
+	./build/frame_benchmark data build/frames evaluate
+	python3 scripts/summarize_frame_detector.py build/frames build/frames/frame-summary.json
+
+frame-reproduce: frame-replay
+	cmp results/frame-cases.csv build/frames/frame-cases.csv
+	cmp results/frame-summary.json build/frames/frame-summary.json
+	./build/frame_benchmark data build/frames-reproduction export
+	python3 scripts/infer_frame_detections.py build/frames-reproduction --replay results/frame-observations.csv
+	cp results/frame-observations.csv build/frames-reproduction/frame-observations.csv
+	./build/frame_benchmark data build/frames-reproduction evaluate
+	python3 scripts/summarize_frame_detector.py build/frames-reproduction build/frames-reproduction/frame-summary.json
+	cmp results/frame-cases.csv build/frames-reproduction/frame-cases.csv
+	cmp results/frame-summary.json build/frames-reproduction/frame-summary.json
+
+frame-data-sanitize: frame-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FRAME_SOURCES) -o build/frame_benchmark_san
+	./build/frame_benchmark_san data build/frames evaluate
+	cmp results/frame-cases.csv build/frames/frame-cases.csv

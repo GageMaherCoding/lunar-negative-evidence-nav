@@ -158,6 +158,23 @@ make hybrid-inspector
 open build/repeat/hybrid-inspector.html  # macOS
 ```
 
+## Milestone 7: actual per-frame crater inference
+
+We ran the cached NASA–IBM detector on 32 C++-rendered camera
+images, resizing 96 px to the detector's expected 256 px input.
+Actual-frame observations increase the median circle count from 5
+to 22 but decrease conditioned positive-fallback joint success from
+26/32 to 19/32; image-only scores 25/32. This exposes a likely input
+scale/catalog mismatch requiring more study. See the
+[protocol](docs/frame-detector-protocol.md) and
+[results](docs/frame-detector-results.md). Reproduce the frozen C++
+circle replay without running the neural checkpoint:
+
+```sh
+make frame-reproduce
+make frame-data-sanitize
+```
+
 ## Work ahead
 
 1. Reproduce orbital map registration on repeat lunar observations. Freeze
