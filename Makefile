@@ -35,7 +35,7 @@ check: test sanitize experiment
 clean:
 	rm -rf build
 
-REGISTRATION = src/registration.cpp src/pgm.cpp include/lunar/registration.hpp include/lunar/pgm.hpp
+REGISTRATION = src/registration.cpp src/pgm.cpp include/lunar/registration.hpp include/lunar/pgm.hpp src/image_features.hpp
 REPEAT_DATA = src/repeat_data.cpp include/lunar/repeat_data.hpp
 .PHONY: retrieval
 all: build/retrieve_repeat build/registration_test
@@ -134,3 +134,48 @@ repeat-reproduce: rank-repeat
 .PHONY: inspector
 inspector: repeat-check
 	python3 scripts/build_inspector.py data build/repeat docs/repeat-inspector-template.html build/repeat/inspector.html
+
+POSE = src/pose.cpp include/lunar/pose.hpp
+POSE_SOURCES = src/registration.cpp src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/scoring.cpp src/pose.cpp src/pose_benchmark.cpp
+.PHONY: pose-benchmark pose-test pose-sanitize
+all: build/pose_benchmark build/pose_test
+
+build/pose_test: tests/pose_test.cpp $(POSE) $(REGISTRATION) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/registration.cpp src/pose.cpp tests/pose_test.cpp -o $@
+
+build/pose_benchmark: $(POSE_SOURCES) $(POSE) $(REGISTRATION) $(REPEAT_DATA) $(SYNTHETIC) $(CORE) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(POSE_SOURCES) -o $@
+
+pose-benchmark: build/pose_benchmark
+	./build/pose_benchmark data build/repeat
+
+pose-test: build/pose_test
+	./build/pose_test
+
+pose-sanitize: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer src/registration.cpp src/pose.cpp tests/pose_test.cpp -o build/pose_test_san
+	./build/pose_test_san
+
+test: pose-test
+sanitize: pose-sanitize
+check: build/pose_benchmark
+
+# Local-data verification; the PGM archives are intentionally not tracked in Git.
+.PHONY: pose-check pose-reproduce pose-data-sanitize
+pose-check: pose-benchmark
+	./build/pose_benchmark data build/repeat --same-pass
+	python3 scripts/summarize_pose.py build/repeat build/pose-stable
+
+pose-reproduce: pose-check
+	./build/pose_benchmark data build/pose-reproduction
+	./build/pose_benchmark data build/pose-reproduction --same-pass
+	python3 scripts/summarize_pose.py build/pose-reproduction build/pose-reproduced
+	cmp build/pose-stable/pose-cases.csv build/pose-reproduced/pose-cases.csv
+	cmp build/pose-stable/pose-same-pass.csv build/pose-reproduced/pose-same-pass.csv
+	cmp build/pose-stable/pose-summary.json build/pose-reproduced/pose-summary.json
+
+pose-data-sanitize: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(POSE_SOURCES) -o build/pose_benchmark_san
+	./build/pose_benchmark_san data build/pose-sanitized
+	./build/pose_benchmark_san data build/pose-sanitized --same-pass
+	python3 scripts/summarize_pose.py build/pose-sanitized build/pose-sanitized-stable

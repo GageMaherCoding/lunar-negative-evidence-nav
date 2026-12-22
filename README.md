@@ -106,6 +106,22 @@ make inspector
 open build/repeat/inspector.html   # open the generated self-contained file
 ```
 
+## Milestone 4: unknown camera roll and scale
+
+A four-parameter C++ similarity-pose search estimates the center, roll,
+and scale of a synthetically transformed alternate-pass LROC query.
+Unsigned gradient recovers 27/64 joint poses (intensity NCC 26/64;
+gradient magnitude 17/64; translation only 1/64). All methods fail on
+the hardest opposite-sun Apollo 22 pair. A same-pass posthoc control
+recovers 56/64 with intensity NCC, so the difficulty is not solely
+geometric. See the [frozen protocol](docs/similarity-pose-protocol.md)
+and [results and limitations](docs/similarity-pose-results.md).
+
+```sh
+make pose-check
+make pose-reproduce
+```
+
 ## Work ahead
 
 1. Reproduce orbital map registration on repeat lunar observations. Freeze
