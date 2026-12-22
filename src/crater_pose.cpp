@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+#include <numeric>
 #include <set>
 #include <stdexcept>
 #include <tuple>
@@ -193,4 +194,42 @@ std::vector<CraterPoseCandidate> crater_pose_candidates(
     }
     return result;
 }
+
+double detection_count_lower_tail(std::span<const double> probabilities,std::size_t matched) {
+    if(matched>probabilities.size())throw std::invalid_argument("matched count exceeds expected");
+    // Truncate the distribution above matched; probability cannot flow back
+    // from higher counts, so this gives the exact lower tail in O(n*k).
+    std::vector<double> mass(matched+1);
+    mass[0]=1;
+    for(double p:probabilities) {
+        static_cast<void>(Probability(p));
+        for(std::size_t j=matched;j>0;--j)mass[j]=mass[j]*(1-p)+mass[j-1]*p;
+        mass[0]*=1-p;
+    }
+    return std::clamp(std::accumulate(mass.begin(),mass.end(),0.),0.,1.);
+}
+
+CountConsistency crater_count_consistency(std::span<const CatalogEntry> labels,
+                                           const CraterPoseCandidate& candidate,
+                                           const DetectionModel& conditioned,int size) {
+    if(!valid_proposal(candidate.pose,size)||conditioned.kind()!=DetectionModelKind::size_and_incidence)
+        throw std::invalid_argument("invalid consistency model or pose");
+    const double a=candidate.pose.roll_deg*pi/180,co=std::cos(a),si=std::sin(a);
+    std::vector<double> p;
+    for(const auto& entry:labels) {
+        const auto c=circle(entry.box);
+        if(!valid_circle(c))throw std::invalid_argument("invalid catalog geometry");
+        if(fully_visible(project(c,candidate.pose,co,si),size))p.push_back(conditioned.predict(c.diameter,entry.incidence_deg).value());
+    }
+    if(p.size()!=candidate.expected)throw std::logic_error("candidate expected-count mismatch");
+    const double nominal=detection_count_lower_tail(p,candidate.matched);
+    double latent=0;
+    auto scaled=p;
+    for(const auto& mode:broad_reliability_prior) {
+        for(std::size_t i=0;i<p.size();++i)scaled[i]=mode.factor*p[i];
+        latent+=mode.mass*detection_count_lower_tail(scaled,candidate.matched);
+    }
+    return {nominal,std::clamp(latent,0.,1.)};
+}
+
 }

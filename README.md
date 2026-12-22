@@ -141,6 +141,23 @@ make crater-pose-reproduce
 make crater-pose-data-sanitize
 ```
 
+## Milestone 6: missed-crater consistency for hybrid fallback
+
+On 128 new pose draws over the same inspected geography, a predeclared
+nominal missed-count veto improves conditioned positive-first fallback
+from 71 to 81 correct under 50% detector retention, and 44 to 54 under
+retention plus synthetic clutter. Neither beats the image-only control
+at 89/128 in degraded conditions. The latent veto never triggers.
+The image-only branch is unaffected by these detector-only faults.
+See [protocol](docs/hybrid-stress-protocol.md) and
+[results](docs/hybrid-stress-results.md). Inspect the actual raster
+footprints and recorded fallback decisions:
+
+```sh
+make hybrid-inspector
+open build/repeat/hybrid-inspector.html  # macOS
+```
+
 ## Work ahead
 
 1. Reproduce orbital map registration on repeat lunar observations. Freeze

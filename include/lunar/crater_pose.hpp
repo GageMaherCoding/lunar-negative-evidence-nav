@@ -34,4 +34,11 @@ struct CraterPoseCandidate {
     std::span<const CatalogEntry> catalog,std::span<const CraterCircle> observed,
     const std::array<DetectionModel,3>& models,double clutter_per_map_pixel,int size);
 
+// Exact lower-tail count probability for independent Bernoulli trials.
+[[nodiscard]] double detection_count_lower_tail(std::span<const double> probabilities,std::size_t matched);
+struct CountConsistency {double nominal_tail;double latent_tail;};
+[[nodiscard]] CountConsistency crater_count_consistency(
+    std::span<const CatalogEntry> catalog,const CraterPoseCandidate& candidate,
+    const DetectionModel& conditioned,int size);
+
 }  // namespace lunar

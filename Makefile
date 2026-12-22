@@ -227,3 +227,34 @@ crater-pose-data-sanitize: crater-pose-check
 	python3 scripts/summarize_crater_pose.py build/crater-pose-sanitized/crater-pose-cases.csv build/crater-pose-sanitized-stable
 	cmp build/crater-pose-stable/crater-pose-cases.csv build/crater-pose-sanitized-stable/crater-pose-cases.csv
 	cmp build/crater-pose-stable/crater-pose-summary.json build/crater-pose-sanitized-stable/crater-pose-summary.json
+
+HYBRID_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/hybrid_stress.cpp
+.PHONY: hybrid-stress
+build/hybrid_stress: $(HYBRID_SOURCES) $(CRATER_POSE_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(HYBRID_SOURCES) -o $@
+
+all: build/hybrid_stress
+check: build/hybrid_stress
+hybrid-stress: build/hybrid_stress
+	./build/hybrid_stress data build/hybrid
+
+.PHONY: hybrid-check hybrid-reproduce hybrid-data-sanitize
+hybrid-check: hybrid-stress
+	python3 scripts/summarize_hybrid.py build/hybrid/hybrid-cases.csv build/hybrid-stable
+
+hybrid-reproduce: hybrid-check
+	./build/hybrid_stress data build/hybrid-reproduction
+	python3 scripts/summarize_hybrid.py build/hybrid-reproduction/hybrid-cases.csv build/hybrid-reproduced
+	cmp build/hybrid-stable/hybrid-cases.csv build/hybrid-reproduced/hybrid-cases.csv
+	cmp build/hybrid-stable/hybrid-summary.json build/hybrid-reproduced/hybrid-summary.json
+
+hybrid-data-sanitize: hybrid-check
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(HYBRID_SOURCES) -o build/hybrid_stress_san
+	./build/hybrid_stress_san data build/hybrid-sanitized
+	python3 scripts/summarize_hybrid.py build/hybrid-sanitized/hybrid-cases.csv build/hybrid-sanitized-stable
+	cmp build/hybrid-stable/hybrid-cases.csv build/hybrid-sanitized-stable/hybrid-cases.csv
+	cmp build/hybrid-stable/hybrid-summary.json build/hybrid-sanitized-stable/hybrid-summary.json
+
+.PHONY: hybrid-inspector
+hybrid-inspector: pose-check hybrid-check
+	python3 scripts/build_pose_inspector.py data build/pose-stable docs/pose-inspector-template.html build/repeat/hybrid-inspector.html --hybrid-results build/hybrid-stable

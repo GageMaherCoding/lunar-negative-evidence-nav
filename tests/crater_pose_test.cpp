@@ -31,6 +31,12 @@ void tests(){
     require(lunar::roll_error(best->pose,truth)<1,"two-point rotation recovery failed");
     require(lunar::relative_scale_error(best->pose,truth)<.01,"two-point scale recovery failed");
     require(best->matched==3&&best->expected==4,"one-to-one assignment or visibility incorrect");
+    const std::array<double,2> probs{.2,.7};
+    require(std::abs(lunar::detection_count_lower_tail(probs,0)-.24)<1e-12,"zero-hit count tail wrong");
+    require(std::abs(lunar::detection_count_lower_tail(probs,1)-.86)<1e-12,"one-hit count tail wrong");
+    require(std::abs(lunar::detection_count_lower_tail(probs,2)-1)<1e-12,"complete count tail wrong");
+    const auto tails=lunar::crater_count_consistency(catalog,*best,models[2],96);
+    require(tails.nominal_tail>=0&&tails.latent_tail>=tails.nominal_tail-1e-12&&tails.latent_tail<=1,"latent count tail invalid");
     require(best->scores[2]<best->scores[1]&&best->scores[6]<best->scores[5],"miss should penalize");
     require(lunar::crater_pose_candidates(catalog,std::span(camera).first(1),models,.0005,96).empty(),"single circle must not produce pose");
     const auto duplicates=lunar::crater_pose_candidates(catalog,std::vector{camera[0],camera[0]},models,.0005,96);
