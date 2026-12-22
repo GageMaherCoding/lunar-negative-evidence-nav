@@ -69,7 +69,7 @@ all: build/rank_repeat build/landmarks_test
 build/landmarks_test: tests/landmarks_test.cpp $(LANDMARKS) $(CORE) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/scoring.cpp src/landmarks.cpp tests/landmarks_test.cpp -o $@
 
-build/rank_repeat: $(RANK_SOURCES) $(CORE) $(REGISTRATION) $(REPEAT_DATA) $(LANDMARKS) $(RELIABILITY) | build
+build/rank_repeat: src/repeat_calibration.hpp $(RANK_SOURCES) $(CORE) $(REGISTRATION) $(REPEAT_DATA) $(LANDMARKS) $(RELIABILITY) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(RANK_SOURCES) -o $@
 
 rank-repeat: build/rank_repeat
@@ -183,3 +183,47 @@ pose-data-sanitize: | build
 .PHONY: pose-inspector
 pose-inspector: pose-check
 	python3 scripts/build_pose_inspector.py data build/pose-stable docs/pose-inspector-template.html build/repeat/pose-inspector.html
+
+CRATER_POSE = src/crater_pose.cpp include/lunar/crater_pose.hpp
+CRATER_POSE_COMMON = src/scoring.cpp src/landmarks.cpp src/reliability.cpp src/registration.cpp src/pose.cpp src/crater_pose.cpp
+CRATER_POSE_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/crater_pose_benchmark.cpp
+CRATER_POSE_DEPS = $(CRATER_POSE) $(POSE) $(REGISTRATION) $(CORE) $(RELIABILITY) $(LANDMARKS) $(REPEAT_DATA) $(SYNTHETIC) src/repeat_calibration.hpp
+
+.PHONY: crater-pose-test crater-pose-sanitize crater-pose-benchmark
+all: build/crater_pose_test build/crater_pose_benchmark
+build/crater_pose_test: tests/crater_pose_test.cpp $(CRATER_POSE_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CRATER_POSE_COMMON) tests/crater_pose_test.cpp -o $@
+
+build/crater_pose_benchmark: $(CRATER_POSE_SOURCES) $(CRATER_POSE_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CRATER_POSE_SOURCES) -o $@
+
+crater-pose-test: build/crater_pose_test
+	./build/crater_pose_test
+
+crater-pose-sanitize: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(CRATER_POSE_COMMON) tests/crater_pose_test.cpp -o build/crater_pose_test_san
+	./build/crater_pose_test_san
+
+crater-pose-benchmark: build/crater_pose_benchmark
+	./build/crater_pose_benchmark data build/crater-pose
+
+test: crater-pose-test
+sanitize: crater-pose-sanitize
+check: build/crater_pose_benchmark
+
+.PHONY: crater-pose-check crater-pose-reproduce crater-pose-data-sanitize
+crater-pose-check: crater-pose-benchmark
+	python3 scripts/summarize_crater_pose.py build/crater-pose/crater-pose-cases.csv build/crater-pose-stable
+
+crater-pose-reproduce: crater-pose-check
+	./build/crater_pose_benchmark data build/crater-pose-reproduction
+	python3 scripts/summarize_crater_pose.py build/crater-pose-reproduction/crater-pose-cases.csv build/crater-pose-reproduced
+	cmp build/crater-pose-stable/crater-pose-cases.csv build/crater-pose-reproduced/crater-pose-cases.csv
+	cmp build/crater-pose-stable/crater-pose-summary.json build/crater-pose-reproduced/crater-pose-summary.json
+
+crater-pose-data-sanitize: crater-pose-check
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(CRATER_POSE_SOURCES) -o build/crater_pose_benchmark_san
+	./build/crater_pose_benchmark_san data build/crater-pose-sanitized
+	python3 scripts/summarize_crater_pose.py build/crater-pose-sanitized/crater-pose-cases.csv build/crater-pose-sanitized-stable
+	cmp build/crater-pose-stable/crater-pose-cases.csv build/crater-pose-sanitized-stable/crater-pose-cases.csv
+	cmp build/crater-pose-stable/crater-pose-summary.json build/crater-pose-sanitized-stable/crater-pose-summary.json

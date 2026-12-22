@@ -2,6 +2,7 @@
 #include "lunar/registration.hpp"
 #include "lunar/reliability.hpp"
 #include "lunar/repeat_data.hpp"
+#include "repeat_calibration.hpp"
 
 #include <algorithm>
 #include <array>
@@ -24,60 +25,11 @@ constexpr std::array<std::string_view,8> names{
     "conditioned_positive", "conditioned_all", "reversed_conditioned_all"
 };
 constexpr std::array<std::string_view,3> model_names{"constant","size","size_and_incidence"};
-constexpr std::array kinds{lunar::DetectionModelKind::constant,lunar::DetectionModelKind::size,lunar::DetectionModelKind::size_and_incidence};
 
-struct Pair {
-    lunar::PairSpec spec;
-    lunar::PassData a;
-    lunar::PassData b;
-};
-struct Calibration {
-    std::vector<lunar::CalibrationSample> samples;
-    std::size_t false_alarms{};
-    std::size_t pixels{};
-};
-
-Calibration calibration(const lunar::PassData& pass) {
-    const auto associations=lunar::associate(pass.catalog,pass.detections);
-    std::vector<bool> matched(pass.catalog.size(),false);
-    for(const auto& edge:associations) matched[edge.catalog_index]=true;
-    Calibration result;
-    result.false_alarms=pass.detections.size()-associations.size();
-    result.pixels=static_cast<std::size_t>(pass.image.width())*static_cast<std::size_t>(pass.image.height());
-    for(std::size_t i=0;i<pass.catalog.size();++i) {
-        const auto& landmark=pass.catalog[i];
-        result.samples.push_back({lunar::diameter(landmark.box),landmark.incidence_deg,matched[i]});
-    }
-    return result;
-}
-struct Fitted {
-    std::array<lunar::DetectionModel,3> models;
-    double clutter;
-    std::size_t training_samples;
-    std::size_t training_passes;
-    std::size_t unmatched_detections;
-};
-Fitted fit_development(const std::vector<Pair>& pairs) {
-    std::set<std::pair<int,std::string>> seen;
-    std::vector<lunar::CalibrationSample> samples;
-    std::size_t false_alarms=0,pixels=0;
-    for(const auto& pair:pairs) {
-        if(pair.spec.split!="development") continue;
-        for(char side:{'a','b'}) {
-            const auto& pass_id=side=='a'?pair.spec.pass_a:pair.spec.pass_b;
-            if(!seen.emplace(pair.spec.image_id,pass_id).second) continue;
-            const auto result=calibration(side=='a'?pair.a:pair.b);
-            samples.insert(samples.end(),result.samples.begin(),result.samples.end());
-            false_alarms+=result.false_alarms;
-            pixels+=result.pixels;
-        }
-    }
-    if(pixels==0) throw std::runtime_error("no development imagery");
-    return {{lunar::DetectionModel::fit(kinds[0],samples),lunar::DetectionModel::fit(kinds[1],samples),
-             lunar::DetectionModel::fit(kinds[2],samples)},
-            (static_cast<double>(false_alarms)+0.5)/static_cast<double>(pixels),
-            samples.size(),seen.size(),false_alarms};
-}
+using lunar::experiment::Pair;
+using lunar::experiment::Fitted;
+using lunar::experiment::calibration;
+using lunar::experiment::fit_development;
 void report_calibration(const std::vector<Pair>& pairs,const Fitted& fitted,std::ostream& output) {
     output<<"split,pair,pass_id,label_id,diameter_px,mean_incidence_deg,detected,constant,size,conditioned\n";
     std::set<std::pair<int,std::string>> seen;

@@ -1,0 +1,40 @@
+#include "lunar/crater_pose.hpp"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+
+namespace {
+void require(bool test,const char* message){if(!test)throw std::runtime_error(message);}
+lunar::Box box(double x,double y,double d){return {x-d/2,y-d/2,x+d/2,y+d/2};}
+void tests(){
+    using lunar::CatalogEntry;using lunar::Detection;
+    const std::vector<CatalogEntry> catalog{
+        {1,box(102,110,12),30},{2,box(143,111,18),45},{3,box(137,152,9),55},{4,box(114,149,16),25},
+        {5,box(215,210,13),40}};
+    const std::vector<Detection> detections{
+        {100,catalog[0].box,1},{101,catalog[1].box,1},{102,catalog[2].box,1},
+        {199,box(218,210,12),1}};
+    const std::vector<lunar::CalibrationSample> training{
+        {8,30,false},{12,35,true},{17,40,true},{7,75,false},{24,20,true},{13,60,false}};
+    using K=lunar::DetectionModelKind;
+    const std::array models{lunar::DetectionModel::fit(K::constant,training),
+                            lunar::DetectionModel::fit(K::size,training),
+                            lunar::DetectionModel::fit(K::size_and_incidence,training)};
+    const lunar::SimilarityPose truth{128,128,15,1};
+    const auto camera=lunar::camera_circles(detections,truth,96);
+    require(camera.size()==3,"camera clipping wrong");
+    const auto candidates=lunar::crater_pose_candidates(catalog,camera,models,.0005,96);
+    require(!candidates.empty(),"no generated pose");
+    const auto best=std::max_element(candidates.begin(),candidates.end(),[](const auto& a,const auto& b){return a.scores[0]<b.scores[0];});
+    require(lunar::center_error(best->pose,truth)<1,"two-point center recovery failed");
+    require(lunar::roll_error(best->pose,truth)<1,"two-point rotation recovery failed");
+    require(lunar::relative_scale_error(best->pose,truth)<.01,"two-point scale recovery failed");
+    require(best->matched==3&&best->expected==4,"one-to-one assignment or visibility incorrect");
+    require(best->scores[2]<best->scores[1]&&best->scores[6]<best->scores[5],"miss should penalize");
+    require(lunar::crater_pose_candidates(catalog,std::span(camera).first(1),models,.0005,96).empty(),"single circle must not produce pose");
+    const auto duplicates=lunar::crater_pose_candidates(catalog,std::vector{camera[0],camera[0]},models,.0005,96);
+    require(duplicates.empty(),"zero baseline pair must not produce pose");
+}
+}
+int main(){try{tests();std::cout<<"All crater-pose checks passed.\n";}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

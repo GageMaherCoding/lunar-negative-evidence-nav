@@ -124,6 +124,23 @@ make pose-inspector
 open build/repeat/pose-inspector.html  # macOS
 ```
 
+## Milestone 5: crater geometry under unknown pose
+
+A C++ two-crater proposal engine with one-to-one circle association
+recovers 14/16 joint poses on opposite-sun Apollo 22 versus 4/16 for the
+same-size unsigned-gradient baseline. Sparse Apollo 59 produces no
+valid crater candidates. Conditioned negative evidence again fails to
+improve its matched positive-only control (41/64 versus 44/64).
+A posthoc no-candidate fallback to image matching gives 53/64 joint
+successes, motivating a future prospective hybrid test. See the
+[protocol](docs/crater-pose-protocol.md) and [results](docs/crater-pose-results.md).
+
+```sh
+make crater-pose-check
+make crater-pose-reproduce
+make crater-pose-data-sanitize
+```
+
 ## Work ahead
 
 1. Reproduce orbital map registration on repeat lunar observations. Freeze
