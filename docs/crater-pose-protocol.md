@@ -35,7 +35,7 @@ precomputed incidence for the query pass, available for every candidate.
 - Require at least two matches for a candidate to be scored. A frame
   with no scored candidate is unresolved for all methods.
 - Geometry baseline: number of matches with smaller summed residual as
-  exact tie break. All likelihood variants use the same matches and
+  exact tie break, encoded as matches + 0.5/(1 + summed residual). All likelihood variants use the same matches and
   candidate list. The per-match heuristic is
   log(p/(2*pi*2^2*lambda_camera)) - 0.5*residual, where lambda_camera is
   the training-estimated clutter density per map pixel times scale^2.
