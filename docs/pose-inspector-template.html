@@ -21,7 +21,7 @@
     <label>Experiment<select id="condition"><option value="repeat">Alternate pass</option><option value="same">Same-pass diagnostic</option></select></label>
   </div>
   <p id="passes"></p>
-  <div class="legend"><span><i class="truth"></i>Generated truth</span><span><i></i>Estimated footprint</span><label><input type="checkbox" id="truth" checked> Show truth</label></div>
+  <div class="legend"><span><i class="truth"></i>Generated truth</span><span><i></i>Estimated footprint</span><label><input type="checkbox" id="truth" checked> Show truth</label><label id="circleToggle"><input type="checkbox" id="circles" checked> Show detected circles</label></div>
   <div class="views">
     <div>
       <h3>Orbital map</h3><canvas id="map" class="map" width="256" height="256" aria-label="Lunar map with predicted and true camera footprints"></canvas>
@@ -41,7 +41,7 @@
       <button type="button" id="next">Next failed trial</button>
     </div>
   </div>
-  <p class="notice">The map and query use real LROC images; the unknown pose is a synthetic planar warp. Hybrid stress conditions change detector circles only, not the displayed raster. Display patches reconstruct the geometry from 8-bit contrast-stretched previews, not the original 16-bit C++ measurements. Joint success requires center ≤4 px, roll ≤7.5°, and scale error ≤12.5%.</p>
+  <p class="notice">The map and query use real LROC images; the unknown pose is a synthetic planar warp. Hybrid stress conditions change detector circles only, not the displayed raster. Circle overlays show filtered recorded per-frame detector outputs where available, not catalog truth. Display patches reconstruct the geometry from 8-bit contrast-stretched previews, not the original 16-bit C++ measurements. Joint success requires center ≤4 px, roll ≤7.5°, and scale error ≤12.5%.</p>
 </section>
 <section class="panel"><h2>Joint success · selected pair</h2><p>All recorded trials for the selected pair and experiment, across both directions.</p><div id="metrics"></div></section>
 <section class="panel"><h2>How C++ projects a camera pixel</h2><p>From <code>src/pose.cpp</code>: convert camera-relative coordinates to map coordinates, then bilinearly sample the map. Candidate search varies center, rotation and scale without using truth.</p><pre class="code">const double dx = x - half, dy = y - half;
@@ -52,23 +52,28 @@ const DATA=/*POSE_DATA*/;
 const names={controlled:"Apollo 17 tile 22 · opposite sun",controlled_same_sun:"Apollo 17 tile 22 · similar sun",controlled_tile59:"Apollo 17 tile 59 · opposite sun",controlled_king:"King Ejecta · transfer pilot"};
 const pixelMethods={intensity_ncc:"Intensity NCC",gradient_magnitude_ncc:"Gradient magnitude",unsigned_gradient:"Unsigned gradient",translation_only:"Translation only"};
 const hybridMethods={image:"Image only",geometry_fallback:"Geometry + fallback",positive_fallback:"Positive + fallback",all_fallback:"Misses + fallback",latent_fallback:"Latent + fallback",nominal_veto:"Nominal miss veto",latent_veto:"Latent miss veto"};
+const frameMethods=Object.fromEntries(Object.entries(hybridMethods).filter(([k])=>k!=="latent_fallback"));
 const $=id=>document.getElementById(id);
 function option(el,v,t){const o=document.createElement("option");o.value=v;o.textContent=t;el.append(o);}
 for(const p of DATA.pairs)option($("pair"),p.pair,names[p.pair]||p.pair);
-for(const [key,label] of Object.entries({hybrid_nominal:"Hybrid · nominal",hybrid_thinned:"Hybrid · missed detections",hybrid_thinned_clutter:"Hybrid · misses + clutter"})){
+for(const [key,label] of Object.entries({hybrid_nominal:"Hybrid · nominal",hybrid_thinned:"Hybrid · missed detections",hybrid_thinned_clutter:"Hybrid · misses + clutter",frame_original_archived:"Frame pilot · archived boxes",frame_original_frame:"Frame pilot · actual inference",frame_resized_archived:"Scale ablation · archived boxes",frame_resized_frame:"Scale ablation · resized input",frame_native_frame:"Scale ablation · native padded input"})){
  if(DATA.rows[key])option($("condition"),key,label);
 }
 function hybrid(){return $("condition").value.startsWith("hybrid_");}
+function frameMode(){return $("condition").value.startsWith("frame_");}
+function currentMethods(){return frameMode()?frameMethods:hybrid()?hybridMethods:pixelMethods;}
+function trialCount(){return frameMode()?4:hybrid()?16:8;}
 function configure(){
  const oldTrial=$("trial").value,oldMethod=$("method").value;
  $("trial").replaceChildren();$("method").replaceChildren();
- for(let i=0;i<(hybrid()?16:8);i++)option($("trial"),i,"Trial "+(i+1));
- for(const [m,label] of Object.entries(hybrid()?hybridMethods:pixelMethods))option($("method"),m,label);
- if(Number(oldTrial)<(hybrid()?16:8))$("trial").value=oldTrial||"0";
- const methods=hybrid()?hybridMethods:pixelMethods;
- $("method").value=oldMethod in methods?oldMethod:hybrid()?"nominal_veto":"unsigned_gradient";
+ for(let i=0;i<trialCount();i++)option($("trial"),i,"Trial "+(i+1));
+ for(const [m,label] of Object.entries(currentMethods()))option($("method"),m,label);
+ if(Number(oldTrial)<trialCount())$("trial").value=oldTrial||"0";
+ const methods=currentMethods();
+ $("method").value=oldMethod in methods?oldMethod:(hybrid()||frameMode())?"nominal_veto":"unsigned_gradient";
 }
-if(DATA.rows.hybrid_nominal)$("condition").value="hybrid_nominal";
+if(DATA.rows.frame_native_frame)$("condition").value="frame_native_frame";
+else if(DATA.rows.hybrid_nominal)$("condition").value="hybrid_nominal";
 configure();
 const images=new Map();
 function load(src){if(!images.has(src))images.set(src,new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;}));return images.get(src);}
@@ -90,7 +95,7 @@ let generation=0;
 async function render(){
  const s=selection(),token=++generation,rows=DATA.rows[s.condition];
  const r=rows.find(row=>isSelected(row,s));if(!r)throw Error("No recorded result for this selection");
- const other=s.condition==="same"?s.side:s.side==="a"?"b":"a",size=hybrid()?96:48;
+ const other=s.condition==="same"?s.side:s.side==="a"?"b":"a",size=(hybrid()||frameMode())?96:48;
  const [im,q]=await Promise.all([load(DATA.images[s.pair][other]),load(DATA.images[s.pair][s.side])]);
  if(token!==generation)return;
  const meta=DATA.pairs.find(p=>p.pair===s.pair);
@@ -100,18 +105,27 @@ async function render(){
  if($("truth").checked)outline(c,truth,"#ffc86b",true,size);
  outline(c,pred,"#75deca",false,size);
  patch($("query"),q,truth,size);patch($("pred"),im,pred,size);
+ const circleRows=DATA.circles[s.condition];
+ $("circleToggle").hidden=!circleRows;
+ if(circleRows&&$("circles").checked){
+    const qc=$("query").getContext("2d"),id=s.pair+"_"+s.side+"_"+s.trial;
+    qc.strokeStyle="#75deca";qc.lineWidth=.6;
+    for(const circle of circleRows.filter(c=>c.frame===id)){
+        qc.beginPath();qc.arc(size/2+Number(circle.x),size/2+Number(circle.y),Number(circle.diameter)/2,0,Math.PI*2);qc.stroke();
+    }
+ }
  for(const [id,k,factor,limit,suffix] of [["center","center_error_px",1,4,""],["roll","roll_error_deg",1,7.5,""],["scale","relative_scale_error",100,12.5,"%"]]){
    const v=Number(r[k])*factor;$(id).textContent=v.toFixed(1)+suffix;$(id).className=v<=limit?"ok":"bad";
  }
  const ok=r.joint_success==="1";$("verdict").textContent=ok?"Joint pose correct":"Joint pose incorrect";$("verdict").className=ok?"ok":"bad";
  $("coordinates").textContent="Estimated center ("+pred[0]+", "+pred[1]+"), roll "+pred[2]+"°, scale "+pred[3]+" map px / camera px.";
  const evidence=$("evidence");
- if(hybrid()){
+ if(hybrid()||frameMode()){
    const tail=r.nominal_tail===""?"No crater candidate":"Matched "+r.positive_matched+" / "+r.positive_expected+" expected · count tail "+Number(r.nominal_tail).toFixed(3)+" (nominal), "+Number(r.latent_tail).toFixed(3)+" (latent)";
-   evidence.textContent="Observed circles: "+r.observed+" (nominal "+r.nominal_observed+") · Scored poses: "+r.candidates+" · Selected source: "+r.source.replaceAll("_"," ")+". "+tail+".";
+   evidence.textContent="Observed circles: "+r.observed+(hybrid()?" (nominal "+r.nominal_observed+")":"")+" · Scored poses: "+r.candidates+" · Selected source: "+r.source.replaceAll("_"," ")+". "+tail+".";
  }else evidence.textContent="";
  $("metrics").replaceChildren();
- for(const [m,label] of Object.entries(hybrid()?hybridMethods:pixelMethods)){
+ for(const [m,label] of Object.entries(currentMethods())){
   const rs=rows.filter(x=>x.pair===s.pair&&x.method===m),n=rs.filter(x=>x.joint_success==="1").length;
   const row=document.createElement("div"),name=document.createElement("span"),track=document.createElement("div"),bar=document.createElement("div"),count=document.createElement("span");
   row.className="barrow";name.textContent=label;track.className="track";bar.className="bar"+(m===s.method?" active":"");bar.style.width=(100*n/rs.length)+"%";track.append(bar);count.textContent=n+"/"+rs.length;row.append(name,track,count);$("metrics").append(row);
@@ -119,7 +133,7 @@ async function render(){
  $("next").disabled=!rows.some(x=>x.pair===s.pair&&x.method===s.method&&x.joint_success==="0");
 }
 function refresh(){render().catch(e=>{$("verdict").textContent=e.message;$("verdict").className="bad";});}
-for(const id of ["pair","side","trial","method","truth"])$(id).addEventListener("change",refresh);
+for(const id of ["pair","side","trial","method","truth","circles"])$(id).addEventListener("change",refresh);
 $("condition").addEventListener("change",()=>{configure();refresh();});
 $("next").addEventListener("click",()=>{
  const s=selection(),cases=DATA.rows[s.condition].filter(x=>x.pair===s.pair&&x.method===s.method);

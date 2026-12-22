@@ -1,0 +1,562 @@
+{
+  "controlled": {
+    "archived": {
+      "median_observed": 5.5,
+      "oracle_joint": 8,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.7778422588949998
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.4147107486850001
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.4147107486850001
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.4147107486850001
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 7,
+          "miss_veto": 1,
+          "no_candidate": 0,
+          "median_center_px": 1.3057454376250002
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.4147107486850001
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 2.0,
+      "oracle_joint": 4,
+      "candidate_available": 5,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.7778422588949998
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 2,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 14.321818322854998
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 3,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 27.157203114155
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 3.9740005575899997
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 4,
+          "miss_veto": 1,
+          "no_candidate": 3,
+          "median_center_px": 4.0484535483599995
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 3,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 27.157203114155
+        }
+      }
+    }
+  },
+  "controlled_same_sun": {
+    "archived": {
+      "median_observed": 5.5,
+      "oracle_joint": 8,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.324773789255
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.2508742019949999
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.2078265263199999
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.2078265263199999
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 7,
+          "miss_veto": 1,
+          "no_candidate": 0,
+          "median_center_px": 1.116723226635
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.2078265263199999
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 2.5,
+      "oracle_joint": 4,
+      "candidate_available": 5,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.324773789255
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 13.69803362769
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 2.497981938565
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 2.689417203125
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 2,
+          "miss_veto": 3,
+          "no_candidate": 3,
+          "median_center_px": 1.324773789255
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 5,
+          "miss_veto": 0,
+          "no_candidate": 3,
+          "median_center_px": 2.497981938565
+        }
+      }
+    }
+  },
+  "controlled_tile59": {
+    "archived": {
+      "median_observed": 0.0,
+      "oracle_joint": 0,
+      "candidate_available": 1,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 3.5463416743650003
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 3.5463416743650003
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 3.5463416743650003
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 3.5463416743650003
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 3.5463416743650003
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 3.5463416743650003
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 0.0,
+      "oracle_joint": 0,
+      "candidate_available": 1,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 3.5463416743650003
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 11.193011187235
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 11.193011187235
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 11.193011187235
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 11.193011187235
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 4,
+          "crater_selected": 1,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 11.193011187235
+        }
+      }
+    }
+  },
+  "controlled_king": {
+    "archived": {
+      "median_observed": 7.5,
+      "oracle_joint": 8,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.324773789255
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.05097284252
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.05097284252
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.034888578925
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.05097284252
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.05097284252
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 8.0,
+      "oracle_joint": 8,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.324773789255
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.74231396835
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.06123146263
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 5,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.142068212245
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 6,
+          "miss_veto": 2,
+          "no_candidate": 0,
+          "median_center_px": 1.48294408866
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 7,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.06123146263
+        }
+      }
+    }
+  },
+  "all": {
+    "archived": {
+      "median_observed": 5.0,
+      "oracle_joint": 24,
+      "candidate_available": 25,
+      "methods": {
+        "image": {
+          "cases": 32,
+          "joint_success": 27,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.7778422588949998
+        },
+        "geometry_fallback": {
+          "cases": 32,
+          "joint_success": 25,
+          "crater_selected": 25,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 1.39684873731
+        },
+        "positive_fallback": {
+          "cases": 32,
+          "joint_success": 25,
+          "crater_selected": 25,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 1.39684873731
+        },
+        "all_fallback": {
+          "cases": 32,
+          "joint_success": 27,
+          "crater_selected": 25,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 1.39684873731
+        },
+        "nominal_veto": {
+          "cases": 32,
+          "joint_success": 27,
+          "crater_selected": 23,
+          "miss_veto": 2,
+          "no_candidate": 7,
+          "median_center_px": 1.21464213794
+        },
+        "latent_veto": {
+          "cases": 32,
+          "joint_success": 25,
+          "crater_selected": 25,
+          "miss_veto": 0,
+          "no_candidate": 7,
+          "median_center_px": 1.39684873731
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 2.0,
+      "oracle_joint": 16,
+      "candidate_available": 19,
+      "methods": {
+        "image": {
+          "cases": 32,
+          "joint_success": 27,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 1.7778422588949998
+        },
+        "geometry_fallback": {
+          "cases": 32,
+          "joint_success": 17,
+          "crater_selected": 19,
+          "miss_veto": 0,
+          "no_candidate": 13,
+          "median_center_px": 3.302635907025
+        },
+        "positive_fallback": {
+          "cases": 32,
+          "joint_success": 20,
+          "crater_selected": 19,
+          "miss_veto": 0,
+          "no_candidate": 13,
+          "median_center_px": 2.83260652986
+        },
+        "all_fallback": {
+          "cases": 32,
+          "joint_success": 18,
+          "crater_selected": 19,
+          "miss_veto": 0,
+          "no_candidate": 13,
+          "median_center_px": 3.04063546765
+        },
+        "nominal_veto": {
+          "cases": 32,
+          "joint_success": 23,
+          "crater_selected": 13,
+          "miss_veto": 6,
+          "no_candidate": 13,
+          "median_center_px": 2.142068212245
+        },
+        "latent_veto": {
+          "cases": 32,
+          "joint_success": 20,
+          "crater_selected": 19,
+          "miss_veto": 0,
+          "no_candidate": 13,
+          "median_center_px": 2.83260652986
+        }
+      }
+    }
+  }
+}

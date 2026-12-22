@@ -15,6 +15,9 @@ def main():
     parser.add_argument("template", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--hybrid-results", type=Path)
+    parser.add_argument("--frame-results", type=Path)
+    parser.add_argument("--scale-resized", type=Path)
+    parser.add_argument("--scale-native", type=Path)
     args = parser.parse_args()
     meta = json.loads((args.data / "provenance.json").read_text())
     images = {pair: {side: display_png(args.data / pair / f"{side}.pgm")
@@ -31,7 +34,22 @@ def main():
             if len(subset) != len(PAIRS)*2*16*7:
                 raise ValueError("Incomplete hybrid stress cases; run make hybrid-check")
             rows["hybrid_"+condition] = subset
-    data = {"images": images, "pairs": meta["pairs"], "rows": rows}
+    circles = {}
+    for label, directory in (("original", args.frame_results), ("resized", args.scale_resized), ("native", args.scale_native)):
+        if not directory:
+            continue
+        frame = read_csv(directory / "frame-cases.csv")
+        for source in ("archived", "frame"):
+            if source == "archived" and label == "native":
+                continue  # same archived experiment as resized adapter
+            subset = [r for r in frame if r["observation_source"] == source]
+            if len(subset) != len(PAIRS)*2*4*6:
+                raise ValueError("Incomplete per-frame pose cases")
+            key = f"frame_{label}_{source}"
+            rows[key] = subset
+            if source == "frame":
+                circles[key] = read_csv(directory / "frame-observations.csv")
+    data = {"images": images, "pairs": meta["pairs"], "rows": rows, "circles": circles}
     template = args.template.read_text()
     if template.count("/*POSE_DATA*/") != 1:
         raise ValueError("Expected exactly one data placeholder")

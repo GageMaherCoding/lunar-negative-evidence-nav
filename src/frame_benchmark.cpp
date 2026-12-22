@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <charconv>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -15,7 +16,7 @@
 
 namespace {
 constexpr int size=96,trials=4;
-constexpr std::uint64_t seed=20270127;
+constexpr std::uint64_t default_seed=20270127;
 using lunar::experiment::Pair;
 using lunar::experiment::Fitted;
 
@@ -80,7 +81,7 @@ void run_source(const Pair& pair,char side,int trial,std::string_view source,
     row("latent_veto",positive,positive&&tail.latent_tail<.05);
 }
 void evaluate(const Pair& pair,char side,const Fitted& fitted,const std::filesystem::path& directory,
-              bool exporting,std::ostream& out) {
+              bool exporting,std::ostream& out,std::uint64_t seed) {
     const auto& query=side=='a'?pair.a:pair.b;
     const auto& map=side=='a'?pair.b:pair.a;
     std::mt19937_64 rng(seed);
@@ -102,8 +103,14 @@ void evaluate(const Pair& pair,char side,const Fitted& fitted,const std::filesys
 }
 
 int main(int argc,char** argv) {
-    if(argc!=4){std::cerr<<"Usage: frame_benchmark DATA_DIRECTORY FRAME_DIRECTORY export|evaluate\n";return 2;}
+    if(argc!=4 && argc!=5){std::cerr<<"Usage: frame_benchmark DATA_DIRECTORY FRAME_DIRECTORY export|evaluate [SEED]\n";return 2;}
     try {
+        std::uint64_t seed=default_seed;
+        if(argc==5) {
+            const std::string_view value=argv[4];
+            const auto parsed=std::from_chars(value.data(),value.data()+value.size(),seed);
+            if(parsed.ec!=std::errc{}||parsed.ptr!=value.data()+value.size())throw std::invalid_argument("invalid seed");
+        }
         const std::filesystem::path data=argv[1],directory=argv[2];
         const std::string_view mode=argv[3];
         if(mode!="export"&&mode!="evaluate")throw std::invalid_argument("mode must be export or evaluate");
@@ -119,7 +126,7 @@ int main(int argc,char** argv) {
         if(exporting)out<<"frame,pair,query_side,trial\n";
         else out<<"pair,split,query_side,trial,observation_source,method,true_x,true_y,true_roll,true_scale,observed,candidates,oracle_joint,positive_matched,positive_expected,nominal_tail,latent_tail,source,pred_x,pred_y,pred_roll,pred_scale,center_error_px,roll_error_deg,relative_scale_error,joint_success\n";
         for(const auto& pair:pairs) {
-            evaluate(pair,'a',fitted,directory,exporting,out);evaluate(pair,'b',fitted,directory,exporting,out);
+            evaluate(pair,'a',fitted,directory,exporting,out,seed);evaluate(pair,'b',fitted,directory,exporting,out,seed);
             std::cout<<(exporting?"Exported ":"Evaluated ")<<pair.spec.name<<'\n';
         }
         if(!out)throw std::runtime_error("failed writing frame results");

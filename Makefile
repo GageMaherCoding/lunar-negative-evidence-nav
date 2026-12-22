@@ -276,7 +276,7 @@ frame-evaluate: build/frame_benchmark
 .PHONY: frame-replay frame-reproduce frame-data-sanitize
 frame-replay: frame-export
 	python3 scripts/infer_frame_detections.py build/frames --replay results/frame-observations.csv
-	cp results/frame-observations.csv build/frames/frame-observations.csv
+	cp results/frame-observations.csv results/frame-detector-provenance.json build/frames/
 	./build/frame_benchmark data build/frames evaluate
 	python3 scripts/summarize_frame_detector.py build/frames build/frames/frame-summary.json
 
@@ -285,7 +285,7 @@ frame-reproduce: frame-replay
 	cmp results/frame-summary.json build/frames/frame-summary.json
 	./build/frame_benchmark data build/frames-reproduction export
 	python3 scripts/infer_frame_detections.py build/frames-reproduction --replay results/frame-observations.csv
-	cp results/frame-observations.csv build/frames-reproduction/frame-observations.csv
+	cp results/frame-observations.csv results/frame-detector-provenance.json build/frames-reproduction/
 	./build/frame_benchmark data build/frames-reproduction evaluate
 	python3 scripts/summarize_frame_detector.py build/frames-reproduction build/frames-reproduction/frame-summary.json
 	cmp results/frame-cases.csv build/frames-reproduction/frame-cases.csv
@@ -295,3 +295,37 @@ frame-data-sanitize: frame-replay
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FRAME_SOURCES) -o build/frame_benchmark_san
 	./build/frame_benchmark_san data build/frames evaluate
 	cmp results/frame-cases.csv build/frames/frame-cases.csv
+
+.PHONY: scale-export scale-evaluate scale-replay scale-data-sanitize
+scale-export: build/frame_benchmark
+	./build/frame_benchmark data build/scale-resized export 20270128
+	./build/frame_benchmark data build/scale-native export 20270128
+	python3 scripts/test_frame_adapter.py
+
+scale-evaluate: build/frame_benchmark
+	./build/frame_benchmark data build/scale-resized evaluate 20270128
+	./build/frame_benchmark data build/scale-native evaluate 20270128
+	python3 scripts/summarize_frame_detector.py build/scale-resized build/scale-resized/frame-summary.json
+	python3 scripts/summarize_frame_detector.py build/scale-native build/scale-native/frame-summary.json
+	python3 scripts/summarize_scale_adapter.py build/scale-resized build/scale-native build/scale-summary.json
+
+scale-replay: scale-export
+	python3 scripts/infer_frame_detections.py build/scale-resized --replay results/native-scale/resized/frame-observations.csv
+	python3 scripts/infer_frame_detections.py build/scale-native --replay results/native-scale/native/frame-observations.csv
+	for variant in resized native; do cp results/native-scale/$$variant/frame-observations.csv results/native-scale/$$variant/frame-detector-provenance.json build/scale-$$variant/; done
+	$(MAKE) scale-evaluate
+	for variant in resized native; do cmp results/native-scale/$$variant/frame-cases.csv build/scale-$$variant/frame-cases.csv && cmp results/native-scale/$$variant/frame-summary.json build/scale-$$variant/frame-summary.json || exit 1; done
+	cmp results/native-scale/scale-summary.json build/scale-summary.json
+
+scale-data-sanitize: scale-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FRAME_SOURCES) -o build/frame_benchmark_san
+	./build/frame_benchmark_san data build/scale-resized evaluate 20270128
+	./build/frame_benchmark_san data build/scale-native evaluate 20270128
+	cmp results/native-scale/resized/frame-cases.csv build/scale-resized/frame-cases.csv
+	cmp results/native-scale/native/frame-cases.csv build/scale-native/frame-cases.csv
+
+.PHONY: full-inspector
+full-inspector: | build
+	mkdir -p build/repeat
+	python3 scripts/build_pose_inspector.py data results docs/pose-inspector-template.html build/repeat/full-inspector.html --hybrid-results results --frame-results results --scale-resized results/native-scale/resized --scale-native results/native-scale/native
+	node scripts/test_pose_inspector.mjs build/repeat/full-inspector.html

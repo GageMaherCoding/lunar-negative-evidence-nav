@@ -32,7 +32,7 @@ def frames(directory):
     return names
 
 
-def filtered(result):
+def filtered(result,native=False):
     circles = []
     if len(result["boxes"]) != len(result["scores"]):
         raise ValueError("Detector output lengths differ")
@@ -42,12 +42,13 @@ def filtered(result):
             raise ValueError("Nonfinite box/score")
         if not 0<=score<=1:
             raise ValueError("Detector score out of range")
-        if score<THRESHOLD or not (0<=x1<x2<=MODEL_SIZE and 0<=y1<y2<=MODEL_SIZE):
+        border=(MODEL_SIZE-SIZE)//2 if native else 0
+        if score<THRESHOLD or not (border<=x1<x2<=MODEL_SIZE-border and border<=y1<y2<=MODEL_SIZE-border):
             continue
-        scale=SIZE/MODEL_SIZE
+        scale=1 if native else SIZE/MODEL_SIZE
         d=math.sqrt((x2-x1)*(y2-y1))*scale
-        x=(x1+x2)*scale/2-SIZE/2
-        y=(y1+y2)*scale/2-SIZE/2
+        x=(x1+x2)*scale/2-SIZE/2-border
+        y=(y1+y2)*scale/2-SIZE/2-border
         bound=(SIZE-1)/2-d/2-1
         if abs(x)<=bound and abs(y)<=bound:
             circles.append(tuple(f"{v:.12g}" for v in (x,y,d)))
@@ -58,7 +59,7 @@ def write_circles(directory,name,circles):
     (directory/f"{name}.tsv").write_text("".join("\t".join(row)+"\n" for row in circles))
 
 
-def infer(directory,source):
+def infer(directory,source,native=False):
     # The existing local model and package environment are reused, not downloaded.
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ.setdefault("HF_HOME",str(source/"work/huggingface"))
@@ -78,7 +79,8 @@ def infer(directory,source):
     rows=[]
     meta={"checkpoint_sha256":sha256(checkpoint),"backbone_config_sha256":sha256(config),
           "torch_version":str(torch.__version__),"numpy_version":np.__version__,
-          "confidence_threshold":THRESHOLD,"target_dn":TARGET,"frames":{}}
+          "confidence_threshold":THRESHOLD,"target_dn":TARGET,
+          "adapter":"native_pad" if native else "resize","frames":{}}
     header=b"P5\n96 96\n65535\n"
     for name in names:
         start=perf_counter()
@@ -87,13 +89,16 @@ def infer(directory,source):
         if not raw.startswith(header) or len(raw)!=len(header)+SIZE*SIZE*2:
             raise ValueError(f"Unexpected camera PGM {path}")
         frame=np.frombuffer(raw[len(header):],dtype=">u2").astype(np.float32).reshape(SIZE,SIZE)/65535
-        resized=np.array(Image.fromarray(frame).resize((MODEL_SIZE,MODEL_SIZE),Image.Resampling.BILINEAR))
+        resized=frame if native else np.array(Image.fromarray(frame).resize((MODEL_SIZE,MODEL_SIZE),Image.Resampling.BILINEAR))
         lo,hi=np.percentile(resized,[10,90])
         if not hi>lo:
             raise ValueError(f"Constant frame {name}")
         chip=np.rint(TARGET[0]+(resized-lo)*(TARGET[1]-TARGET[0])/(hi-lo)).clip(0,255).astype(np.uint8)
+        if native:
+            padding=(MODEL_SIZE-SIZE)//2
+            chip=np.pad(chip,padding,constant_values=60)
         result=detect(model,chip)
-        circles=filtered(result)
+        circles=filtered(result,native)
         raw_json=directory/f"{name}-raw.json"
         raw_json.write_text(json.dumps(result,allow_nan=False)+"\n")
         write_circles(directory,name,circles)
@@ -124,8 +129,9 @@ def main():
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--model-project",type=Path)
     group.add_argument("--replay",type=Path)
+    parser.add_argument("--native-pad",action="store_true",help="Keep native 96px scale in 256px constant padding")
     args=parser.parse_args()
-    if args.model_project:infer(args.directory.resolve(),args.model_project.resolve())
+    if args.model_project:infer(args.directory.resolve(),args.model_project.resolve(),args.native_pad)
     else:replay(args.directory,args.replay)
 
 

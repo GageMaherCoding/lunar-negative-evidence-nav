@@ -2,6 +2,7 @@
 """Validate paired frame-detector results and summarize real detector replay."""
 import argparse
 import csv
+import hashlib
 import json
 import math
 from collections import defaultdict
@@ -38,6 +39,14 @@ def main():
             x,y,d=(float(r[k]) for k in ("x","y","diameter"))
             assert d>0 and abs(x)+d/2+1<=47.5+1e-8 and abs(y)+d/2+1<=47.5+1e-8
             observed[r["frame"]]+=1
+    provenance=a.directory/"frame-detector-provenance.json"
+    if provenance.exists():
+        detector=json.loads(provenance.read_text())
+        assert len(detector["frames"])==32
+        assert set(observed)<=set(detector["frames"])
+        for name,spec in detector["frames"].items():
+            assert hashlib.sha256((a.directory/f"{name}.pgm").read_bytes()).hexdigest()==spec["pgm_sha256"]
+            assert observed[name]==spec["retained"]
     for r in rows:
         assert len(r)==26 and None not in r
         key=tuple(r[k] for k in ("pair","query_side","trial","observation_source","method"))

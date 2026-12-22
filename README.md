@@ -175,6 +175,24 @@ make frame-reproduce
 make frame-data-sanitize
 ```
 
+## Milestone 8: native-scale detector ablation
+
+The same model processes 32 new rendered frames with either resized
+or native-padded inputs. Native padding reduces median observations
+from 21.5 to 2 but reduces crater oracle recall from 24/32 to 16/32.
+It fails the preregistered joint-success improvement target.
+The nominal count veto helps the native variant (20 to 23 correct)
+but still trails image-only (27). See [protocol](docs/native-scale-protocol.md)
+and [results](docs/native-scale-results.md).
+
+The full visual inspector includes actual detector-circle overlays,
+all measured pose results and failure navigation:
+
+```sh
+make full-inspector
+open build/repeat/full-inspector.html  # macOS
+```
+
 ## Work ahead
 
 1. Reproduce orbital map registration on repeat lunar observations. Freeze

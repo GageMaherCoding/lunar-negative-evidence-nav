@@ -41,8 +41,8 @@ const tested=await vm.runInContext(`
         $("pair").value=r.pair;$("side").value=r.query_side;$("trial").value=r.trial;$("method").value=r.method;
         await render();
         if($("verdict").textContent!==(r.joint_success==="1"?"Joint pose correct":"Joint pose incorrect"))throw Error("Wrong case verdict");
-        if($("query").width!==(condition.startsWith("hybrid_")?96:48))throw Error("Wrong patch size");
-        if($("metrics").children.length!==(condition.startsWith("hybrid_")?7:4))throw Error("Missing method metrics");
+        if($("query").width!==(condition.startsWith("hybrid_")||condition.startsWith("frame_")?96:48))throw Error("Wrong patch size");
+        if($("metrics").children.length!==(condition.startsWith("frame_")?6:condition.startsWith("hybrid_")?7:4))throw Error("Missing method metrics");
         n++;
     }
  }
