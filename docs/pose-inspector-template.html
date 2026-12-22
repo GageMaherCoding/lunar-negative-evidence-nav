@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar planar pose inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#11171e;--panel:#1b2530;--line:#334554;--muted:#9badba;--fg:#edf4f7;--true:#ffc86b;--pred:#75deca;--error:#ff8b87}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--fg);max-width:1180px;padding:28px;font:15px/1.5 system-ui,sans-serif}h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 8px}h2{font-size:19px;margin:0 0 10px}h3{font-size:14px;margin:0 0 7px}p{color:var(--muted);margin:7px 0 14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:block;color:var(--muted);font-size:12px}select{display:block;width:100%;margin-top:4px;border:1px solid #506170;background:#101a22;color:var(--fg);border-radius:6px;padding:9px;font:inherit}button{cursor:pointer;color:var(--fg);background:#263746;border:1px solid #566a78;border-radius:7px;padding:7px 12px;font:inherit}.views{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}.map{width:100%;max-height:490px;aspect-ratio:1;object-fit:contain;background:#0b1118;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated}.patches{display:grid;grid-template-columns:1fr 1fr;gap:10px}.patch{width:100%;aspect-ratio:1;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px}canvas{display:block}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0 12px}.legend i{width:13px;height:13px;display:inline-block;border:2px solid var(--pred);vertical-align:middle;margin-right:5px}.legend .truth{border-color:var(--true);border-style:dashed}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:13px 0}.stat{border:1px solid var(--line);background:#111b23;border-radius:8px;padding:9px}.stat strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:11px}.ok{color:var(--pred)}.bad{color:var(--error)}.barrow{display:grid;grid-template-columns:155px 1fr 55px;align-items:center;gap:9px;margin:10px 0;font-size:13px}.track{height:10px;border-radius:6px;background:#0c1319;overflow:hidden}.bar{height:100%;background:#7b94a4}.active{background:var(--pred)}.code{white-space:pre-wrap;background:#101820;border-radius:7px;padding:14px;font:13px/1.5 ui-monospace,monospace}.notice{padding-left:10px;border-left:3px solid var(--true)}@media(max-width:720px){body{padding:12px}.views{grid-template-columns:1fr}.barrow{grid-template-columns:112px 1fr 42px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<h1>Estimate the camera pose</h1>
+<p>Real lunar repeat-pass imagery · Recorded C++ four-parameter similarity search</p>
+<section class="panel">
+  <div class="inputs">
+    <label>Image pair<select id="pair"></select></label>
+    <label>Query image<select id="side"><option value="a">Pass A</option><option value="b">Pass B</option></select></label>
+    <label>Camera pose trial<select id="trial"></select></label>
+    <label>Matching method<select id="method"></select></label>
+    <label>Experiment<select id="condition"><option value="repeat">Alternate pass</option><option value="same">Same-pass diagnostic</option></select></label>
+  </div>
+  <p id="passes"></p>
+  <div class="legend"><span><i class="truth"></i>Generated truth</span><span><i></i>Estimated footprint</span><label><input type="checkbox" id="truth" checked> Show truth</label></div>
+  <div class="views">
+    <div>
+      <h3>Orbital map</h3><canvas id="map" class="map" width="256" height="256" aria-label="Lunar map with predicted and true camera footprints"></canvas>
+    </div>
+    <div>
+      <div class="patches">
+        <div><h3>Observed camera patch</h3><canvas id="query" class="patch" width="48" height="48" aria-label="Observed camera patch"></canvas></div>
+        <div><h3>Estimated map patch</h3><canvas id="pred" class="patch" width="48" height="48" aria-label="Estimated map patch"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="center">—</strong><span>Center error (px)</span></div>
+        <div class="stat"><strong id="roll">—</strong><span>Roll error (°)</span></div>
+        <div class="stat"><strong id="scale">—</strong><span>Relative scale error</span></div>
+      </div>
+      <h2 id="verdict" aria-live="polite"></h2>
+      <p id="coordinates"></p>
+      <button type="button" id="next">Next failed trial</button>
+    </div>
+  </div>
+  <p class="notice">The map and query use real LROC images; the unknown pose is a synthetic planar warp. Display patches reconstruct the geometry from 8-bit contrast-stretched previews, not the original 16-bit C++ measurements. Joint success requires center ≤4 px, roll ≤7.5°, and scale error ≤12.5%.</p>
+</section>
+<section class="panel"><h2>Joint success · selected pair</h2><p>All 16 trials across both directions; changing the selected trial does not change these counts.</p><div id="metrics"></div></section>
+<section class="panel"><h2>How C++ projects a camera pixel</h2><p>From <code>src/pose.cpp</code>: convert camera-relative coordinates to map coordinates, then bilinearly sample the map. Candidate search varies center, rotation and scale without using truth.</p><pre class="code">const double dx = x - half, dy = y - half;
+return {pose.center_x + pose.scale * (r.cos * dx - r.sin * dy),
+        pose.center_y + pose.scale * (r.sin * dx + r.cos * dy)};</pre><p>The observed hard-case failures are not hidden. The coarse search only refines five separated candidates per metric. The inspector displays recorded results; no JavaScript estimator is substituted for the C++ implementation.</p></section>
+<script>
+const DATA=/*POSE_DATA*/;
+const names={controlled:"Apollo 17 tile 22 · opposite sun",controlled_same_sun:"Apollo 17 tile 22 · similar sun",controlled_tile59:"Apollo 17 tile 59 · opposite sun",controlled_king:"King Ejecta · transfer pilot"};
+const methods={intensity_ncc:"Intensity NCC",gradient_magnitude_ncc:"Gradient magnitude",unsigned_gradient:"Unsigned gradient",translation_only:"Translation only"};
+const $=id=>document.getElementById(id);
+function option(el,v,t){const o=document.createElement("option");o.value=v;o.textContent=t;el.append(o);}
+for(const p of DATA.pairs)option($("pair"),p.pair,names[p.pair]||p.pair);
+for(let i=0;i<8;i++)option($("trial"),i,"Trial "+(i+1));
+for(const [m,label] of Object.entries(methods))option($("method"),m,label);
+$("method").value="unsigned_gradient";
+const images=new Map();
+function load(src){if(!images.has(src))images.set(src,new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;}));return images.get(src);}
+function pose(row,prefix){return ["x","y","roll","scale"].map(k=>Number(row[prefix+"_"+k]));}
+function outline(c,[x,y,roll,scale],color,dash){
+ c.save();c.translate(x+.5,y+.5);c.rotate(roll*Math.PI/180);c.scale(scale,scale);
+ c.strokeStyle=color;c.lineWidth=1.8/scale;if(dash)c.setLineDash([4/scale,3/scale]);
+ c.strokeRect(-23.5,-23.5,47,47);
+ c.beginPath();c.moveTo(-5,-23.5);c.lineTo(0,-29);c.lineTo(5,-23.5);c.stroke();c.restore();
+}
+function patch(canvas,img,[x,y,roll,scale]){
+ const c=canvas.getContext("2d");c.resetTransform();c.clearRect(0,0,48,48);c.save();
+ c.translate(24,24);c.scale(1/scale,1/scale);c.rotate(-roll*Math.PI/180);c.translate(-x-.5,-y-.5);
+ c.drawImage(img,0,0);c.restore();
+}
+function selection(){return {pair:$("pair").value,side:$("side").value,trial:$("trial").value,method:$("method").value,condition:$("condition").value};}
+function isSelected(r,s){return r.pair===s.pair&&r.query_side===s.side&&r.trial===s.trial&&r.method===s.method;}
+let generation=0;
+async function render(){
+ const s=selection(),token=++generation,rows=DATA.rows[s.condition];
+ const r=rows.find(row=>isSelected(row,s));if(!r)throw Error("No recorded result for this selection");
+ const other=s.condition==="same"?s.side:s.side==="a"?"b":"a";
+ const [im,q]=await Promise.all([load(DATA.images[s.pair][other]),load(DATA.images[s.pair][s.side])]);
+ if(token!==generation)return;
+ const meta=DATA.pairs.find(p=>p.pair===s.pair);
+ $("passes").textContent="Map: "+meta.pass_ids[other]+" · Query: "+meta.pass_ids[s.side];
+ const truth=pose(r,"true"),pred=pose(r,"pred"),c=$("map").getContext("2d");
+ c.clearRect(0,0,256,256);c.drawImage(im,0,0);
+ if($("truth").checked)outline(c,truth,"#ffc86b",true);
+ outline(c,pred,"#75deca",false);
+ patch($("query"),q,truth);patch($("pred"),im,pred);
+ for(const [id,k,factor,limit,suffix] of [["center","center_error_px",1,4,""],["roll","roll_error_deg",1,7.5,""],["scale","relative_scale_error",100,12.5,"%"]]){
+   const v=Number(r[k])*factor;$(id).textContent=v.toFixed(1)+suffix;$(id).className=v<=limit?"ok":"bad";
+ }
+ const ok=r.joint_success==="1";$("verdict").textContent=ok?"Joint pose correct":"Joint pose incorrect";$("verdict").className=ok?"ok":"bad";
+ $("coordinates").textContent="Estimated center ("+pred[0]+", "+pred[1]+"), roll "+pred[2]+"°, scale "+pred[3]+" map px / camera px.";
+ $("metrics").replaceChildren();
+ for(const [m,label] of Object.entries(methods)){
+  const rs=rows.filter(x=>x.pair===s.pair&&x.method===m),n=rs.filter(x=>x.joint_success==="1").length;
+  const row=document.createElement("div"),name=document.createElement("span"),track=document.createElement("div"),bar=document.createElement("div"),count=document.createElement("span");
+  row.className="barrow";name.textContent=label;track.className="track";bar.className="bar"+(m===s.method?" active":"");bar.style.width=(100*n/rs.length)+"%";track.append(bar);count.textContent=n+"/"+rs.length;row.append(name,track,count);$("metrics").append(row);
+ }
+ $("next").disabled=!rows.some(x=>x.pair===s.pair&&x.method===s.method&&x.joint_success==="0");
+}
+function refresh(){render().catch(e=>{$("verdict").textContent=e.message;$("verdict").className="bad";});}
+for(const id of ["pair","side","trial","method","condition","truth"])$(id).addEventListener("change",refresh);
+$("next").addEventListener("click",()=>{
+ const s=selection(),cases=DATA.rows[s.condition].filter(x=>x.pair===s.pair&&x.method===s.method);
+ const start=cases.findIndex(r=>isSelected(r,s));
+ for(let i=1;i<=cases.length;i++){const r=cases[(start+i)%cases.length];if(r.joint_success==="0"){$("side").value=r.query_side;$("trial").value=r.trial;refresh();break;}}
+});
+refresh();
+</script>
+</body>
+</html>

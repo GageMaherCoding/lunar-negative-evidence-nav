@@ -120,6 +120,8 @@ and [results and limitations](docs/similarity-pose-results.md).
 ```sh
 make pose-check
 make pose-reproduce
+make pose-inspector
+open build/repeat/pose-inspector.html  # macOS
 ```
 
 ## Work ahead

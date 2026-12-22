@@ -179,3 +179,7 @@ pose-data-sanitize: | build
 	./build/pose_benchmark_san data build/pose-sanitized
 	./build/pose_benchmark_san data build/pose-sanitized --same-pass
 	python3 scripts/summarize_pose.py build/pose-sanitized build/pose-sanitized-stable
+
+.PHONY: pose-inspector
+pose-inspector: pose-check
+	python3 scripts/build_pose_inspector.py data build/pose-stable docs/pose-inspector-template.html build/repeat/pose-inspector.html
