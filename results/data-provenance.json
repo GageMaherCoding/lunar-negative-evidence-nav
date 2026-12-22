@@ -1,0 +1,170 @@
+{
+  "confidence_threshold": 0.662857,
+  "encoding": "PGM P5 unsigned 16-bit big-endian, round(I/F*65535)",
+  "pairs": [
+    {
+      "pair": "controlled",
+      "split": "development",
+      "image_id": 22,
+      "geotransform": [
+        -4251485.7,
+        0.9,
+        0.0,
+        612345.6000000001,
+        0.0,
+        -0.9
+      ],
+      "effective_grid_resolution_m": 1.2,
+      "archive_site_page": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E199N0308",
+      "sombench_labels": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/main/annotations_train.json",
+      "pass_ids": {
+        "a": "NAC_PHO_E199N0308_M1116323350L",
+        "b": "NAC_PHO_E199N0308_M129086118L"
+      },
+      "source_sha256": {
+        "work/controlled/pair.npz": "267435faebfe5f3ca2b2e1bca3986669527bfb83932fffa2bb17dbcedbbfb097",
+        "work/controlled/metadata.json": "44003b9bf227156de6162a21b55dd146ca5613cc1c17974f1843f36223316c69",
+        "work/controlled/labels.json": "ef2797671c65b862575a5e543393ba6aef19ab2aaf82a1d74ee33c1884f57076",
+        "work/controlled/detections/contrast_a.json": "2700b77a9e67158e6035b858a0efedc4d94b6a9b83d449a5f624e7455a447124",
+        "work/controlled/detections/contrast_b.json": "74f1e66b8820c9590725237840b2ad379eb4eff5c486f664a14ad6650617452b"
+      },
+      "output_sha256": {
+        "a.pgm": "9328341cce50b22a8b0164b96dbc137d17e25a058fc992a8ab129dbb45c65f9c",
+        "a_catalog.tsv": "cc66629cf2f17b89ec1eb0cac676b51ef60a97a9b21a059e4990cb636de474fe",
+        "a_detections.tsv": "4129d07fe47e40f941c01a62cba939d6c121cf4cff3defb3fbb3ed20ca961da1",
+        "b.pgm": "8d35348f3a6b22be92146f46d954f3c859d1821ff9ea392b629586f80224e881",
+        "b_catalog.tsv": "efe61a7c8143b13bf4866e60b697bb0b06e474f8b26a91993d26375db46e3a68",
+        "b_detections.tsv": "8afe7b1a61319f2c906ab2ef5d644d037b9157221b9553d1eba847820997849b"
+      },
+      "counts": {
+        "a_catalog": 140,
+        "a_detections": 52,
+        "b_catalog": 140,
+        "b_detections": 106
+      }
+    },
+    {
+      "pair": "controlled_same_sun",
+      "split": "development",
+      "image_id": 22,
+      "geotransform": [
+        -4251485.7,
+        0.9,
+        0.0,
+        612345.6000000001,
+        0.0,
+        -0.9
+      ],
+      "effective_grid_resolution_m": 1.2,
+      "archive_site_page": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E199N0308",
+      "sombench_labels": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/main/annotations_train.json",
+      "pass_ids": {
+        "a": "NAC_PHO_E199N0308_M1116323350L",
+        "b": "NAC_PHO_E199N0308_M1190519017R"
+      },
+      "source_sha256": {
+        "work/controlled_same_sun/pair.npz": "ea41f39053c91f2705cb310050f9845958c82d2b4185edfeb3055804fcfd3c4d",
+        "work/controlled_same_sun/metadata.json": "edd15070234202f700b4fd7a1cb52608e8e962d610ed39b42f39eb4b8524733f",
+        "work/controlled_same_sun/labels.json": "ef2797671c65b862575a5e543393ba6aef19ab2aaf82a1d74ee33c1884f57076",
+        "work/controlled_same_sun/detections/contrast_a.json": "178d61c94c8da7e73e49fc799f5ad45acc1d9a743598821df077ff7b79f7e169",
+        "work/controlled_same_sun/detections/contrast_b.json": "f2dbe1c31cb37519548e1c0889798cf5048ddc422b399c4d4664516c0f7be055"
+      },
+      "output_sha256": {
+        "a.pgm": "9328341cce50b22a8b0164b96dbc137d17e25a058fc992a8ab129dbb45c65f9c",
+        "a_catalog.tsv": "cc66629cf2f17b89ec1eb0cac676b51ef60a97a9b21a059e4990cb636de474fe",
+        "a_detections.tsv": "e5aed89666afa16d11bcbcc633fcc43fdc62a95f5c33a1e3ab2ea3892cd14186",
+        "b.pgm": "9e7cc64397af84ad3098e39fbf5b976ae4ed0819eebf5ae3e6784865c851488f",
+        "b_catalog.tsv": "10f0aafee9d773f3d7a2a0e1861cb8b3126e57c878db15bd9795cfe41b316866",
+        "b_detections.tsv": "03383c3b7682190652862f5ec523490c4305bebb9b87cf8b90104129fa8e3cce"
+      },
+      "counts": {
+        "a_catalog": 140,
+        "a_detections": 53,
+        "b_catalog": 140,
+        "b_detections": 65
+      }
+    },
+    {
+      "pair": "controlled_tile59",
+      "split": "development",
+      "image_id": 59,
+      "geotransform": [
+        -4252158.9,
+        0.9,
+        0.0,
+        610263.0,
+        0.0,
+        -0.9
+      ],
+      "effective_grid_resolution_m": 1.2,
+      "archive_site_page": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E199N0308",
+      "sombench_labels": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/main/annotations_train.json",
+      "pass_ids": {
+        "a": "NAC_PHO_E199N0308_M1116323350L",
+        "b": "NAC_PHO_E199N0308_M129086118L"
+      },
+      "source_sha256": {
+        "work/controlled_tile59/pair.npz": "6db20c9516d6318fc5d752a57aa056e95206a2197d3e1ca14812e002fa502cfd",
+        "work/controlled_tile59/metadata.json": "add6ebecec689f48cdacda8115ee505f43bc1e7128621a8a291d0471210cac48",
+        "work/controlled_tile59/labels.json": "c4f12884b64986fefc4a1c64251401f9ee57c24be4c896db5c26416a60b78541",
+        "work/controlled_tile59/detections/contrast_a.json": "c7e5c6902e56a9951d9b2650a1ce8337089a311500db999aaffcb89223bbf737",
+        "work/controlled_tile59/detections/contrast_b.json": "c927563ba113e5a1da377c91441ef91daa2a24c379e078c3d58878b32b82ca76"
+      },
+      "output_sha256": {
+        "a.pgm": "5c4a7561d89f22c34e17abf3073fe67d1d2ccd85ddd59d0e599dc256bf0a51df",
+        "a_catalog.tsv": "89c2e570838132e515bcca2b26b681146abcb4fd4b5e565d07ba4a62492e26d2",
+        "a_detections.tsv": "039bad14a174626cfd20bbb126cc96a41ba21ad6e641388eb81d28a1c958a374",
+        "b.pgm": "ac2c8bba4d4559030dfd9492ef2a7ea31f22018d59f00196cdd3a9e2c154e6d6",
+        "b_catalog.tsv": "143131df8244cdcbe789b0be8ab4a1bf8a82efcc8ee7b6e3496c0cf29d01e0d6",
+        "b_detections.tsv": "95df90d6b9f835336f31157e0c936985aaff3531b96e58a13897b2a85a871485"
+      },
+      "counts": {
+        "a_catalog": 18,
+        "a_detections": 16,
+        "b_catalog": 18,
+        "b_detections": 21
+      }
+    },
+    {
+      "pair": "controlled_king",
+      "split": "transfer",
+      "image_id": 349,
+      "geotransform": [
+        -1723670.0999999999,
+        0.9,
+        0.0,
+        104021.1,
+        0.0,
+        -0.9
+      ],
+      "effective_grid_resolution_m": 1.2,
+      "archive_site_page": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E041N1229",
+      "sombench_labels": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_test.json",
+      "pass_ids": {
+        "a": "NAC_PHO_E041N1229_M1189907824R",
+        "b": "NAC_PHO_E041N1229_M1192262236R"
+      },
+      "source_sha256": {
+        "work/controlled_king/pair.npz": "9556b29fb0804eba3d1b17d2284f4f74f0ad3e3abd68210926f90656fe9689f2",
+        "work/controlled_king/metadata.json": "a6926bd53d5e98f924f425d9ed2962c9d493d20b162566faf5307bf95ae5c5f0",
+        "work/controlled_king/labels.json": "8b356908a77629df91e7e7dfd25a60da99bc5b1767de1b8b7d66982f1743a4bb",
+        "work/controlled_king/detections/contrast_a.json": "c81aebe99c36b4d656f456d92f5d49086dcbb5736f12cd078685e5dd043e4b6a",
+        "work/controlled_king/detections/contrast_b.json": "f09cabdbc81ab019f15c1708c34ba69386e0b99d118109698ed296cb44702c2c"
+      },
+      "output_sha256": {
+        "a.pgm": "429a99c0c7cd740862bb45b34a1800021dc0b5cfc7d943fb09487913e203f9e3",
+        "a_catalog.tsv": "1df45aaf5ba909ad5686a80a4135c9a35e22f989da81b5e02ab3990f16ffc2b8",
+        "a_detections.tsv": "c83444255e692204159665d8f38e212cb64c4a9fe23631a89b9dbe8efcba41c7",
+        "b.pgm": "7c656d3ee165c283d4b36adae779c811b79232bea2c23b8c2fb586c84bf6e0a3",
+        "b_catalog.tsv": "14e6b396e1b0db3cfdc8bed07887e296880005358afc4e6015433d83209e0cb1",
+        "b_detections.tsv": "7fa7355e12acdd14d40a7bc167efa34d677127da090a4499defff0727347b71a"
+      },
+      "counts": {
+        "a_catalog": 206,
+        "a_detections": 104,
+        "b_catalog": 206,
+        "b_detections": 63
+      }
+    }
+  ]
+}

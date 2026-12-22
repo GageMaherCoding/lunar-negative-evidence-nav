@@ -33,3 +33,29 @@ check: test sanitize experiment
 
 clean:
 	rm -rf build
+
+REGISTRATION = src/registration.cpp src/pgm.cpp include/lunar/registration.hpp include/lunar/pgm.hpp
+REPEAT_DATA = src/repeat_data.cpp include/lunar/repeat_data.hpp
+.PHONY: retrieval
+all: build/retrieve_repeat build/registration_test
+
+build/registration_test: tests/registration_test.cpp $(REGISTRATION) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/registration.cpp src/pgm.cpp tests/registration_test.cpp -o $@
+
+build/retrieve_repeat: src/retrieve_repeat.cpp $(REGISTRATION) $(REPEAT_DATA) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/registration.cpp src/pgm.cpp src/repeat_data.cpp src/retrieve_repeat.cpp -o $@
+
+retrieval: build/retrieve_repeat
+	./build/retrieve_repeat data build/repeat
+
+test: registration-test
+.PHONY: registration-test registration-sanitize
+registration-test: build/registration_test
+	./build/registration_test
+
+sanitize: registration-sanitize
+registration-sanitize: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer src/registration.cpp src/pgm.cpp tests/registration_test.cpp -o build/registration_test_san
+	./build/registration_test_san
+
+check: build/retrieve_repeat
