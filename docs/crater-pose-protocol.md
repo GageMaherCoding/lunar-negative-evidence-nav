@@ -48,9 +48,8 @@ precomputed incidence for the query pass, available for every candidate.
   conditioned full score marginalizing shared frame reliability with the
   existing fixed broad mixture. Missed expected circles add log(1-p).
   All calibration and clutter reuse only the 456 deduplicated Apollo
-  training label/pass observations used before. Latent mode scales p
-  linearly toward the existing background probability convention
-  (reliability_adjusted with zero-limit background clamped by Probability).
+  training label/pass observations used before. Latent mode multiplies p by the shared reliability factor,
+  exactly as in the real-image replay (Probability validates the result).
   Exact score ties use the lexicographic proposal order.
 - Compare a same-size unsigned-gradient full similarity search as an
   independent image-only baseline, using the frozen search parameters
