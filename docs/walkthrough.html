@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar navigation · scoring experiment</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#1b222b;--text:#f0f3f7;--muted:#a6b5c4;--line:#34404c;--accent:#8ed8cc;--warn:#ffbf86}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px}h1{font-size:clamp(26px,4vw,42px);line-height:1.1;margin:0 0 10px}h2{font-size:23px;margin:0 0 10px}p{margin:8px 0 18px;color:var(--muted)}.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}.candidate{border:1px solid var(--line);background:#141a21;padding:16px;border-radius:9px}.slots{display:flex;gap:16px;padding:20px 0}.slot{width:65px;height:65px;border:3px solid #8ed8cc;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#353a40 0 39%,#aeb4b3 44% 48%,#4d565a 53% 75%);font-weight:700;color:#fff;text-shadow:0 1px 4px #000}.slot.missing{border:3px dashed var(--warn);background:#262b31;color:var(--warn)}.score{font-size:24px;color:var(--accent);font-weight:700}pre{white-space:pre-wrap;background:#11161c;border:1px solid var(--line);padding:16px;border-radius:8px;color:#dfebf9;font-size:14px;overflow:auto}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}select{font:inherit;color:var(--text);background:#152029;border:1px solid var(--line);padding:8px 12px;border-radius:6px}.bar-track{background:#10161d;border-radius:5px;overflow:hidden;height:14px;min-width:70px}.bar{height:100%;background:#748da7}.bar.last{background:var(--accent)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted)}.warn{color:var(--warn)}.scroll{overflow-x:auto}a{color:var(--accent)}@media(max-width:650px){body{padding:14px}.section{padding:16px}th,td{padding:8px 4px}}
+</style>
+<h1>What should the camera have seen?</h1>
+<p>Milestone 0 — C++ candidate ranking with probabilistic missed-landmark evidence.</p>
+<div class="section">
+<h2>1. Two candidate locations, same detection</h2>
+<p>Illustrative example: the camera detects one crater. The other projected slot is empty.</p>
+<div class="columns">
+<div class="candidate"><div class="label">Location A</div><div class="slots"><div class="slot">80%</div><div class="slot missing">10%</div></div><div>Observed crater / low visibility miss</div><div class="score">0.8 × 0.9 = 0.72</div></div>
+<div class="candidate"><div class="label">Location B</div><div class="slots"><div class="slot">80%</div><div class="slot missing">90%</div></div><div>Observed crater / high visibility miss</div><div class="score">0.8 × 0.1 = 0.08</div></div>
+</div><p>The numbers inside the circles are predicted detection probabilities; A's non-detection is more plausible. Positive-only scoring ties both at 0.8. These are illustrative slot probabilities, not measured crater imagery.</p>
+</div>
+<div class="section"><h2>2. The scoring loop in C++</h2>
+<p>In <a href="../src/scoring.cpp">src/scoring.cpp</a>, the core adds log likelihoods to avoid numerical underflow. Keeping it independent of simulation lets us test it directly.</p>
+<pre><code>if (detected[i]) {
+    score += std::log(p);
+} else if (evidence == Evidence::detections_and_misses) {
+    score += std::log1p(-p);
+}</code></pre>
+<p>Probability validation and regression cases are in <a href="../include/lunar/scoring.hpp">scoring.hpp</a> and <a href="../tests/scoring_test.cpp">scoring_test.cpp</a>.</p>
+</div>
+<div class="section">
+<h2>3. Results from the C++ executable</h2>
+<p id="meta">Run <code>make experiment</code> to generate measured results.</p>
+<label for="scenario">Simulation condition </label><select id="scenario"></select>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Unique top-1 accuracy</th><th>Accuracy</th><th>Accepted</th><th>Wrong accepted¹</th><th>Brier ↓</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><small>¹ Wrong accepted is the percentage of all trials with an incorrect unique winner at the fixed 90% score threshold. Accepted is coverage. These thresholds do not equalize coverage.</small></p>
+<p class="warn">Synthetic proof of mechanism only. A bad detectability model can penalize the true location. No real lunar imagery, measured pose, or trained ML model is evaluated here.</p>
+</div>
+<div class="section"><h2>4. Verification and next experiment</h2><p><code>make check</code> runs strict compilation, regression tests, sanitizers and the deterministic experiment. Next: map projection, repeat imagery, geographic holdout and risk at matched coverage.</p><a href="experiment.md">Read the experiment specification</a></div>
+<script src="../build/results.js"></script>
+<script>
+const data=window.EXPERIMENT_RESULTS;
+const select=document.getElementById('scenario');
+const tbody=document.getElementById('rows');
+const pct=x=>(x*100).toFixed(2)+'%';
+function render(){
+  tbody.replaceChildren();
+  data.results.filter(x=>x.scenario===select.value).forEach((x,i)=>{
+    const tr=document.createElement('tr');
+    const cell=t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);};
+    cell(x.method);
+    const td=document.createElement('td');const track=document.createElement('div');track.className='bar-track';
+    const bar=document.createElement('div');bar.className='bar'+(i===3?' last':'');bar.style.width=pct(x.accuracy);track.append(bar);td.append(track);tr.append(td);
+    cell(pct(x.accuracy));cell(pct(x.coverage));cell(pct(x.incorrect_accepted));cell(x.brier.toFixed(3));tbody.append(tr);
+  });
+}
+if(data){
+  document.getElementById('meta').textContent=data.trials_per_scenario.toLocaleString()+' generated scenes per condition · seed '+data.seed;
+  for(const condition of new Set(data.results.map(x=>x.scenario))){const opt=document.createElement('option');opt.value=condition;opt.textContent=condition;select.append(opt);}
+  select.addEventListener('change',render);render();
+}else{select.disabled=true;}
+</script>
+</html>

@@ -1,0 +1,92 @@
+# Lunar negative-evidence navigation
+
+A C++20 research prototype investigating whether an optical navigation system can
+use the *absence* of expected lunar landmarks to distinguish ambiguous locations.
+
+## Research question
+
+Can illumination-conditioned detection probabilities improve terrain-relative
+localization, compared with positive-only matching and a constant-probability
+missed-detection model, without increasing the risk of confidently incorrect
+localization at matched availability?
+
+The proposed contribution is a detector reliability model conditioned on solar
+illumination, geometry and sensor state, integrated with probabilistic
+localization. Crater-based navigation and negative observations are not new
+independently; the novelty of that specific combination needs a literature
+review and external evaluation.
+
+## First milestone: isolate the scoring hypothesis
+
+This implementation is a **synthetic, discrete candidate-ranking experiment**,
+not an image matcher, trained ML model, pose estimator or actual spacecraft
+navigation system. Four hypotheses each predict 12 disjoint projected observation
+slots; the first four contain common crater positions. Remaining slots may
+contain craters or background. Visibility is a scalar proxy, not ray-traced
+illumination. Ground-truth association is deliberately simplified to isolate the
+effect of detection and nondetection. No orbital imagery is used yet.
+
+For a candidate with detection probability p in a slot, a detected landmark
+contributes log(p); a missed landmark contributes log(1-p). In the positive-only
+ablation misses contribute nothing. Background slots have a nonzero false-alarm
+probability. The simulator's observation curve differs from the scoring model.
+The likelihood assumes conditional independence; real detector errors may be
+correlated. Each method receives the same candidate set and frame.
+
+### Build and verify
+
+Requires Clang with C++20 and Make; no external C++ dependencies.
+
+```sh
+make check
+open docs/walkthrough.html  # macOS: opens the annotated, measured experiment
+```
+
+`make check` compiles with warnings as errors, runs deterministic scoring checks,
+runs both the scorer and experiment under address and undefined-behavior
+sanitizers, and writes `build/results.json` plus the local walkthrough data.
+GitHub Actions runs the same checks on Ubuntu. See
+[the experiment specification](docs/experiment.md) for exact assumptions and
+limitations.
+
+### Results (seed 20261221, 10,000 simulated scenes per condition)
+
+| Method | Nominal unique correct | Low exposure unique correct | Reversed visibility unique correct |
+|---|---:|---:|---:|
+| Constant, detections only | 32.14% | 10.00% | 32.14% |
+| Constant, all observations | 62.53% | 33.50% | 62.53% |
+| Conditioned, detections only | 64.99% | 34.00% | 40.64% |
+| Conditioned, all observations | 78.89% | 44.55% | 42.66% |
+
+Ties are unresolved. Conditioned all-observation scoring increases nominal
+unique-correct rankings by 13.90 percentage points over conditioned
+positive-only. At the same heuristic 0.90 normalized-score threshold, however,
+coverage rises from 23.23% to 41.70% and wrong-accepted cases per all trials
+rise from 0.99% to 1.83%. This is not a matched-coverage safety comparison.
+Low exposure and reversed visibility produce worse calibration; the method
+should not be considered validated. These are generated scenes and a single
+seed, not empirical evidence of lunar navigation performance.
+
+## Work ahead
+
+1. Reproduce orbital map registration on repeat lunar observations. Freeze
+   geographic development and external evaluation splits before tuning.
+2. Use a measured crater catalog, camera model and elevation model to project
+   landmarks. Retain several candidates with SIFT/ORB and learned matchers.
+3. Fit a detector reliability model on labeled, repeat-pass scenes. Evaluate
+   calibration on withheld sites and illumination, and explicitly test unseen
+   sensor degradation. Independent detections and complete catalogs are
+   assumptions to audit, not guarantees.
+4. Compare positive-only, constant missed-detection and conditioned missed-
+   detection scoring with identical candidates. Report localization error,
+   confident false localization at matched coverage, Brier score, latency and
+   calibration. Target a 25% relative reduction in wrong localizations at
+   matched availability; this is a research target, not an existing result.
+5. Extend to calibrated 3D pose and inertial fusion only after evidence supports
+   the approach. Test with independent simulated descent sequences.
+
+Prior work:
+- [JPL Terrain Relative Navigation](https://robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-2020-rover/terrain-relative-navigation/)
+- [Lunar Crater Identification in Digital Images (2021)](https://doi.org/10.1007/s40295-021-00287-8)
+- [Lunar polar landing, shadow-aware navigation (2026)](https://doi.org/10.1016/j.cja.2026.104149)
+- [Negative information in feature-based SLAM](https://doi.org/10.1177/02783649231215095)
