@@ -1,0 +1,1169 @@
+{
+  "model": {
+    "base": {
+      "features": [
+        "image_score",
+        "positive_score",
+        "matched",
+        "observed"
+      ],
+      "means": [
+        0.652372688515375,
+        22.223419453420277,
+        5.541666666666667,
+        22.791666666666668
+      ],
+      "scales": [
+        0.10188577123648175,
+        19.134151998224063,
+        4.545869614887294,
+        12.949621937853372
+      ],
+      "weights": [
+        2.5368740652167925,
+        0.9686158056217725,
+        0.816018277725586,
+        0.8681455007920411,
+        -0.03278917302821897
+      ]
+    },
+    "absence": {
+      "features": [
+        "image_score",
+        "positive_score",
+        "matched",
+        "observed",
+        "expected",
+        "missing_term"
+      ],
+      "means": [
+        0.652372688515375,
+        22.223419453420277,
+        5.541666666666667,
+        22.791666666666668,
+        7.625,
+        -1.6162867399562917
+      ],
+      "scales": [
+        0.10188577123648175,
+        19.134151998224063,
+        4.545869614887294,
+        12.949621937853372,
+        5.083845602603517,
+        1.5755545735369323
+      ],
+      "weights": [
+        2.635881376489741,
+        0.9335732852714745,
+        0.7003822424592339,
+        0.7429631977751565,
+        -0.15476681158148953,
+        0.4852211944186695,
+        -0.18847348650620357
+      ]
+    }
+  },
+  "results": {
+    "training": {
+      "overall": {
+        "base": {
+          "trials": 72,
+          "correct": 56,
+          "brier": 0.06261441067677072,
+          "cross_entropy": 0.2188918246627454,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 54,
+              "wrong_accepted": 1,
+              "correct_refused": 2,
+              "wrong_refused": 15
+            },
+            "0.8": {
+              "correct_accepted": 42,
+              "wrong_accepted": 0,
+              "correct_refused": 14,
+              "wrong_refused": 16
+            },
+            "0.9": {
+              "correct_accepted": 36,
+              "wrong_accepted": 0,
+              "correct_refused": 20,
+              "wrong_refused": 16
+            }
+          }
+        },
+        "absence": {
+          "trials": 72,
+          "correct": 56,
+          "brier": 0.0599126187996377,
+          "cross_entropy": 0.20956736598672984,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 54,
+              "wrong_accepted": 2,
+              "correct_refused": 2,
+              "wrong_refused": 14
+            },
+            "0.8": {
+              "correct_accepted": 43,
+              "wrong_accepted": 0,
+              "correct_refused": 13,
+              "wrong_refused": 16
+            },
+            "0.9": {
+              "correct_accepted": 38,
+              "wrong_accepted": 0,
+              "correct_refused": 18,
+              "wrong_refused": 16
+            }
+          }
+        }
+      },
+      "by_condition": {
+        "noise": {
+          "base": {
+            "trials": 24,
+            "correct": 17,
+            "brier": 0.07221371509118972,
+            "cross_entropy": 0.2443120622898183,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 16,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 7
+              },
+              "0.8": {
+                "correct_accepted": 14,
+                "wrong_accepted": 0,
+                "correct_refused": 3,
+                "wrong_refused": 7
+              },
+              "0.9": {
+                "correct_accepted": 11,
+                "wrong_accepted": 0,
+                "correct_refused": 6,
+                "wrong_refused": 7
+              }
+            }
+          },
+          "absence": {
+            "trials": 24,
+            "correct": 17,
+            "brier": 0.07118623994241949,
+            "cross_entropy": 0.23391421380133542,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 16,
+                "wrong_accepted": 1,
+                "correct_refused": 1,
+                "wrong_refused": 6
+              },
+              "0.8": {
+                "correct_accepted": 14,
+                "wrong_accepted": 0,
+                "correct_refused": 3,
+                "wrong_refused": 7
+              },
+              "0.9": {
+                "correct_accepted": 13,
+                "wrong_accepted": 0,
+                "correct_refused": 4,
+                "wrong_refused": 7
+              }
+            }
+          }
+        },
+        "occlusion": {
+          "base": {
+            "trials": 24,
+            "correct": 18,
+            "brier": 0.06673328539647193,
+            "cross_entropy": 0.24992438483778098,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 18,
+                "wrong_accepted": 1,
+                "correct_refused": 0,
+                "wrong_refused": 5
+              },
+              "0.8": {
+                "correct_accepted": 12,
+                "wrong_accepted": 0,
+                "correct_refused": 6,
+                "wrong_refused": 6
+              },
+              "0.9": {
+                "correct_accepted": 9,
+                "wrong_accepted": 0,
+                "correct_refused": 9,
+                "wrong_refused": 6
+              }
+            }
+          },
+          "absence": {
+            "trials": 24,
+            "correct": 18,
+            "brier": 0.06436295191239913,
+            "cross_entropy": 0.24640615615162162,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 18,
+                "wrong_accepted": 1,
+                "correct_refused": 0,
+                "wrong_refused": 5
+              },
+              "0.8": {
+                "correct_accepted": 11,
+                "wrong_accepted": 0,
+                "correct_refused": 7,
+                "wrong_refused": 6
+              },
+              "0.9": {
+                "correct_accepted": 9,
+                "wrong_accepted": 0,
+                "correct_refused": 9,
+                "wrong_refused": 6
+              }
+            }
+          }
+        },
+        "original": {
+          "base": {
+            "trials": 24,
+            "correct": 21,
+            "brier": 0.04889623154265051,
+            "cross_entropy": 0.16243902686063688,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 20,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 3
+              },
+              "0.8": {
+                "correct_accepted": 16,
+                "wrong_accepted": 0,
+                "correct_refused": 5,
+                "wrong_refused": 3
+              },
+              "0.9": {
+                "correct_accepted": 16,
+                "wrong_accepted": 0,
+                "correct_refused": 5,
+                "wrong_refused": 3
+              }
+            }
+          },
+          "absence": {
+            "trials": 24,
+            "correct": 21,
+            "brier": 0.04418866454409447,
+            "cross_entropy": 0.14838172800723248,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 20,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 3
+              },
+              "0.8": {
+                "correct_accepted": 18,
+                "wrong_accepted": 0,
+                "correct_refused": 3,
+                "wrong_refused": 3
+              },
+              "0.9": {
+                "correct_accepted": 16,
+                "wrong_accepted": 0,
+                "correct_refused": 5,
+                "wrong_refused": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "march_blank_columns": {
+      "overall": {
+        "base": {
+          "trials": 48,
+          "correct": 33,
+          "brier": 0.07782801977869251,
+          "cross_entropy": 0.2457210288043317,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 33,
+              "wrong_accepted": 6,
+              "correct_refused": 0,
+              "wrong_refused": 9
+            },
+            "0.8": {
+              "correct_accepted": 29,
+              "wrong_accepted": 0,
+              "correct_refused": 4,
+              "wrong_refused": 15
+            },
+            "0.9": {
+              "correct_accepted": 26,
+              "wrong_accepted": 0,
+              "correct_refused": 7,
+              "wrong_refused": 15
+            }
+          }
+        },
+        "absence": {
+          "trials": 48,
+          "correct": 33,
+          "brier": 0.22630553378766366,
+          "cross_entropy": 0.858450405537763,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 33,
+              "wrong_accepted": 14,
+              "correct_refused": 0,
+              "wrong_refused": 1
+            },
+            "0.8": {
+              "correct_accepted": 33,
+              "wrong_accepted": 10,
+              "correct_refused": 0,
+              "wrong_refused": 5
+            },
+            "0.9": {
+              "correct_accepted": 33,
+              "wrong_accepted": 7,
+              "correct_refused": 0,
+              "wrong_refused": 8
+            }
+          }
+        }
+      },
+      "by_condition": {
+        "noise": {
+          "base": {
+            "trials": 16,
+            "correct": 10,
+            "brier": 0.08756047165273659,
+            "cross_entropy": 0.2565587276412159,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 10,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 3
+              },
+              "0.8": {
+                "correct_accepted": 10,
+                "wrong_accepted": 0,
+                "correct_refused": 0,
+                "wrong_refused": 6
+              },
+              "0.9": {
+                "correct_accepted": 9,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 6
+              }
+            }
+          },
+          "absence": {
+            "trials": 16,
+            "correct": 10,
+            "brier": 0.2773891602916202,
+            "cross_entropy": 0.8777909891280496,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 10,
+                "wrong_accepted": 6,
+                "correct_refused": 0,
+                "wrong_refused": 0
+              },
+              "0.8": {
+                "correct_accepted": 10,
+                "wrong_accepted": 4,
+                "correct_refused": 0,
+                "wrong_refused": 2
+              },
+              "0.9": {
+                "correct_accepted": 10,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 3
+              }
+            }
+          }
+        },
+        "occlusion": {
+          "base": {
+            "trials": 16,
+            "correct": 10,
+            "brier": 0.1119180405504952,
+            "cross_entropy": 0.3582212941118945,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 10,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 3
+              },
+              "0.8": {
+                "correct_accepted": 7,
+                "wrong_accepted": 0,
+                "correct_refused": 3,
+                "wrong_refused": 6
+              },
+              "0.9": {
+                "correct_accepted": 5,
+                "wrong_accepted": 0,
+                "correct_refused": 5,
+                "wrong_refused": 6
+              }
+            }
+          },
+          "absence": {
+            "trials": 16,
+            "correct": 10,
+            "brier": 0.2543035513960589,
+            "cross_entropy": 1.21598694294365,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 10,
+                "wrong_accepted": 5,
+                "correct_refused": 0,
+                "wrong_refused": 1
+              },
+              "0.8": {
+                "correct_accepted": 10,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 3
+              },
+              "0.9": {
+                "correct_accepted": 10,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 3
+              }
+            }
+          }
+        },
+        "original": {
+          "base": {
+            "trials": 16,
+            "correct": 13,
+            "brier": 0.03400554713284573,
+            "cross_entropy": 0.12238306465988463,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 13,
+                "wrong_accepted": 0,
+                "correct_refused": 0,
+                "wrong_refused": 3
+              },
+              "0.8": {
+                "correct_accepted": 12,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 3
+              },
+              "0.9": {
+                "correct_accepted": 12,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 3
+              }
+            }
+          },
+          "absence": {
+            "trials": 16,
+            "correct": 13,
+            "brier": 0.1472238896753118,
+            "cross_entropy": 0.48157328454158915,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 13,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 0
+              },
+              "0.8": {
+                "correct_accepted": 13,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 0
+              },
+              "0.9": {
+                "correct_accepted": 13,
+                "wrong_accepted": 1,
+                "correct_refused": 0,
+                "wrong_refused": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "spatial_all": {
+      "overall": {
+        "base": {
+          "trials": 120,
+          "correct": 83,
+          "brier": 0.08910541303461052,
+          "cross_entropy": 0.2804129255135515,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 81,
+              "wrong_accepted": 10,
+              "correct_refused": 2,
+              "wrong_refused": 27
+            },
+            "0.8": {
+              "correct_accepted": 65,
+              "wrong_accepted": 0,
+              "correct_refused": 18,
+              "wrong_refused": 37
+            },
+            "0.9": {
+              "correct_accepted": 57,
+              "wrong_accepted": 0,
+              "correct_refused": 26,
+              "wrong_refused": 37
+            }
+          }
+        },
+        "absence": {
+          "trials": 120,
+          "correct": 83,
+          "brier": 0.14417547439610148,
+          "cross_entropy": 0.4451311084889297,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 81,
+              "wrong_accepted": 22,
+              "correct_refused": 2,
+              "wrong_refused": 15
+            },
+            "0.8": {
+              "correct_accepted": 66,
+              "wrong_accepted": 10,
+              "correct_refused": 17,
+              "wrong_refused": 27
+            },
+            "0.9": {
+              "correct_accepted": 64,
+              "wrong_accepted": 6,
+              "correct_refused": 19,
+              "wrong_refused": 31
+            }
+          }
+        }
+      },
+      "by_condition": {
+        "double_noise": {
+          "base": {
+            "trials": 40,
+            "correct": 16,
+            "brier": 0.14443147759084532,
+            "cross_entropy": 0.44113461009455796,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 15,
+                "wrong_accepted": 6,
+                "correct_refused": 1,
+                "wrong_refused": 18
+              },
+              "0.8": {
+                "correct_accepted": 12,
+                "wrong_accepted": 0,
+                "correct_refused": 4,
+                "wrong_refused": 24
+              },
+              "0.9": {
+                "correct_accepted": 8,
+                "wrong_accepted": 0,
+                "correct_refused": 8,
+                "wrong_refused": 24
+              }
+            }
+          },
+          "absence": {
+            "trials": 40,
+            "correct": 16,
+            "brier": 0.21044670145050287,
+            "cross_entropy": 0.6187900573807114,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 16,
+                "wrong_accepted": 11,
+                "correct_refused": 0,
+                "wrong_refused": 13
+              },
+              "0.8": {
+                "correct_accepted": 12,
+                "wrong_accepted": 5,
+                "correct_refused": 4,
+                "wrong_refused": 19
+              },
+              "0.9": {
+                "correct_accepted": 11,
+                "wrong_accepted": 2,
+                "correct_refused": 5,
+                "wrong_refused": 22
+              }
+            }
+          }
+        },
+        "interior": {
+          "base": {
+            "trials": 40,
+            "correct": 30,
+            "brier": 0.09350937813503808,
+            "cross_entropy": 0.28480416868081393,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 29,
+                "wrong_accepted": 4,
+                "correct_refused": 1,
+                "wrong_refused": 6
+              },
+              "0.8": {
+                "correct_accepted": 23,
+                "wrong_accepted": 0,
+                "correct_refused": 7,
+                "wrong_refused": 10
+              },
+              "0.9": {
+                "correct_accepted": 20,
+                "wrong_accepted": 0,
+                "correct_refused": 10,
+                "wrong_refused": 10
+              }
+            }
+          },
+          "absence": {
+            "trials": 40,
+            "correct": 30,
+            "brier": 0.1602935420618526,
+            "cross_entropy": 0.4919734641509427,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 28,
+                "wrong_accepted": 9,
+                "correct_refused": 2,
+                "wrong_refused": 1
+              },
+              "0.8": {
+                "correct_accepted": 24,
+                "wrong_accepted": 3,
+                "correct_refused": 6,
+                "wrong_refused": 7
+              },
+              "0.9": {
+                "correct_accepted": 23,
+                "wrong_accepted": 3,
+                "correct_refused": 7,
+                "wrong_refused": 7
+              }
+            }
+          }
+        },
+        "original": {
+          "base": {
+            "trials": 40,
+            "correct": 37,
+            "brier": 0.02937538337794813,
+            "cross_entropy": 0.11529999776528266,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 37,
+                "wrong_accepted": 0,
+                "correct_refused": 0,
+                "wrong_refused": 3
+              },
+              "0.8": {
+                "correct_accepted": 30,
+                "wrong_accepted": 0,
+                "correct_refused": 7,
+                "wrong_refused": 3
+              },
+              "0.9": {
+                "correct_accepted": 29,
+                "wrong_accepted": 0,
+                "correct_refused": 8,
+                "wrong_refused": 3
+              }
+            }
+          },
+          "absence": {
+            "trials": 40,
+            "correct": 37,
+            "brier": 0.06178617967594902,
+            "cross_entropy": 0.2246298039351351,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 37,
+                "wrong_accepted": 2,
+                "correct_refused": 0,
+                "wrong_refused": 1
+              },
+              "0.8": {
+                "correct_accepted": 30,
+                "wrong_accepted": 2,
+                "correct_refused": 7,
+                "wrong_refused": 1
+              },
+              "0.9": {
+                "correct_accepted": 30,
+                "wrong_accepted": 1,
+                "correct_refused": 7,
+                "wrong_refused": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "spatial_highland_reiner": {
+      "overall": {
+        "base": {
+          "trials": 72,
+          "correct": 55,
+          "brier": 0.08355371887998646,
+          "cross_entropy": 0.2642964700635961,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 54,
+              "wrong_accepted": 6,
+              "correct_refused": 1,
+              "wrong_refused": 11
+            },
+            "0.8": {
+              "correct_accepted": 41,
+              "wrong_accepted": 0,
+              "correct_refused": 14,
+              "wrong_refused": 17
+            },
+            "0.9": {
+              "correct_accepted": 35,
+              "wrong_accepted": 0,
+              "correct_refused": 20,
+              "wrong_refused": 17
+            }
+          }
+        },
+        "absence": {
+          "trials": 72,
+          "correct": 55,
+          "brier": 0.08956456427055245,
+          "cross_entropy": 0.2774441476333665,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 53,
+              "wrong_accepted": 7,
+              "correct_refused": 2,
+              "wrong_refused": 10
+            },
+            "0.8": {
+              "correct_accepted": 39,
+              "wrong_accepted": 2,
+              "correct_refused": 16,
+              "wrong_refused": 15
+            },
+            "0.9": {
+              "correct_accepted": 38,
+              "wrong_accepted": 0,
+              "correct_refused": 17,
+              "wrong_refused": 17
+            }
+          }
+        }
+      },
+      "by_condition": {
+        "double_noise": {
+          "base": {
+            "trials": 24,
+            "correct": 11,
+            "brier": 0.1292091112559269,
+            "cross_entropy": 0.4045755888739442,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 11,
+                "wrong_accepted": 4,
+                "correct_refused": 0,
+                "wrong_refused": 9
+              },
+              "0.8": {
+                "correct_accepted": 9,
+                "wrong_accepted": 0,
+                "correct_refused": 2,
+                "wrong_refused": 13
+              },
+              "0.9": {
+                "correct_accepted": 5,
+                "wrong_accepted": 0,
+                "correct_refused": 6,
+                "wrong_refused": 13
+              }
+            }
+          },
+          "absence": {
+            "trials": 24,
+            "correct": 11,
+            "brier": 0.14085472797927495,
+            "cross_entropy": 0.4348333063493522,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 11,
+                "wrong_accepted": 4,
+                "correct_refused": 0,
+                "wrong_refused": 9
+              },
+              "0.8": {
+                "correct_accepted": 8,
+                "wrong_accepted": 2,
+                "correct_refused": 3,
+                "wrong_refused": 11
+              },
+              "0.9": {
+                "correct_accepted": 7,
+                "wrong_accepted": 0,
+                "correct_refused": 4,
+                "wrong_refused": 13
+              }
+            }
+          }
+        },
+        "interior": {
+          "base": {
+            "trials": 24,
+            "correct": 21,
+            "brier": 0.08621834333736872,
+            "cross_entropy": 0.25615364414732794,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 20,
+                "wrong_accepted": 2,
+                "correct_refused": 1,
+                "wrong_refused": 1
+              },
+              "0.8": {
+                "correct_accepted": 15,
+                "wrong_accepted": 0,
+                "correct_refused": 6,
+                "wrong_refused": 3
+              },
+              "0.9": {
+                "correct_accepted": 14,
+                "wrong_accepted": 0,
+                "correct_refused": 7,
+                "wrong_refused": 3
+              }
+            }
+          },
+          "absence": {
+            "trials": 24,
+            "correct": 21,
+            "brier": 0.09227828040372126,
+            "cross_entropy": 0.26536489692827403,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 19,
+                "wrong_accepted": 3,
+                "correct_refused": 2,
+                "wrong_refused": 0
+              },
+              "0.8": {
+                "correct_accepted": 15,
+                "wrong_accepted": 0,
+                "correct_refused": 6,
+                "wrong_refused": 3
+              },
+              "0.9": {
+                "correct_accepted": 15,
+                "wrong_accepted": 0,
+                "correct_refused": 6,
+                "wrong_refused": 3
+              }
+            }
+          }
+        },
+        "original": {
+          "base": {
+            "trials": 24,
+            "correct": 23,
+            "brier": 0.03523370204666374,
+            "cross_entropy": 0.13216017716951617,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 23,
+                "wrong_accepted": 0,
+                "correct_refused": 0,
+                "wrong_refused": 1
+              },
+              "0.8": {
+                "correct_accepted": 17,
+                "wrong_accepted": 0,
+                "correct_refused": 6,
+                "wrong_refused": 1
+              },
+              "0.9": {
+                "correct_accepted": 16,
+                "wrong_accepted": 0,
+                "correct_refused": 7,
+                "wrong_refused": 1
+              }
+            }
+          },
+          "absence": {
+            "trials": 24,
+            "correct": 23,
+            "brier": 0.035560684428661136,
+            "cross_entropy": 0.13213423962247323,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 23,
+                "wrong_accepted": 0,
+                "correct_refused": 0,
+                "wrong_refused": 1
+              },
+              "0.8": {
+                "correct_accepted": 16,
+                "wrong_accepted": 0,
+                "correct_refused": 7,
+                "wrong_refused": 1
+              },
+              "0.9": {
+                "correct_accepted": 16,
+                "wrong_accepted": 0,
+                "correct_refused": 7,
+                "wrong_refused": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "spatial_march": {
+      "overall": {
+        "base": {
+          "trials": 48,
+          "correct": 28,
+          "brier": 0.0974329542665466,
+          "cross_entropy": 0.3045876086884846,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 27,
+              "wrong_accepted": 4,
+              "correct_refused": 1,
+              "wrong_refused": 16
+            },
+            "0.8": {
+              "correct_accepted": 24,
+              "wrong_accepted": 0,
+              "correct_refused": 4,
+              "wrong_refused": 20
+            },
+            "0.9": {
+              "correct_accepted": 22,
+              "wrong_accepted": 0,
+              "correct_refused": 6,
+              "wrong_refused": 20
+            }
+          }
+        },
+        "absence": {
+          "trials": 48,
+          "correct": 28,
+          "brier": 0.22609183958442505,
+          "cross_entropy": 0.6966615497722746,
+          "thresholds": {
+            "0.5": {
+              "correct_accepted": 28,
+              "wrong_accepted": 15,
+              "correct_refused": 0,
+              "wrong_refused": 5
+            },
+            "0.8": {
+              "correct_accepted": 27,
+              "wrong_accepted": 8,
+              "correct_refused": 1,
+              "wrong_refused": 12
+            },
+            "0.9": {
+              "correct_accepted": 26,
+              "wrong_accepted": 6,
+              "correct_refused": 2,
+              "wrong_refused": 14
+            }
+          }
+        }
+      },
+      "by_condition": {
+        "double_noise": {
+          "base": {
+            "trials": 16,
+            "correct": 5,
+            "brier": 0.16726502709322297,
+            "cross_entropy": 0.4959731419254786,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 4,
+                "wrong_accepted": 2,
+                "correct_refused": 1,
+                "wrong_refused": 9
+              },
+              "0.8": {
+                "correct_accepted": 3,
+                "wrong_accepted": 0,
+                "correct_refused": 2,
+                "wrong_refused": 11
+              },
+              "0.9": {
+                "correct_accepted": 3,
+                "wrong_accepted": 0,
+                "correct_refused": 2,
+                "wrong_refused": 11
+              }
+            }
+          },
+          "absence": {
+            "trials": 16,
+            "correct": 5,
+            "brier": 0.31483466165734475,
+            "cross_entropy": 0.8947251839277502,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 5,
+                "wrong_accepted": 7,
+                "correct_refused": 0,
+                "wrong_refused": 4
+              },
+              "0.8": {
+                "correct_accepted": 4,
+                "wrong_accepted": 3,
+                "correct_refused": 1,
+                "wrong_refused": 8
+              },
+              "0.9": {
+                "correct_accepted": 4,
+                "wrong_accepted": 2,
+                "correct_refused": 1,
+                "wrong_refused": 9
+              }
+            }
+          }
+        },
+        "interior": {
+          "base": {
+            "trials": 16,
+            "correct": 9,
+            "brier": 0.10444593033154213,
+            "cross_entropy": 0.3277799554810429,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 9,
+                "wrong_accepted": 2,
+                "correct_refused": 0,
+                "wrong_refused": 5
+              },
+              "0.8": {
+                "correct_accepted": 8,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 7
+              },
+              "0.9": {
+                "correct_accepted": 6,
+                "wrong_accepted": 0,
+                "correct_refused": 3,
+                "wrong_refused": 7
+              }
+            }
+          },
+          "absence": {
+            "trials": 16,
+            "correct": 9,
+            "brier": 0.26231643454904957,
+            "cross_entropy": 0.8318863149849456,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 9,
+                "wrong_accepted": 6,
+                "correct_refused": 0,
+                "wrong_refused": 1
+              },
+              "0.8": {
+                "correct_accepted": 9,
+                "wrong_accepted": 3,
+                "correct_refused": 0,
+                "wrong_refused": 4
+              },
+              "0.9": {
+                "correct_accepted": 8,
+                "wrong_accepted": 3,
+                "correct_refused": 1,
+                "wrong_refused": 4
+              }
+            }
+          }
+        },
+        "original": {
+          "base": {
+            "trials": 16,
+            "correct": 14,
+            "brier": 0.020587905374874708,
+            "cross_entropy": 0.09000972865893239,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 14,
+                "wrong_accepted": 0,
+                "correct_refused": 0,
+                "wrong_refused": 2
+              },
+              "0.8": {
+                "correct_accepted": 13,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 2
+              },
+              "0.9": {
+                "correct_accepted": 13,
+                "wrong_accepted": 0,
+                "correct_refused": 1,
+                "wrong_refused": 2
+              }
+            }
+          },
+          "absence": {
+            "trials": 16,
+            "correct": 14,
+            "brier": 0.10112442254688085,
+            "cross_entropy": 0.3633731504041279,
+            "thresholds": {
+              "0.5": {
+                "correct_accepted": 14,
+                "wrong_accepted": 2,
+                "correct_refused": 0,
+                "wrong_refused": 0
+              },
+              "0.8": {
+                "correct_accepted": 14,
+                "wrong_accepted": 2,
+                "correct_refused": 0,
+                "wrong_refused": 0
+              },
+              "0.9": {
+                "correct_accepted": 14,
+                "wrong_accepted": 1,
+                "correct_refused": 0,
+                "wrong_refused": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "primary_criterion_met": false
+}

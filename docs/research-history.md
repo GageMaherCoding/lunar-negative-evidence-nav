@@ -92,3 +92,7 @@ We kept the selected camera location fixed and compared six ways to decide which
 ### 17. Expand the camera mask beyond blank columns
 
 On forty fresh poses over the five previously examined tiles, the spatial mask and adapted detector recovered 30/40 poses with an interior block versus 3/40 for the previous column-adapted method. With two blocks and noise it recovered 16/40 versus 2/40. All clean-image pose successes remained unchanged (37/40); missing-crater ranking still did not beat detected-only fusion. [Protocol](spatial-visibility-protocol.md) · [Results and offline replay](spatial-visibility-results.md)
+
+### 18. Fit a single-frame confidence model
+
+A simple logistic model fitted on the Highland/Reiner blank-column study accepted 94 correct and no incorrect estimates across 168 recorded test cases at a fixed estimated-probability cutoff of 0.8. Adding missing-crater features accepted 20 incorrect estimates and five more correct estimates; its apparent training improvement did not transfer. These test cases reuse 56 underlying generated camera poses. The cutoff is not a validated safety rate. [Protocol](calibrated-confidence-protocol.md) · [Results](calibrated-confidence-results.md)

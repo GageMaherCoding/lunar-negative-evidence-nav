@@ -38,7 +38,7 @@ three errors are at most 4 map pixels, 7.5 degrees, and 12.5%, respectively.
 ![Correct camera poses comparing column visibility and spatial masks across 40 new generated views](results/spatial-visibility/spatial-comparison.png)
 
 - **Partial camera obstructions are now handled explicitly.** On 40 fresh
-  views across all five examined tiles, the new spatial mask and adapted
+  views across the five recent study tiles, the new spatial mask and adapted
   detector recovered 30/40 poses with an interior obstruction (previously
   3/40) and 16/40 with two obstructions and noise (previously 2/40).
   Original-image success stayed 37/40. [Spatial mask study](docs/spatial-visibility-results.md)
@@ -54,7 +54,10 @@ three errors are at most 4 map pixels, 7.5 degrees, and 12.5%, respectively.
   did not outperform the detected-only combined method. In an exploratory
   confidence comparison, accepting 90 of 120 repeated-condition estimates
   produced seven wrong accepted estimates using detected craters alone,
-  versus nine when missing craters were included.
+  versus nine when missing craters were included. A separate fitted
+  confidence model also transferred worse when given missing-crater
+  features: at a fixed cutoff, it accepted 20 wrong test estimates versus
+  none for the detected-only model. [Single-frame confidence study](docs/calibrated-confidence-results.md)
 - **Map alignment matters.** Correcting independently measured shifts
   between crater coordinates and lunar photos improved crater-based
   navigation from 0/24 to 20/24 on fresh camera views of Highland and
@@ -113,6 +116,7 @@ GitHub Actions runs the same checks on Ubuntu.
 | `make second-visibility-replay NUMPY_PYTHON=python3` | Robustness transfer to March 17 Impact |
 | `make spatial-replay NUMPY_PYTHON=python3` | Spatial masks for partial-height obstructions |
 | `make pose-confidence-replay` | Missing evidence as a confidence signal |
+| `make calibrated-confidence-replay NUMPY_PYTHON=python3` | Fit and transfer a single-frame trust estimate |
 
 For the earliest repeat-pass image experiments, prepare the larger data
 set with the companion [lunar crater illumination project](https://github.com/GageMaherCoding/lunar-crater-illumination)
@@ -138,6 +142,7 @@ recorded before measuring results), raw results, and reproduction steps.
 | [src/fusion.cpp](src/fusion.cpp) | Choose between the image and crater estimates |
 | [include/lunar/visibility.hpp](include/lunar/visibility.hpp) | Identify unusable portions of a digital camera frame |
 | [scripts/infer_frame_detections.py](scripts/infer_frame_detections.py) | Prepare camera images and run or replay the crater detector |
+| [src/confidence.cpp](src/confidence.cpp) | Predict confidence from a pose’s image and crater scores |
 | [tests/](tests/) | Deterministic checks of the navigation methods |
 
 ## Limitations and next steps
@@ -145,8 +150,8 @@ recorded before measuring results), raw results, and reproduction steps.
 - Evaluate more lunar regions and imagery held out from detector training.
 - Handle real sensor noise, natural shadows, arbitrary obstacles, and
   uncertain crater associations instead of relying on digital zero pixels.
-- Develop and validate a confidence estimate that works on an individual
-  camera frame, rather than choosing the best estimates retrospectively.
+- Prospectively validate the single-frame confidence model on independently
+  collected imagery and realistic motion sequences.
 - Add lunar elevation and a physical camera model to estimate full
   three-dimensional motion; test simulated descent sequences.
 - Compare the method with stronger published navigation approaches and

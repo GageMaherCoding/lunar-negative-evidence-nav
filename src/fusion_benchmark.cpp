@@ -1,6 +1,7 @@
 #include "lunar/fusion.hpp"
 #include "lunar/pgm.hpp"
 #include "frame_case_io.hpp"
+#include "confidence_model_io.hpp"
 #include "repeat_calibration.hpp"
 
 #include <algorithm>
@@ -29,7 +30,8 @@ bool joint(const lunar::SimilarityPose& a,const lunar::SimilarityPose& b) {
 void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
               const lunar::SimilarityPose& truth,const lunar::Image& frame,const lunar::PoseResult& image,
               std::span<const lunar::CraterCircle> observations,const Fitted& fitted,std::ostream& out,
-              const lunar::CameraVisibility* visibility=nullptr) {
+              const lunar::CameraVisibility* visibility=nullptr,
+              std::span<const lunar::ConfidenceModel> confidence={},std::ostream* confidence_out=nullptr) {
     const auto& query=side=='a'?pair.a:pair.b;
     const auto& map=side=='a'?pair.b:pair.a;
     const auto candidates=lunar::crater_pose_candidates(query.catalog,observations,fitted.models,fitted.clutter,size,visibility);
@@ -84,16 +86,25 @@ void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
     }
     constexpr std::array<std::string_view,4> names{"image_proposals","gated_positive","gated_all","gated_latent"};
     for(std::size_t m=0;m<names.size();++m)row(names[m],fusion[selected[m]]);
+    if(confidence_out){
+        const auto& chosen=fusion[selected[1]];
+        for(std::size_t m=0;m<confidence.size();++m){
+            const double p=confidence[m].predict(chosen,observations.size());
+            *confidence_out<<pair.spec.name<<','<<side<<','<<trial<<','<<condition<<','<<(m==0?"base":"absence")
+                <<','<<p<<','<<(p>=.8)<<','<<joint(chosen.crater.pose,truth)<<'\n';
+        }
+    }
 }
 }
 int main(int argc,char** argv) {
-    if(argc<3){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY [original|noise|occlusion|interior|double_noise] [--visible|--spatial] [--seed N] [--tiles N]\n";return 2;}
+    if(argc<3){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY [original|noise|occlusion|interior|double_noise] [--visible|--spatial] [--seed N] [--tiles N] [--confidence-models FILE]\n";return 2;}
     try {
         const std::filesystem::path data=argv[1],directory=argv[2];
         std::string_view stress;
         bool robust=false,spatial=false;
         std::uint64_t seed=default_seed;
         int tiles=3;
+        std::vector<lunar::ConfidenceModel> confidence;
         for(int i=3;i<argc;++i) {
             const std::string_view arg=argv[i];
             if(arg=="--visible"||arg=="--spatial") {
@@ -103,6 +114,9 @@ int main(int argc,char** argv) {
             else if(arg=="original"||arg=="noise"||arg=="occlusion"||arg=="interior"||arg=="double_noise") {
                 if(!stress.empty())throw std::invalid_argument("duplicate raster condition");
                 stress=arg;
+            }else if(arg=="--confidence-models"&&i+1<argc){
+                if(!confidence.empty())throw std::invalid_argument("duplicate confidence models");
+                confidence=lunar::experiment::read_confidence_models(argv[++i]);
             }else if((arg=="--seed"||arg=="--tiles")&&i+1<argc) {
                 const std::string_view value=argv[++i];
                 if(arg=="--seed") {
@@ -122,6 +136,13 @@ int main(int argc,char** argv) {
         std::ofstream out(directory/"fusion-cases.csv");
         if(!out)throw std::runtime_error("cannot open fusion output");
         out<<std::setprecision(12)<<"pair,query_side,trial,condition,method,true_x,true_y,true_roll,true_scale,observed,candidates,shortlist,admitted,matched,expected,image_score,positive_score,all_score,latent_score,pred_x,pred_y,pred_roll,pred_scale,center_error_px,roll_error_deg,relative_scale_error,joint_success\n";
+        if(!confidence.empty()&&stress.empty())throw std::invalid_argument("confidence requires a recorded raster condition");
+        std::ofstream confidence_rows;
+        if(!confidence.empty()){
+            confidence_rows.open(directory/"confidence-cases.csv");
+            if(!confidence_rows)throw std::runtime_error("cannot open confidence output");
+            confidence_rows<<std::setprecision(17)<<"pair,query_side,trial,condition,model,probability,accepted,joint_success\n";
+        }
         std::ofstream masks;
         if(!stress.empty()){
             masks.open(directory/"visibility-counts.csv");
@@ -156,11 +177,11 @@ int main(int argc,char** argv) {
                         std::vector<lunar::CraterCircle> reduced;
                         for(std::size_t i=0;i<observations.size();i+=2)reduced.push_back(observations[i]);
                         evaluate(pair,side,trial,"alternating_removal",truth,frame,image,reduced,fitted,out);
-                    }else evaluate(pair,side,trial,stress,truth,frame,image,observations,fitted,out,robust?&visibility:nullptr);
+                    }else evaluate(pair,side,trial,stress,truth,frame,image,observations,fitted,out,robust?&visibility:nullptr,confidence,confidence.empty()?nullptr:&confidence_rows);
                 }
             }
             std::cout<<"Evaluated "<<pair.spec.name<<std::endl;
         }
-        if(regions!=tiles||!out||(!stress.empty()&&!masks))throw std::runtime_error("unexpected evaluation count or write failure");
+        if(regions!=tiles||!out||(!stress.empty()&&!masks)||(!confidence.empty()&&!confidence_rows))throw std::runtime_error("unexpected evaluation count or write failure");
     }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }

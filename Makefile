@@ -420,8 +420,8 @@ geographic-fresh-replay: geographic-alignment-replay
 	python3 scripts/compare_geographic_registration.py build/geographic-fresh-replay/frames/frame-cases.csv build/geographic-fresh-aligned-replay/frames/frame-cases.csv build/geographic-fresh-replay/paired-comparison.json
 	cmp results/geographic-fresh/paired-comparison.json build/geographic-fresh-replay/paired-comparison.json
 
-FUSION_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/fusion.cpp src/fusion_benchmark.cpp
-FUSION_DEPS = $(CRATER_POSE_DEPS) src/frame_case_io.hpp src/repeat_calibration.hpp include/lunar/fusion.hpp
+FUSION_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/fusion.cpp src/confidence.cpp src/fusion_benchmark.cpp
+FUSION_DEPS = $(CRATER_POSE_DEPS) src/frame_case_io.hpp src/repeat_calibration.hpp include/lunar/fusion.hpp include/lunar/confidence.hpp src/confidence_model_io.hpp
 .PHONY: fusion-evaluate fusion-test fusion-sanitize
 all: build/fusion_benchmark
 check: build/fusion_benchmark
@@ -607,3 +607,26 @@ spatial-inspector: visibility-replay second-visibility-replay spatial-replay
 	  --spatial-study 'Highland and Reiner (spatial mask)' build/geographic-alignment-replay/data build/spatial-replay/highland_reiner results/spatial-visibility \
 	  --spatial-study 'March Impact (spatial mask)' build/second-geographic-replay/aligned build/spatial-replay/march_impact results/spatial-visibility
 	node scripts/test_visibility_inspector.mjs build/spatial-inspector.html
+
+.PHONY: confidence-test confidence-sanitize calibrated-confidence-test
+build/confidence_test: src/confidence.cpp tests/confidence_test.cpp include/lunar/confidence.hpp $(FUSION_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/confidence.cpp tests/confidence_test.cpp -o $@
+confidence-test: build/confidence_test
+	./build/confidence_test
+confidence-sanitize: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer src/confidence.cpp tests/confidence_test.cpp -o build/confidence_test_san
+	./build/confidence_test_san
+calibrated-confidence-test:
+	python3 scripts/test_calibrated_confidence.py
+test: confidence-test calibrated-confidence-test
+sanitize: confidence-sanitize
+
+.PHONY: calibrated-confidence-replay calibrated-confidence-sanitize
+calibrated-confidence-replay: visibility-replay second-visibility-replay spatial-replay calibrated-confidence-test
+	python3 scripts/calibrated_confidence.py results build/calibrated-confidence-summary.json
+	cmp results/calibrated-confidence/calibrated-confidence-summary.json build/calibrated-confidence-summary.json
+	sh scripts/replay_confidence_navigation.sh
+
+calibrated-confidence-sanitize: calibrated-confidence-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_confidence_san
+	FUSION_BENCHMARK=./build/fusion_confidence_san sh scripts/replay_confidence_navigation.sh
