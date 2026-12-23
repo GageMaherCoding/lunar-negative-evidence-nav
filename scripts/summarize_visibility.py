@@ -36,7 +36,11 @@ def summarize(root, pairs=PAIRS):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path);parser.add_argument("output",type=Path)
-    args=parser.parse_args();args.output.write_text(json.dumps(summarize(args.root),indent=2,allow_nan=False)+"\n")
+    parser.add_argument("--manifest",type=Path)
+    args=parser.parse_args()
+    pairs=PAIRS if not args.manifest else tuple(row.split("\t")[0] for row in args.manifest.read_text().splitlines() if row.split("\t")[1]=="transfer" and row.startswith("holdout_"))
+    if not pairs:raise ValueError("No verified tiles")
+    args.output.write_text(json.dumps(summarize(args.root,pairs),indent=2,allow_nan=False)+"\n")
 
 
 if __name__=="__main__":main()

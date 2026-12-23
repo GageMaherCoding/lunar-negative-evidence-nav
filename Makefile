@@ -481,3 +481,44 @@ camera-stress-sanitize: camera-stress-replay
 	  ./build/fusion_benchmark_san build/geographic-alignment-replay/data build/fusion-camera-stress-replay/$$condition $$condition && \
 	  cmp results/fusion-camera-stress/$$condition/fusion-cases.csv build/fusion-camera-stress-replay/$$condition/fusion-cases.csv || exit 1; \
 	done
+
+# Frozen external test: two March 17 tiles, selected before navigation.
+.PHONY: second-geographic-replay second-geographic-sanitize
+second-geographic-replay: build/frame_benchmark build/fusion_benchmark
+	$(NUMPY_PYTHON) scripts/restore_second_geography.py results/second-geographic-holdout build/second-geographic-replay
+	./build/frame_benchmark build/second-geographic-replay/aligned build/second-geographic-replay/frames export 20270207 --holdout
+	python3 scripts/replay_visibility_study.py build/second-geographic-replay/frames results/second-geographic-holdout --single-count 16
+	./build/fusion_benchmark build/second-geographic-replay/aligned build/second-geographic-replay/frames --seed 20270207 --tiles 2
+	python3 scripts/summarize_second_geography.py build/second-geographic-replay/aligned build/second-geographic-replay/frames/fusion-cases.csv build/second-geographic-replay/fusion-summary.json
+	cmp results/second-geographic-holdout/fusion-cases.csv build/second-geographic-replay/frames/fusion-cases.csv
+	cmp results/second-geographic-holdout/fusion-summary.json build/second-geographic-replay/fusion-summary.json
+
+second-geographic-sanitize: second-geographic-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_second_geography_san
+	./build/fusion_second_geography_san build/second-geographic-replay/aligned build/second-geographic-replay/frames --seed 20270207 --tiles 2
+	cmp results/second-geographic-holdout/fusion-cases.csv build/second-geographic-replay/frames/fusion-cases.csv
+
+# Fresh matched clean/noisy/occluded frames: original vs visibility-aware
+# navigation and a separate visibility-adapted detector.
+.PHONY: visibility-adapter-test visibility-replay visibility-sanitize
+visibility-adapter-test:
+	$(NUMPY_PYTHON) scripts/test_visibility_adapter.py
+
+visibility-replay: geographic-alignment-replay build/fusion_benchmark
+	./build/frame_benchmark build/geographic-alignment-replay/data build/visibility-study-replay/ordinary/original export 20270208 --holdout
+	python3 scripts/replay_visibility_study.py build/visibility-study-replay results/visibility-aware-fusion
+	for variant in ordinary visibility adapted; do for condition in original noise occlusion; do \
+	  if [ "$$variant" = ordinary ]; then opts=""; else opts="--visible"; fi; \
+	  ./build/fusion_benchmark build/geographic-alignment-replay/data build/visibility-study-replay/$$variant/$$condition $$condition --seed 20270208 $$opts && \
+	  cmp results/visibility-aware-fusion/$$variant/$$condition/fusion-cases.csv build/visibility-study-replay/$$variant/$$condition/fusion-cases.csv || exit 1; \
+	done; done
+	python3 scripts/summarize_visibility.py build/visibility-study-replay build/visibility-study-replay/visibility-summary.json
+	cmp results/visibility-aware-fusion/visibility-summary.json build/visibility-study-replay/visibility-summary.json
+
+visibility-sanitize: visibility-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_visibility_san
+	for variant in ordinary visibility adapted; do for condition in original noise occlusion; do \
+	  if [ "$$variant" = ordinary ]; then opts=""; else opts="--visible"; fi; \
+	  ./build/fusion_visibility_san build/geographic-alignment-replay/data build/visibility-study-replay/$$variant/$$condition $$condition --seed 20270208 $$opts && \
+	  cmp results/visibility-aware-fusion/$$variant/$$condition/fusion-cases.csv build/visibility-study-replay/$$variant/$$condition/fusion-cases.csv || exit 1; \
+	done; done

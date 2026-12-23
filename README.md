@@ -15,7 +15,11 @@ The project uses real images from the Lunar Reconnaissance Orbiter Camera (LROC)
 
 ## What we've found
 
-The newest experiment combines image matching and crater geometry to select a location. On 24 new generated camera views from the previously inspected lunar regions, it recovered **24/24** correct poses compared with **19/24** for image matching alone. It still recovered 24/24 when every other crater detection was removed. The missing-crater rule did not improve on the detected-only combined method. [Combined navigation results](docs/image-crater-fusion-results.md)
+The visibility-aware system distinguishes missing craters from terrain the camera cannot observe. On 24 new generated Highland/Reiner camera poses, it improved successful navigation under noise from 13/24 to **18/24**, and under a black obstruction from 4/24 to **18/24** using an adapted detector. Both variants preserved clean-image success (21/24). [Visibility-aware results](docs/visibility-aware-fusion-results.md)
+
+The combined approach now also transfers to a new lunar region: at two previously unused March 17 Impact image tiles it recovered **13/16** camera poses compared with **8/16** using images alone. With half of the detections removed it recovered 11/16. [New-region validation](docs/second-geographic-holdout-results.md)
+
+The combined navigation experiment uses image matching and crater geometry to select a location. On 24 new generated camera views from the previously inspected lunar regions, it recovered **24/24** correct poses compared with **19/24** for image matching alone. It still recovered 24/24 when every other crater detection was removed. The missing-crater rule did not improve on the detected-only combined method. [Combined navigation results](docs/image-crater-fusion-results.md)
 
 When we degraded the actual camera images and ran the crater detector again, the combined method recovered only **11/24** poses with added noise and **3/24** when the middle third was blocked. Image-only recovered 3/24 and 1/24 respectively. The system remains vulnerable to damaged images. [Camera stress results](docs/fusion-camera-stress-results.md)
 
@@ -107,6 +111,14 @@ Instead of letting a crater match override the photograph, the new method create
 
 We added noise to the original 24 fusion views and separately blocked the middle third of each photo. Running the actual crater detector again reduced the median number of detections from 34 to 24 under noise and to one with the obstruction. Combined navigation recovered 11/24 and 3/24 poses, respectively. Missing evidence still did not outperform detected-only ranking. These failures show why a real system must distinguish absent terrain features from terrain that the sensor cannot see. [Protocol](docs/fusion-camera-stress-protocol.md) · [Results and offline replay](docs/fusion-camera-stress-results.md)
 
+### 13. Validate the fixed combined method at a new geographic region
+
+The two newly verified March 17 Impact tiles were not previously used to design or evaluate navigation. Before scoring, we froze the combined method and checked that the crater map aligns with both photographs. The gated detected-only method recovered 13/16 camera poses, compared with 8/16 for image matching alone. Missing-crater ranking recovered 12/16. The detector's upstream training may have included these tiles; it is the navigation system that was independently tested. [Protocol](docs/second-geographic-holdout-protocol.md) · [Results and offline replay](docs/second-geographic-holdout-results.md)
+
+### 14. Distinguish missing terrain from missing observations
+
+A digitally blank column contributes no reliable visual information. The visibility-aware method ignores image gradients near that column and skips expected craters whose outlines cross it. Smoothing both images reduced noise; excluding blank pixels from detector contrast preparation also improved detections on blocked images. On a fresh 24-pose sequence, ordinary fusion recovered 13/24 noisy and 4/24 blocked poses, versus 18/24 noisy with the unchanged detector and 18/24 blocked with an adapted detector. The exact-zero mask is a narrow artificial-corruption rule, not a real lunar shadow detector. Negative-evidence ranking still did not outperform detected-only ranking. [Protocol](docs/visibility-aware-fusion-protocol.md) · [Results](docs/visibility-aware-fusion-results.md)
+
 ## Reproduce the experiments
 
 The navigation engine uses C++20 and the standard library. Python prepares lunar images and runs the pretrained detector. The core build requires Clang and Make.
@@ -149,8 +161,8 @@ The first simulated scoring experiment also has a [standalone walkthrough](docs/
 
 ## Limitations and next steps
 
-- Acquire another independent geographic region and validate image-to-crater-map alignment before scoring. Four earlier image pairs and three new verified pairs have now been inspected, so further tuning on these cannot establish geographic generalization (whether the method works in a different region).
-- Validate the combined image/crater method in a new geographic region and against stronger image-matching approaches. Evaluate realistic camera resolutions and improve resilience to measured noise and occlusion failures.
+- Expand geographic validation beyond the currently inspected regions and acquire independent detector-test imagery (images not used by detector training or threshold selection).
+- Validate the combined image/crater method at more independent regions and against stronger image-matching approaches. Evaluate realistic camera resolutions and improve resilience to measured noise and occlusion failures.
 - Account for uncertain crater matches and incomplete maps before using missing observations to reject a navigation estimate.
 - Introduce a lunar elevation model and a physical camera model to estimate full three-dimensional position and orientation.
 - Evaluate uncertainty and running time on independent simulated descent sequences before making claims about spacecraft operations.

@@ -34,8 +34,8 @@ def degrade(raw, name, condition):
     return HEADER + PIXELS.pack(*pixels)
 
 
-def generate(source, destination):
-    names = frames(source, 24)
+def generate(source, destination, expected_count=24):
+    names = frames(source, expected_count)
     for condition in CONDITIONS:
         target = destination / condition
         target.mkdir(parents=True, exist_ok=True)
@@ -44,11 +44,11 @@ def generate(source, destination):
             (target / f"{name}.pgm").write_bytes(degrade((source / f"{name}.pgm").read_bytes(), name, condition))
 
 
-def verify(directory, provenance_root):
+def verify(directory, provenance_root, expected_count=24):
     for condition in CONDITIONS:
         target = directory / condition
         provenance = json.loads((provenance_root / condition / "frame-detector-provenance.json").read_text())
-        names = frames(target, 24)
+        names = frames(target, expected_count)
         if set(names) != set(provenance["frames"]):
             raise ValueError(f"Unexpected provenance frame set: {condition}")
         for name in names:
@@ -62,10 +62,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--verify-provenance", type=Path)
+    parser.add_argument("--expected-count", type=int, default=24)
     args = parser.parse_args()
-    generate(args.source, args.destination)
+    generate(args.source, args.destination, args.expected_count)
     if args.verify_provenance:
-        verify(args.destination, args.verify_provenance)
+        verify(args.destination, args.verify_provenance, args.expected_count)
 
 
 if __name__ == "__main__":
