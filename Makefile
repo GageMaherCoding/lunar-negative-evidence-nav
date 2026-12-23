@@ -419,3 +419,42 @@ geographic-fresh-replay: geographic-alignment-replay
 	cmp results/geographic-fresh/aligned/frame-summary.json build/geographic-fresh-aligned-replay/frames/frame-summary.json
 	python3 scripts/compare_geographic_registration.py build/geographic-fresh-replay/frames/frame-cases.csv build/geographic-fresh-aligned-replay/frames/frame-cases.csv build/geographic-fresh-replay/paired-comparison.json
 	cmp results/geographic-fresh/paired-comparison.json build/geographic-fresh-replay/paired-comparison.json
+
+FUSION_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/fusion.cpp src/fusion_benchmark.cpp
+FUSION_DEPS = $(CRATER_POSE_DEPS) src/frame_case_io.hpp src/repeat_calibration.hpp include/lunar/fusion.hpp
+.PHONY: fusion-evaluate fusion-test fusion-sanitize
+all: build/fusion_benchmark
+check: build/fusion_benchmark
+build/fusion_benchmark: $(FUSION_SOURCES) $(FUSION_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FUSION_SOURCES) -o $@
+
+fusion-evaluate: build/fusion_benchmark
+	./build/fusion_benchmark build/geographic-alignment-replay/data build/image-crater-fusion
+
+build/fusion_test: src/fusion.cpp tests/fusion_test.cpp include/lunar/fusion.hpp $(CRATER_POSE_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/fusion.cpp tests/fusion_test.cpp -o $@
+
+fusion-test: build/fusion_test
+	./build/fusion_test
+
+fusion-sanitize: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer src/fusion.cpp tests/fusion_test.cpp -o build/fusion_test_san
+	./build/fusion_test_san
+
+test: fusion-test
+sanitize: fusion-sanitize
+
+# Reproduce the frozen new-pose study from recorded detector observations.
+.PHONY: fusion-replay fusion-data-sanitize
+fusion-replay: geographic-alignment-replay build/fusion_benchmark
+	./build/frame_benchmark build/geographic-alignment-replay/data build/image-crater-fusion-replay export 20270205 --holdout
+	python3 scripts/infer_frame_detections.py build/image-crater-fusion-replay --replay results/image-crater-fusion/frame-observations.csv --expected-count 24
+	./build/fusion_benchmark build/geographic-alignment-replay/data build/image-crater-fusion-replay
+	python3 scripts/summarize_fusion.py build/image-crater-fusion-replay/fusion-cases.csv build/image-crater-fusion-replay/fusion-summary.json
+	cmp results/image-crater-fusion/fusion-cases.csv build/image-crater-fusion-replay/fusion-cases.csv
+	cmp results/image-crater-fusion/fusion-summary.json build/image-crater-fusion-replay/fusion-summary.json
+
+fusion-data-sanitize: fusion-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_benchmark_san
+	./build/fusion_benchmark_san build/geographic-alignment-replay/data build/image-crater-fusion-replay
+	cmp results/image-crater-fusion/fusion-cases.csv build/image-crater-fusion-replay/fusion-cases.csv

@@ -25,6 +25,10 @@ void tests(){
     require(lunar::center_error(inverse[2].pose,polarity_truth)<=4,"unsigned gradient failed reversed camera image");
     require(lunar::roll_error(inverse[2].pose,polarity_truth)<=7.5,"unsigned gradient roll incorrect");
     require(lunar::relative_scale_error(inverse[2].pose,polarity_truth)<=.125,"unsigned gradient scale incorrect");
+    const std::array proposed{inverse[2].pose,lunar::SimilarityPose{0,0,0,1}};
+    const auto similarities=lunar::unsigned_gradient_scores(map,lunar::Image(48,48,reverse),proposed);
+    require(similarities[0]==inverse[2].similarity,"arbitrary-pose image score differs from search");
+    require(!std::isfinite(similarities[1]),"invalid footprint must not yield a finite image score");
     require(inverse[3].pose.roll_deg==0 && inverse[3].pose.scale==1,"translation control changed model");
     require(lunar::roll_error({0,0,179,1},{0,0,-179,1})==2,"angle wrapping wrong");
     const lunar::SimilarityPose center{127.5,127.5,0,1};

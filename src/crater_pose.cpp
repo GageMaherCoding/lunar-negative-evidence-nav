@@ -60,6 +60,23 @@ struct CatalogCircle {
     CraterCircle geometry;
     std::array<double,3> p;
 };
+std::vector<CatalogCircle> scored_catalog(std::span<const CatalogEntry> labels,
+                                         const std::array<DetectionModel,3>& models) {
+    std::vector<CatalogCircle> catalog;
+    for(const auto& entry:labels) {
+        const auto c=circle(entry.box);
+        if(!valid_circle(c))throw std::invalid_argument("invalid catalog geometry");
+        std::array<double,3> p{};
+        for(std::size_t i=0;i<models.size();++i)p[i]=models[i].predict(c.diameter,entry.incidence_deg).value();
+        catalog.push_back({c,p});
+    }
+    return catalog;
+}
+void validate_observations(std::span<const CraterCircle> observed,double clutter,int size) {
+    if(size!=96||!std::isfinite(clutter)||clutter<=0)throw std::invalid_argument("invalid crater pose config");
+    for(const auto& q:observed)
+        if(!valid_circle(q)||!fully_visible(q,size))throw std::invalid_argument("invalid observation");
+}
 struct MapPair {
     std::size_t first,second;
     double distance,angle;
@@ -136,7 +153,7 @@ CircleMatches match_circles(std::span<const Projected> projected,std::span<const
     return {std::move(used_catalog),std::move(residual),matched,match_residual};
 }
 CraterPoseCandidate score(const SimilarityPose& pose,const std::vector<CatalogCircle>& catalog,
-                          std::span<const CraterCircle> observations,double clutter,int size) {
+                          std::span<const CraterCircle> observations,double clutter,int size,bool allow_low_support=false) {
     const double a=pose.roll_deg*pi/180,co=std::cos(a),si=std::sin(a);
     std::vector<Projected> projected;
     for(std::size_t i=0;i<catalog.size();++i) {
@@ -148,7 +165,7 @@ CraterPoseCandidate score(const SimilarityPose& pose,const std::vector<CatalogCi
     const auto& residual=matches.residual;
     const double match_residual=matches.match_residual;
     CraterPoseCandidate result{pose,projected.size(),matches.matched,{}};
-    if(result.matched<2)return result;
+    if(result.matched<2&&!allow_low_support)return result;
     // The fractional term breaks ties without ever overriding one more match.
     result.scores[0]=static_cast<double>(result.matched)+.5/(1+match_residual);
     const double log_normalizer=-std::log(2*pi*sigma*sigma*clutter*pose.scale*pose.scale);
@@ -189,18 +206,9 @@ std::vector<CraterCircle> camera_circles(std::span<const Detection> detections,c
 std::vector<CraterPoseCandidate> crater_pose_candidates(
     std::span<const CatalogEntry> labels,std::span<const CraterCircle> observed,
     const std::array<DetectionModel,3>& models,double clutter,int size) {
-    if(size!=96||!std::isfinite(clutter)||clutter<=0)throw std::invalid_argument("invalid crater pose config");
-    for(const auto& q:observed)
-        if(!valid_circle(q)||!fully_visible(q,size))throw std::invalid_argument("invalid observation");
+    validate_observations(observed,clutter,size);
     if(observed.size()<2)return {};
-    std::vector<CatalogCircle> catalog;
-    for(const auto& entry:labels) {
-        const auto c=circle(entry.box);
-        if(!valid_circle(c))throw std::invalid_argument("invalid catalog geometry");
-        std::array<double,3> p{};
-        for(std::size_t i=0;i<models.size();++i)p[i]=models[i].predict(c.diameter,entry.incidence_deg).value();
-        catalog.push_back({c,p});
-    }
+    const auto catalog=scored_catalog(labels,models);
     const auto grid=proposals(catalog,observed,size);
     std::vector<CraterPoseCandidate> result;
     for(const auto& key:grid) {
@@ -208,6 +216,15 @@ std::vector<CraterPoseCandidate> crater_pose_candidates(
         if(candidate.matched>=2) result.push_back(candidate);
     }
     return result;
+}
+
+CraterPoseCandidate score_crater_pose_at(std::span<const CatalogEntry> labels,
+                                        std::span<const CraterCircle> observed,
+                                        const std::array<DetectionModel,3>& models,double clutter,int size,
+                                        const SimilarityPose& pose) {
+    validate_observations(observed,clutter,size);
+    if(!valid_camera(pose,size))throw std::invalid_argument("invalid proposed camera footprint");
+    return score(pose,scored_catalog(labels,models),observed,clutter,size,true);
 }
 
 FrameCalibration calibrate_at_known_pose(std::span<const CatalogEntry> labels,

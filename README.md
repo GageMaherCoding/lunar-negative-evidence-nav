@@ -15,7 +15,9 @@ The project uses real images from the Lunar Reconnaissance Orbiter Camera (LROC)
 
 ## What we've found
 
-The most recent experiment uncovered a major source of navigation error: lunar photographs and the mapped crater coordinates were displaced relative to each other. Independently measuring and correcting that displacement improved crater-based navigation on new camera views from **0/24 to 20/24** correct poses. Image matching alone still performed best (22/24), and including missing craters achieved 19/24. The original negative-evidence hypothesis remains unproven.
+The newest experiment combines image matching and crater geometry to select a location. On 24 new generated camera views from the previously inspected lunar regions, it recovered **24/24** correct poses compared with **19/24** for image matching alone. It still recovered 24/24 when every other crater detection was removed. The missing-crater rule did not improve on the detected-only combined method. [Combined navigation results](docs/image-crater-fusion-results.md)
+
+The earlier geographic experiment uncovered a major source of navigation error: lunar photographs and the mapped crater coordinates were displaced relative to each other. Independently measuring and correcting that displacement improved crater-based navigation on new camera views from **0/24 to 20/24** correct poses. Image matching alone still performed best (22/24), and including missing craters achieved 19/24. The original negative-evidence hypothesis remains unproven.
 
 ![Measured navigation results before and after independently aligning crater map coordinates](results/geographic-alignment/registration-results.png)
 
@@ -95,6 +97,10 @@ An image-based **registration** check (aligning photographs with corresponding m
 
 This establishes a substantial map-alignment effect on this dataset, not reliable superiority of negative evidence. The correction was investigated after the initial failure, and the fresh pose sequence uses the same inspected regions. [Frozen acquisition and evaluation](docs/geographic-holdout-protocol.md) · [Alignment diagnostic protocol](docs/geographic-registration-diagnostic-protocol.md) · [Full results and replay](docs/geographic-holdout-results.md)
 
+### 11. Let images constrain crater-based estimates
+
+Instead of letting a crater match override the photograph, the new method creates a shared list of possible camera poses and keeps only those whose photographs agree closely with the map. It then uses crater scores to select a pose. On 24 new views of the already inspected tiles, all combined methods got 24/24 correct, including after removing approximately half the detections. Missing-crater ranking added no joint-success improvement over detected-only ranking. The standalone crater-only method fell from 23/24 to 18/24 under removal, and image-only remained at 19/24. [Frozen protocol](docs/image-crater-fusion-protocol.md) · [Results and offline replay](docs/image-crater-fusion-results.md)
+
 ## Reproduce the experiments
 
 The navigation engine uses C++20 and the standard library. Python prepares lunar images and runs the pretrained detector. The core build requires Clang and Make.
@@ -138,7 +144,7 @@ The first simulated scoring experiment also has a [standalone walkthrough](docs/
 ## Limitations and next steps
 
 - Acquire another independent geographic region and validate image-to-crater-map alignment before scoring. Four earlier image pairs and three new verified pairs have now been inspected, so further tuning on these cannot establish geographic generalization (whether the method works in a different region).
-- Compare against stronger image-matching approaches and evaluate the detector at realistic camera resolutions.
+- Validate the combined image/crater method in a new geographic region and against stronger image-matching approaches. Evaluate realistic camera resolutions, image noise and occlusion.
 - Account for uncertain crater matches and incomplete maps before using missing observations to reject a navigation estimate.
 - Introduce a lunar elevation model and a physical camera model to estimate full three-dimensional position and orientation.
 - Evaluate uncertainty and running time on independent simulated descent sequences before making claims about spacecraft operations.

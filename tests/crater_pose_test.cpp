@@ -34,6 +34,11 @@ void tests(){
     require(lunar::roll_error(best->pose,truth)<1,"two-point rotation recovery failed");
     require(lunar::relative_scale_error(best->pose,truth)<.01,"two-point scale recovery failed");
     require(best->matched==3&&best->expected==4,"one-to-one assignment or visibility incorrect");
+    const auto rescored=lunar::score_crater_pose_at(catalog,camera,models,.0005,96,best->pose);
+    require(rescored.scores==best->scores&&rescored.matched==best->matched,"externally proposed pose differs from generated candidate");
+    const auto no_matches=lunar::score_crater_pose_at(catalog,{},models,.0005,96,truth);
+    require(no_matches.expected==4&&no_matches.matched==0&&no_matches.scores[5]==0&&no_matches.scores[6]<0,
+            "absence must penalize a valid image pose without any detected craters");
     const std::array<double,2> probs{.2,.7};
     require(std::abs(lunar::detection_count_lower_tail(probs,0)-.24)<1e-12,"zero-hit count tail wrong");
     require(std::abs(lunar::detection_count_lower_tail(probs,1)-.86)<1e-12,"one-hit count tail wrong");

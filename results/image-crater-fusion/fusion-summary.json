@@ -1,0 +1,323 @@
+{
+  "original": {
+    "methods": {
+      "image": {
+        "joint_success": 19,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 2.3036626546,
+          "roll_error_deg": 1.97922664792,
+          "relative_scale_error": 0.0541763645284
+        },
+        "by_tile": {
+          "holdout_highland_199": 7,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 4
+        },
+        "vs_image": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "positive": {
+        "joint_success": 23,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.29505557337,
+          "roll_error_deg": 2.41013998955,
+          "relative_scale_error": 0.0218459349788
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 7
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 1
+        }
+      },
+      "all": {
+        "joint_success": 22,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.29505557337,
+          "roll_error_deg": 2.5,
+          "relative_scale_error": 0.01536223974092
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 6
+        },
+        "vs_image": {
+          "gained": 4,
+          "lost": 1
+        }
+      },
+      "image_proposals": {
+        "joint_success": 24,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 0.919966430184,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.00887854450304
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 8
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 0
+        }
+      },
+      "gated_positive": {
+        "joint_success": 24,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.068830964208,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.00887854450304
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 8
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 0
+        }
+      },
+      "gated_all": {
+        "joint_success": 24,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.068830964208,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.00887854450304
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 8
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 0
+        }
+      },
+      "gated_latent": {
+        "joint_success": 24,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.068830964208,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.00887854450304
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 8
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 0
+        }
+      }
+    },
+    "gated_all_comparisons": {
+      "image": {
+        "gained": 5,
+        "lost": 0
+      },
+      "positive": {
+        "gained": 1,
+        "lost": 0
+      },
+      "all": {
+        "gained": 2,
+        "lost": 0
+      },
+      "image_proposals": {
+        "gained": 0,
+        "lost": 0
+      },
+      "gated_positive": {
+        "gained": 0,
+        "lost": 0
+      },
+      "gated_all": {
+        "gained": 0,
+        "lost": 0
+      },
+      "gated_latent": {
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "alternating_removal": {
+    "methods": {
+      "image": {
+        "joint_success": 19,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 2.3036626546,
+          "roll_error_deg": 1.97922664792,
+          "relative_scale_error": 0.0541763645284
+        },
+        "by_tile": {
+          "holdout_highland_199": 7,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 4
+        },
+        "vs_image": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "positive": {
+        "joint_success": 18,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.29505557337,
+          "roll_error_deg": 2.5,
+          "relative_scale_error": 0.0218459349788
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 2
+        },
+        "vs_image": {
+          "gained": 3,
+          "lost": 4
+        }
+      },
+      "all": {
+        "joint_success": 14,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.42031908101,
+          "roll_error_deg": 2.78987994616,
+          "relative_scale_error": 0.0225821491507
+        },
+        "by_tile": {
+          "holdout_highland_199": 6,
+          "holdout_highland_214": 7,
+          "holdout_reiner_401": 1
+        },
+        "vs_image": {
+          "gained": 2,
+          "lost": 7
+        }
+      },
+      "image_proposals": {
+        "joint_success": 23,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.234262297395,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.0176706986397
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 7
+        },
+        "vs_image": {
+          "gained": 4,
+          "lost": 0
+        }
+      },
+      "gated_positive": {
+        "joint_success": 24,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.29505557337,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.0176706986397
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 8
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 0
+        }
+      },
+      "gated_all": {
+        "joint_success": 24,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.29505557337,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.0176706986397
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 8
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 0
+        }
+      },
+      "gated_latent": {
+        "joint_success": 24,
+        "trials": 24,
+        "median_errors": {
+          "center_error_px": 1.29505557337,
+          "roll_error_deg": 0.951686693711,
+          "relative_scale_error": 0.0176706986397
+        },
+        "by_tile": {
+          "holdout_highland_199": 8,
+          "holdout_highland_214": 8,
+          "holdout_reiner_401": 8
+        },
+        "vs_image": {
+          "gained": 5,
+          "lost": 0
+        }
+      }
+    },
+    "gated_all_comparisons": {
+      "image": {
+        "gained": 5,
+        "lost": 0
+      },
+      "positive": {
+        "gained": 6,
+        "lost": 0
+      },
+      "all": {
+        "gained": 10,
+        "lost": 0
+      },
+      "image_proposals": {
+        "gained": 1,
+        "lost": 0
+      },
+      "gated_positive": {
+        "gained": 0,
+        "lost": 0
+      },
+      "gated_all": {
+        "gained": 0,
+        "lost": 0
+      },
+      "gated_latent": {
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "primary_criterion_met": false
+}

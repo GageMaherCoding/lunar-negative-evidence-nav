@@ -160,6 +160,17 @@ double relative_scale_error(const SimilarityPose& estimate,const SimilarityPose&
     if(!valid(estimate)||!valid(truth)) throw std::invalid_argument("invalid scale error input");
     return std::abs(estimate.scale-truth.scale)/truth.scale;
 }
+std::vector<double> unsigned_gradient_scores(const Image& map,const Image& query,
+                                             std::span<const SimilarityPose> poses) {
+    if(map.width()!=256 || map.height()!=256 || query.width()!=query.height() || (query.width()!=48 && query.width()!=96))
+        throw std::invalid_argument("fixed benchmark expects 256x256 map and 48x48 or 96x96 camera");
+    const auto map_features=features(map),query_features=features(query);
+    std::vector<double> result;
+    result.reserve(poses.size());
+    for(const auto& pose:poses)
+        result.push_back(compare(map_features,query_features,map.width(),map.height(),query.width(),pose,2).scores[2]);
+    return result;
+}
 std::array<PoseResult,pose_method_names.size()> estimate_similarity_pose(const Image& map,const Image& query) {
     if(map.width()!=256 || map.height()!=256 || query.width()!=query.height() || (query.width()!=48 && query.width()!=96))
         throw std::invalid_argument("fixed benchmark expects 256x256 map and 48x48 or 96x96 camera");

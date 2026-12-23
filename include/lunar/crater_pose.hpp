@@ -34,6 +34,13 @@ struct CraterPoseCandidate {
     std::span<const CatalogEntry> catalog,std::span<const CraterCircle> observed,
     const std::array<DetectionModel,3>& models,double clutter_per_map_pixel,int size);
 
+// Score an externally proposed camera pose with the same matching and
+// detection terms, including when zero or one crater matches.
+[[nodiscard]] CraterPoseCandidate score_crater_pose_at(
+    std::span<const CatalogEntry> catalog,std::span<const CraterCircle> observed,
+    const std::array<DetectionModel,3>& models,double clutter_per_map_pixel,int size,
+    const SimilarityPose& pose);
+
 // Training/evaluation labels only: this function requires a known camera
 // pose, and must never be called to choose a navigation hypothesis.
 struct ProjectedCalibrationSample {
