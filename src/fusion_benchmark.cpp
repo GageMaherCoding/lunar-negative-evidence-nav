@@ -1,4 +1,5 @@
 #include "lunar/fusion.hpp"
+#include "lunar/pgm.hpp"
 #include "frame_case_io.hpp"
 #include "repeat_calibration.hpp"
 
@@ -81,9 +82,11 @@ void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
 }
 }
 int main(int argc,char** argv) {
-    if(argc!=3){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY\n";return 2;}
+    if(argc!=3&&argc!=4){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY [noise|occlusion]\n";return 2;}
     try {
         const std::filesystem::path data=argv[1],directory=argv[2];
+        const std::string_view stress=argc==4?argv[3]:"";
+        if(argc==4&&stress!="noise"&&stress!="occlusion")throw std::invalid_argument("invalid stress condition");
         std::vector<Pair> pairs;
         for(const auto& spec:lunar::read_manifest(data))pairs.push_back({spec,lunar::load_pass(data,spec,'a'),lunar::load_pass(data,spec,'b')});
         const auto fitted=lunar::experiment::fit_development(pairs);
@@ -101,14 +104,22 @@ int main(int argc,char** argv) {
                 std::mt19937_64 rng(seed);
                 for(int trial=0;trial<4;++trial) {
                     const auto truth=lunar::experiment::sample_pose(rng);
-                    const auto frame=lunar::render_query(query.image,truth,size);
+                    const auto name=pair.spec.name+"_"+side+"_"+std::to_string(trial);
+                    const auto frame=[&]{
+                        if(stress.empty())return lunar::render_query(query.image,truth,size);
+                        std::ifstream raster(directory/(name+".pgm"),std::ios::binary);
+                        auto altered=lunar::read_pgm(raster);
+                        if(altered.width()!=size||altered.height()!=size)throw std::runtime_error("invalid stress raster size");
+                        return altered;
+                    }();
                     const auto image=lunar::estimate_similarity_pose(map.image,frame)[2];
-                    const auto path=directory/(pair.spec.name+"_"+side+"_"+std::to_string(trial)+".tsv");
-                    const auto observations=lunar::experiment::read_circles(path);
-                    evaluate(pair,side,trial,"original",truth,frame,image,observations,fitted,out);
-                    std::vector<lunar::CraterCircle> reduced;
-                    for(std::size_t i=0;i<observations.size();i+=2)reduced.push_back(observations[i]);
-                    evaluate(pair,side,trial,"alternating_removal",truth,frame,image,reduced,fitted,out);
+                    const auto observations=lunar::experiment::read_circles(directory/(name+".tsv"));
+                    if(stress.empty()) {
+                        evaluate(pair,side,trial,"original",truth,frame,image,observations,fitted,out);
+                        std::vector<lunar::CraterCircle> reduced;
+                        for(std::size_t i=0;i<observations.size();i+=2)reduced.push_back(observations[i]);
+                        evaluate(pair,side,trial,"alternating_removal",truth,frame,image,reduced,fitted,out);
+                    }else evaluate(pair,side,trial,stress,truth,frame,image,observations,fitted,out);
                 }
             }
             std::cout<<"Evaluated "<<pair.spec.name<<std::endl;

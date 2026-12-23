@@ -10,17 +10,17 @@ from pathlib import Path
 CONDITIONS = ("original", "alternating_removal")
 METHODS = ("image", "positive", "all", "image_proposals", "gated_positive", "gated_all", "gated_latent")
 PAIRS = ("holdout_highland_199", "holdout_highland_214", "holdout_reiner_401")
-KEYS = {(p, s, t, c, m) for p in PAIRS for s in "ab" for t in range(4) for c in CONDITIONS for m in METHODS}
 TRUTHS = ("true_x", "true_y", "true_roll", "true_scale")
 ERRORS = ("center_error_px", "roll_error_deg", "relative_scale_error")
 
 
-def load(path):
+def load_table(path, conditions):
+    keys = {(p, s, t, c, m) for p in PAIRS for s in "ab" for t in range(4) for c in conditions for m in METHODS}
     rows = {}
     with path.open(newline="") as source:
         for row in csv.DictReader(source):
             key = row["pair"], row["query_side"], int(row["trial"]), row["condition"], row["method"]
-            if key in rows or key not in KEYS:
+            if key in rows or key not in keys:
                 raise ValueError(f"Unexpected or duplicate key: {key}")
             for field in (*TRUTHS, *ERRORS, "pred_x", "pred_y", "pred_roll", "pred_scale", "image_score", "positive_score", "all_score", "latent_score"):
                 row[field] = float(row[field])
@@ -36,19 +36,12 @@ def load(path):
             if row["matched"] > min(row["observed"], row["expected"]):
                 raise ValueError(f"Inconsistent matching: {key}")
             rows[key] = row
-    if rows.keys() != KEYS:
+    if rows.keys() != keys:
         raise ValueError("Missing paired trials")
     for p in PAIRS:
         for s in "ab":
             for t in range(4):
-                a = rows[p, s, t, "original", "image"]
-                b = rows[p, s, t, "alternating_removal", "image"]
-                if b["observed"] != (a["observed"] + 1) // 2:
-                    raise ValueError("Observation removal inconsistent")
-                for field in (*TRUTHS, *ERRORS, "pred_x", "pred_y", "pred_roll", "pred_scale", "image_score"):
-                    if a[field] != b[field]:
-                        raise ValueError("Image baseline differs across conditions")
-                for condition in CONDITIONS:
+                for condition in conditions:
                     base = rows[p, s, t, condition, "image_proposals"]
                     for method in METHODS:
                         row = rows[p, s, t, condition, method]
@@ -60,25 +53,48 @@ def load(path):
     return rows
 
 
+def load(path):
+    rows = load_table(path, CONDITIONS)
+    for p in PAIRS:
+        for s in "ab":
+            for t in range(4):
+                a = rows[p, s, t, "original", "image"]
+                b = rows[p, s, t, "alternating_removal", "image"]
+                if b["observed"] != (a["observed"] + 1) // 2:
+                    raise ValueError("Observation removal inconsistent")
+                for field in (*TRUTHS, *ERRORS, "pred_x", "pred_y", "pred_roll", "pred_scale", "image_score"):
+                    if a[field] != b[field]:
+                        raise ValueError("Image baseline differs across conditions")
+    return rows
+
+
 def compare(a, b):
     return {"gained": sum(x["joint_success"] > y["joint_success"] for x, y in zip(a, b, strict=True)),
             "lost": sum(x["joint_success"] < y["joint_success"] for x, y in zip(a, b, strict=True))}
 
 
+def summarize_condition(rows, condition):
+    by_method = {method: [rows[p, s, t, condition, method] for p in PAIRS for s in "ab" for t in range(4)] for method in METHODS}
+    result = {"methods": {}, "gated_all_comparisons": {}}
+    for method, cases in by_method.items():
+        result["methods"][method] = {
+            "joint_success": sum(r["joint_success"] for r in cases), "trials": len(cases),
+            "median_errors": {e: statistics.median(r[e] for r in cases) for e in ERRORS},
+            "by_tile": {p: sum(r["joint_success"] for r in cases if r["pair"] == p) for p in PAIRS},
+            "vs_image": compare(cases, by_method["image"]),
+        }
+        result["gated_all_comparisons"][method] = compare(by_method["gated_all"], cases)
+    return result
+
+
+def meets_primary(result):
+    methods = result["methods"]
+    return (methods["gated_all"]["joint_success"] > methods["gated_positive"]["joint_success"] and methods["gated_all"]["joint_success"] >= methods["image_proposals"]["joint_success"])
+
+
 def summarize(rows):
-    result = {}
-    for condition in CONDITIONS:
-        by_method = {method: [rows[p, s, t, condition, method] for p in PAIRS for s in "ab" for t in range(4)] for method in METHODS}
-        result[condition] = {"methods": {}, "gated_all_comparisons": {}}
-        for method, cases in by_method.items():
-            result[condition]["methods"][method] = {
-                "joint_success": sum(r["joint_success"] for r in cases), "trials": len(cases),
-                "median_errors": {e: statistics.median(r[e] for r in cases) for e in ERRORS},
-                "by_tile": {p: sum(r["joint_success"] for r in cases if r["pair"] == p) for p in PAIRS},
-                "vs_image": compare(cases, by_method["image"]),
-            }
-            result[condition]["gated_all_comparisons"][method] = compare(by_method["gated_all"], cases)
-    result["primary_criterion_met"] = (result["original"]["methods"]["gated_all"]["joint_success"] > result["original"]["methods"]["gated_positive"]["joint_success"] and result["original"]["methods"]["gated_all"]["joint_success"] >= result["original"]["methods"]["image_proposals"]["joint_success"])
+    result = {condition: summarize_condition(rows, condition) for condition in CONDITIONS}
+    result["primary_criterion_met"] = meets_primary(result["original"])
     return result
 
 

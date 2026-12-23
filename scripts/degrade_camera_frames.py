@@ -2,6 +2,7 @@
 """Generate deterministic noise and obscuration on exported 96px camera rasters."""
 import argparse
 import hashlib
+import json
 import random
 import shutil
 import struct
@@ -43,12 +44,28 @@ def generate(source, destination):
             (target / f"{name}.pgm").write_bytes(degrade((source / f"{name}.pgm").read_bytes(), name, condition))
 
 
+def verify(directory, provenance_root):
+    for condition in CONDITIONS:
+        target = directory / condition
+        provenance = json.loads((provenance_root / condition / "frame-detector-provenance.json").read_text())
+        names = frames(target, 24)
+        if set(names) != set(provenance["frames"]):
+            raise ValueError(f"Unexpected provenance frame set: {condition}")
+        for name in names:
+            digest = hashlib.sha256((target / f"{name}.pgm").read_bytes()).hexdigest()
+            if digest != provenance["frames"][name]["pgm_sha256"]:
+                raise ValueError(f"Altered image hash mismatch: {condition}/{name}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--verify-provenance", type=Path)
     args = parser.parse_args()
     generate(args.source, args.destination)
+    if args.verify_provenance:
+        verify(args.destination, args.verify_provenance)
 
 
 if __name__ == "__main__":

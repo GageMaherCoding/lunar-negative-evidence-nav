@@ -458,3 +458,26 @@ fusion-data-sanitize: fusion-replay
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_benchmark_san
 	./build/fusion_benchmark_san build/geographic-alignment-replay/data build/image-crater-fusion-replay
 	cmp results/image-crater-fusion/fusion-cases.csv build/image-crater-fusion-replay/fusion-cases.csv
+
+.PHONY: camera-stress-test camera-stress-replay camera-stress-sanitize
+camera-stress-test:
+	python3 scripts/test_degrade_camera_frames.py
+
+test: camera-stress-test
+
+camera-stress-replay: fusion-replay
+	python3 scripts/degrade_camera_frames.py build/image-crater-fusion-replay build/fusion-camera-stress-replay --verify-provenance results/fusion-camera-stress
+	for condition in noise occlusion; do \
+	  python3 scripts/infer_frame_detections.py build/fusion-camera-stress-replay/$$condition --replay results/fusion-camera-stress/$$condition/frame-observations.csv --expected-count 24 && \
+	  ./build/fusion_benchmark build/geographic-alignment-replay/data build/fusion-camera-stress-replay/$$condition $$condition && \
+	  cmp results/fusion-camera-stress/$$condition/fusion-cases.csv build/fusion-camera-stress-replay/$$condition/fusion-cases.csv || exit 1; \
+	done
+	python3 scripts/summarize_fusion_stress.py results/image-crater-fusion/fusion-cases.csv build/fusion-camera-stress-replay build/fusion-camera-stress-replay/stress-summary.json
+	cmp results/fusion-camera-stress/stress-summary.json build/fusion-camera-stress-replay/stress-summary.json
+
+camera-stress-sanitize: camera-stress-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_benchmark_san
+	for condition in noise occlusion; do \
+	  ./build/fusion_benchmark_san build/geographic-alignment-replay/data build/fusion-camera-stress-replay/$$condition $$condition && \
+	  cmp results/fusion-camera-stress/$$condition/fusion-cases.csv build/fusion-camera-stress-replay/$$condition/fusion-cases.csv || exit 1; \
+	done
