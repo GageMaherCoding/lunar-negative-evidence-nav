@@ -87,17 +87,20 @@ void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
 }
 }
 int main(int argc,char** argv) {
-    if(argc<3){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY [original|noise|occlusion] [--visible] [--seed N] [--tiles N]\n";return 2;}
+    if(argc<3){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY [original|noise|occlusion|interior|double_noise] [--visible|--spatial] [--seed N] [--tiles N]\n";return 2;}
     try {
         const std::filesystem::path data=argv[1],directory=argv[2];
         std::string_view stress;
-        bool robust=false;
+        bool robust=false,spatial=false;
         std::uint64_t seed=default_seed;
         int tiles=3;
         for(int i=3;i<argc;++i) {
             const std::string_view arg=argv[i];
-            if(arg=="--visible")robust=true;
-            else if(arg=="original"||arg=="noise"||arg=="occlusion") {
+            if(arg=="--visible"||arg=="--spatial") {
+                if(robust)throw std::invalid_argument("duplicate visibility mode");
+                robust=true;spatial=arg=="--spatial";
+            }
+            else if(arg=="original"||arg=="noise"||arg=="occlusion"||arg=="interior"||arg=="double_noise") {
                 if(!stress.empty())throw std::invalid_argument("duplicate raster condition");
                 stress=arg;
             }else if((arg=="--seed"||arg=="--tiles")&&i+1<argc) {
@@ -119,6 +122,12 @@ int main(int argc,char** argv) {
         std::ofstream out(directory/"fusion-cases.csv");
         if(!out)throw std::runtime_error("cannot open fusion output");
         out<<std::setprecision(12)<<"pair,query_side,trial,condition,method,true_x,true_y,true_roll,true_scale,observed,candidates,shortlist,admitted,matched,expected,image_score,positive_score,all_score,latent_score,pred_x,pred_y,pred_roll,pred_scale,center_error_px,roll_error_deg,relative_scale_error,joint_success\n";
+        std::ofstream masks;
+        if(!stress.empty()){
+            masks.open(directory/"visibility-counts.csv");
+            if(!masks)throw std::runtime_error("cannot open visibility output");
+            masks<<"frame,visible_pixels\n";
+        }
         int regions=0;
         for(const auto& pair:pairs) {
             if(pair.spec.split!="transfer"||!pair.spec.name.starts_with("holdout_"))continue;
@@ -137,7 +146,8 @@ int main(int argc,char** argv) {
                         if(altered.width()!=size||altered.height()!=size)throw std::runtime_error("invalid stress raster size");
                         return altered;
                     }();
-                    const lunar::CameraVisibility visibility(frame);
+                    const lunar::CameraVisibility visibility(frame,spatial?lunar::VisibilityMode::spatial:lunar::VisibilityMode::columns);
+                    if(!stress.empty())masks<<name<<','<<visibility.visible_pixels()<<'\n';
                     const auto image=robust?lunar::estimate_visible_pose(map.image,frame,visibility):lunar::estimate_similarity_pose(map.image,frame)[2];
                     const auto raw=lunar::experiment::read_circles(directory/(name+".tsv"));
                     const auto observations=robust?lunar::visible_camera_circles(raw,visibility,size):raw;
@@ -151,6 +161,6 @@ int main(int argc,char** argv) {
             }
             std::cout<<"Evaluated "<<pair.spec.name<<std::endl;
         }
-        if(regions!=tiles||!out)throw std::runtime_error("unexpected evaluation count or write failure");
+        if(regions!=tiles||!out||(!stress.empty()&&!masks))throw std::runtime_error("unexpected evaluation count or write failure");
     }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }

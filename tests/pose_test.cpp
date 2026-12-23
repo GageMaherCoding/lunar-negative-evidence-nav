@@ -42,6 +42,27 @@ void tests(){
     for(int y=0;y<48;++y)for(int x=16;x<32;++x)occluded[static_cast<std::size_t>(y*48+x)]=1;
     const auto changed=lunar::visible_gradient_scores(map,lunar::Image(48,48,occluded),masked_poses,visibility);
     require(masked_scores==changed,"invalid pixels leaked into smoothed gradient score");
+    auto patch=reverse;
+    for(int y=12;y<28;++y)for(int x=10;x<30;++x)patch[static_cast<std::size_t>(y*48+x)]=0;
+    patch[0]=0; // An isolated zero is not a missing block.
+    const lunar::Image partial(48,48,patch);
+    const lunar::CameraVisibility spatial(partial,lunar::VisibilityMode::spatial);
+    const lunar::CameraVisibility columns(partial);
+    require(spatial.visible_pixels()==48*48-20*16&&columns.visible_pixels()==48*48,"spatial mask area wrong");
+    require(spatial.supports(10,0,29,11)&&!spatial.supports(10,11.5,29,11.5),"partial-height mask bounds wrong");
+    require(!spatial.supports(9.9,12,9.9,12)&&spatial.supports(0,0,0,0),"rounding or isolated-zero rule wrong");
+    rejects([&]{static_cast<void>(spatial.supports(0,5,5,4));});
+    const auto spatial_result=lunar::estimate_visible_pose(map,partial,spatial);
+    require(lunar::center_error(spatial_result.pose,polarity_truth)<=4,"spatial search failed simulated patch");
+    const std::array spatial_poses{spatial_result.pose,polarity_truth};
+    const auto patch_scores=lunar::visible_gradient_scores(map,partial,spatial_poses,spatial);
+    require(patch_scores[0]==spatial_result.similarity,"spatial scoring differs from search");
+    for(int y=12;y<28;++y)for(int x=10;x<30;++x)patch[static_cast<std::size_t>(y*48+x)]=1;
+    require(patch_scores==lunar::visible_gradient_scores(map,lunar::Image(48,48,patch),spatial_poses,spatial),
+            "invalid spatial pixels leaked into gradient score");
+    const lunar::CameraVisibility spatial_strip(masked,lunar::VisibilityMode::spatial);
+    require(masked_scores==lunar::visible_gradient_scores(map,masked,masked_poses,spatial_strip),
+            "spatial and column masks differ on full strip");
     const lunar::Image blank(48,48,std::vector<double>(2304,0));
     rejects([&]{static_cast<void>(lunar::estimate_visible_pose(map,blank,lunar::CameraVisibility(blank)));});
     require(inverse[3].pose.roll_deg==0 && inverse[3].pose.scale==1,"translation control changed model");

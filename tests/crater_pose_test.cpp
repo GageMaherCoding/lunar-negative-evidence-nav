@@ -49,6 +49,17 @@ void tests(){
     const std::vector<CatalogEntry> hidden{{10,box(128,128,12),30}};
     const auto no_evidence=lunar::score_crater_pose_at(hidden,{},models,.0005,96,truth,&visibility);
     require(no_evidence.expected==0&&no_evidence.scores[6]==0,"hidden crater must not incur a missing penalty");
+    std::vector<double> patch(96*96,.5);
+    for(int y=35;y<61;++y)for(int x=35;x<61;++x)patch[static_cast<std::size_t>(y*96+x)]=0;
+    const lunar::CameraVisibility spatial(lunar::Image(96,96,patch),lunar::VisibilityMode::spatial);
+    const std::vector<lunar::CraterCircle> patch_circles{{0,0,8},{0,-30,8}};
+    const auto clear=lunar::visible_camera_circles(patch_circles,spatial,96);
+    require(clear.size()==1&&clear[0].y==-30,"spatial mask discarded visible crater in same column");
+    const std::vector<CatalogEntry> two{{10,box(128,128,8),30},{11,box(128,98,8),30}};
+    const lunar::SimilarityPose upright{128,128,0,1};
+    const auto spatial_score=lunar::score_crater_pose_at(two,clear,models,.0005,96,upright,&spatial);
+    require(spatial_score.expected==1&&spatial_score.matched==1&&spatial_score.scores[5]==spatial_score.scores[6],
+            "hidden spatial crater incorrectly contributes missing evidence");
     const std::array<double,2> probs{.2,.7};
     require(std::abs(lunar::detection_count_lower_tail(probs,0)-.24)<1e-12,"zero-hit count tail wrong");
     require(std::abs(lunar::detection_count_lower_tail(probs,1)-.86)<1e-12,"one-hit count tail wrong");

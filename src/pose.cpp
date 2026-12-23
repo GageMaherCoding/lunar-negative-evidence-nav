@@ -74,7 +74,7 @@ PoseCandidate compare(const std::vector<Feature>& map,const std::vector<Feature>
     double abs_dot=0,map_energy=0,query_energy=0,count=0;
     const double half=(size-1)/2.0;
     for(int y=1;y<size-1;y+=stride) for(int x=1;x<size-1;x+=stride) {
-        if(!usable.empty()&&!usable[static_cast<std::size_t>(x)])continue;
+        if(!usable.empty()&&!usable[index(x,y,size)])continue;
         const auto w=weights(project(pose,r,x,y,half),map_width,map_height);
         const auto& a=map[w.a];const auto& b=map[w.b];const auto& c=map[w.c];const auto& d=map[w.d];
         const double value=interpolate(a.intensity,b.intensity,c.intensity,d.intensity,w);
@@ -151,11 +151,13 @@ Image smoothed(const Image& image) {
     }
     return Image(image.width(),image.height(),std::move(pixels));
 }
-std::vector<unsigned char> usable_columns(const Image& query,const CameraVisibility& visibility) {
-    if(visibility.width()!=query.width())throw std::invalid_argument("camera visibility width mismatch");
-    std::vector<unsigned char> result(static_cast<std::size_t>(query.width()));
-    for(int x=0;x<query.width();++x)
-        result[static_cast<std::size_t>(x)]=visibility.supports(std::max(0,x-2),std::min(query.width()-1,x+2));
+std::vector<unsigned char> usable_samples(const Image& query,const CameraVisibility& visibility) {
+    if(visibility.width()!=query.width()||visibility.height()!=query.height())
+        throw std::invalid_argument("camera visibility size mismatch");
+    std::vector<unsigned char> result(query.pixels().size());
+    for(int y=0;y<query.height();++y)for(int x=0;x<query.width();++x)
+        result[index(x,y,query.width())]=visibility.supports(std::max(0,x-2),std::max(0,y-2),
+            std::min(query.width()-1,x+2),std::min(query.height()-1,y+2));
     return result;
 }
 void validate_dimensions(const Image& map,const Image& query) {
@@ -210,7 +212,7 @@ std::vector<double> unsigned_gradient_scores(const Image& map,const Image& query
 std::vector<double> visible_gradient_scores(const Image& map,const Image& query,std::span<const SimilarityPose> poses,
                                            const CameraVisibility& visibility) {
     validate_dimensions(map,query);
-    const auto usable=usable_columns(query,visibility);
+    const auto usable=usable_samples(query,visibility);
     const auto map_features=features(smoothed(map)),query_features=features(smoothed(query));
     std::vector<double> result;
     result.reserve(poses.size());
@@ -220,7 +222,7 @@ std::vector<double> visible_gradient_scores(const Image& map,const Image& query,
 }
 PoseResult estimate_visible_pose(const Image& map,const Image& query,const CameraVisibility& visibility) {
     validate_dimensions(map,query);
-    const auto usable=usable_columns(query,visibility);
+    const auto usable=usable_samples(query,visibility);
     const auto map_features=features(smoothed(map)),query_features=features(smoothed(query));
     const auto coarse=coarse_grid(map,query,map_features,query_features,usable);
     return refine(map_features,query_features,map.width(),map.height(),query.width(),top_candidates(coarse,2,false),2,false,usable);

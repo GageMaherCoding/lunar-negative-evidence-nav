@@ -42,8 +42,8 @@ bool fully_visible(const CraterCircle& c,int size) {
     return std::abs(c.x)<=bound&&std::abs(c.y)<=bound;
 }
 bool unmasked(const CraterCircle& c,int size,const CameraVisibility* visibility) {
-    const double center=c.x+(size-1)*.5;
-    return !visibility||visibility->supports(center-c.diameter*.5,center+c.diameter*.5);
+    const double x=c.x+(size-1)*.5,y=c.y+(size-1)*.5,r=c.diameter*.5;
+    return !visibility||visibility->supports(x-r,y-r,x+r,y+r);
 }
 bool similar_diameter(double projected,double observed,double factor) {
     const double ratio=projected/observed;
@@ -77,7 +77,7 @@ std::vector<CatalogCircle> scored_catalog(std::span<const CatalogEntry> labels,
     return catalog;
 }
 void validate_observations(std::span<const CraterCircle> observed,double clutter,int size,const CameraVisibility* visibility=nullptr) {
-    if(visibility&&visibility->width()!=size)throw std::invalid_argument("camera visibility width mismatch");
+    if(visibility&&(visibility->width()!=size||visibility->height()!=size))throw std::invalid_argument("camera visibility size mismatch");
     if(size!=96||!std::isfinite(clutter)||clutter<=0)throw std::invalid_argument("invalid crater pose config");
     for(const auto& q:observed)
         if(!valid_circle(q)||!fully_visible(q,size)||!unmasked(q,size,visibility))throw std::invalid_argument("invalid or obscured observation");
@@ -210,7 +210,7 @@ std::vector<CraterCircle> camera_circles(std::span<const Detection> detections,c
 
 std::vector<CraterCircle> visible_camera_circles(std::span<const CraterCircle> observed,
                                                  const CameraVisibility& visibility,int size) {
-    if(size!=96||visibility.width()!=size)throw std::invalid_argument("camera visibility width mismatch");
+    if(size!=96||visibility.width()!=size||visibility.height()!=size)throw std::invalid_argument("camera visibility size mismatch");
     std::vector<CraterCircle> result;
     for(const auto& q:observed) {
         if(!valid_circle(q)||!fully_visible(q,size))throw std::invalid_argument("invalid observation");

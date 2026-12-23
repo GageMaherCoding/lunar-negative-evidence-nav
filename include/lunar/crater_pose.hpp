@@ -28,8 +28,8 @@ struct CraterPoseCandidate {
 [[nodiscard]] std::vector<CraterCircle> camera_circles(
     std::span<const Detection> detections,const SimilarityPose& camera,int size);
 
-// Discard detector circles touching digital blank columns. The scoring API
-// also excludes projected catalog circles touching these columns.
+// Discard detector circles touching invalid raster pixels. The scoring API
+// also excludes projected catalog circles touching these pixels.
 [[nodiscard]] std::vector<CraterCircle> visible_camera_circles(
     std::span<const CraterCircle> circles,const CameraVisibility& visibility,int size);
 
