@@ -1,0 +1,1490 @@
+{
+  "holdout_highland_199": {
+    "archived": {
+      "median_observed": 11.5,
+      "oracle_joint": 5,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.21165709701,
+          "median_center_m": 2.432822806711
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.278346018495,
+          "median_center_m": 9.106180620344501
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.278346018495,
+          "median_center_m": 9.106180620344501
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.278346018495,
+          "median_center_m": 9.106180620344501
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.278346018495,
+          "median_center_m": 9.106180620344501
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.278346018495,
+          "median_center_m": 9.106180620344501
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 8,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 38.5,
+      "oracle_joint": 8,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.21165709701,
+          "median_center_m": 2.432822806711
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.760940903650001,
+          "median_center_m": 8.537034994015
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.08182304716,
+          "median_center_m": 8.890005351876
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.08182304716,
+          "median_center_m": 8.890005351876
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.08182304716,
+          "median_center_m": 8.890005351876
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 8.08182304716,
+          "median_center_m": 8.890005351876
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 8,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        }
+      }
+    }
+  },
+  "holdout_highland_214": {
+    "archived": {
+      "median_observed": 12.0,
+      "oracle_joint": 8,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.18474617654,
+          "median_center_m": 2.4032207941940005
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.211795400565,
+          "median_center_m": 6.832974940621501
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.211795400565,
+          "median_center_m": 6.832974940621501
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.211795400565,
+          "median_center_m": 6.832974940621501
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.211795400565,
+          "median_center_m": 6.832974940621501
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.211795400565,
+          "median_center_m": 6.832974940621501
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 8,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 29.0,
+      "oracle_joint": 8,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 8,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.18474617654,
+          "median_center_m": 2.4032207941940005
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 4.98872112259,
+          "median_center_m": 5.487593234849001
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 5.497544807715,
+          "median_center_m": 6.047299288486501
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 5.497544807715,
+          "median_center_m": 6.047299288486501
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 5.497544807715,
+          "median_center_m": 6.047299288486501
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 5.497544807715,
+          "median_center_m": 6.047299288486501
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 8,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 8
+          }
+        }
+      }
+    }
+  },
+  "holdout_reiner_401": {
+    "archived": {
+      "median_observed": 9.5,
+      "oracle_joint": 0,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.39438901789,
+          "median_center_m": 6.464850348303001
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 21.877473939349997,
+          "median_center_m": 59.069179636244996
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 15.878864747329999,
+          "median_center_m": 42.872934817791005
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 43.4574691514,
+          "median_center_m": 117.33516670878001
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 15.878864747329999,
+          "median_center_m": 42.872934817791005
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 15.878864747329999,
+          "median_center_m": 42.872934817791005
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 6,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 29.5,
+      "oracle_joint": 2,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.39438901789,
+          "median_center_m": 6.464850348303001
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 20.349578946999998,
+          "median_center_m": 54.9438631569
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.0899988911000005,
+          "median_center_m": 19.142997005970003
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 12.24144806632,
+          "median_center_m": 33.051909779064005
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.0899988911000005,
+          "median_center_m": 19.142997005970003
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.0899988911000005,
+          "median_center_m": 19.142997005970003
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 6,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        }
+      }
+    }
+  },
+  "holdout_highland": {
+    "archived": {
+      "median_observed": 12.0,
+      "oracle_joint": 13,
+      "candidate_available": 16,
+      "methods": {
+        "image": {
+          "cases": 16,
+          "joint_success": 16,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.21165709701,
+          "median_center_m": 2.432822806711
+        },
+        "geometry_fallback": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.67519302151,
+          "median_center_m": 7.342712323661001
+        },
+        "positive_fallback": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.67519302151,
+          "median_center_m": 7.342712323661001
+        },
+        "all_fallback": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.67519302151,
+          "median_center_m": 7.342712323661001
+        },
+        "nominal_veto": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.67519302151,
+          "median_center_m": 7.342712323661001
+        },
+        "latent_veto": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.67519302151,
+          "median_center_m": 7.342712323661001
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 16,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 31.0,
+      "oracle_joint": 16,
+      "candidate_available": 16,
+      "methods": {
+        "image": {
+          "cases": 16,
+          "joint_success": 16,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.21165709701,
+          "median_center_m": 2.432822806711
+        },
+        "geometry_fallback": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.10171447315,
+          "median_center_m": 6.711885920465001
+        },
+        "positive_fallback": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.19706045346,
+          "median_center_m": 6.816766498806
+        },
+        "all_fallback": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.19706045346,
+          "median_center_m": 6.816766498806
+        },
+        "nominal_veto": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.19706045346,
+          "median_center_m": 6.816766498806
+        },
+        "latent_veto": {
+          "cases": 16,
+          "joint_success": 0,
+          "crater_selected": 16,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.19706045346,
+          "median_center_m": 6.816766498806
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 16,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 16
+          }
+        }
+      }
+    }
+  },
+  "holdout_reiner": {
+    "archived": {
+      "median_observed": 9.5,
+      "oracle_joint": 0,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.39438901789,
+          "median_center_m": 6.464850348303001
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 21.877473939349997,
+          "median_center_m": 59.069179636244996
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 15.878864747329999,
+          "median_center_m": 42.872934817791005
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 43.4574691514,
+          "median_center_m": 117.33516670878001
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 15.878864747329999,
+          "median_center_m": 42.872934817791005
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 15.878864747329999,
+          "median_center_m": 42.872934817791005
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 6,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 29.5,
+      "oracle_joint": 2,
+      "candidate_available": 8,
+      "methods": {
+        "image": {
+          "cases": 8,
+          "joint_success": 6,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.39438901789,
+          "median_center_m": 6.464850348303001
+        },
+        "geometry_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 20.349578946999998,
+          "median_center_m": 54.9438631569
+        },
+        "positive_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.0899988911000005,
+          "median_center_m": 19.142997005970003
+        },
+        "all_fallback": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 12.24144806632,
+          "median_center_m": 33.051909779064005
+        },
+        "nominal_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.0899988911000005,
+          "median_center_m": 19.142997005970003
+        },
+        "latent_veto": {
+          "cases": 8,
+          "joint_success": 0,
+          "crater_selected": 8,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.0899988911000005,
+          "median_center_m": 19.142997005970003
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 6,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 6
+          }
+        }
+      }
+    }
+  },
+  "all": {
+    "archived": {
+      "median_observed": 11.5,
+      "oracle_joint": 13,
+      "candidate_available": 24,
+      "methods": {
+        "image": {
+          "cases": 24,
+          "joint_success": 22,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.29059656678,
+          "median_center_m": 2.547321417146
+        },
+        "geometry_fallback": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.47768903677,
+          "median_center_m": 9.106180620344501
+        },
+        "positive_fallback": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.47768903677,
+          "median_center_m": 9.106180620344501
+        },
+        "all_fallback": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.47768903677,
+          "median_center_m": 9.106180620344501
+        },
+        "nominal_veto": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.47768903677,
+          "median_center_m": 9.106180620344501
+        },
+        "latent_veto": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.47768903677,
+          "median_center_m": 9.106180620344501
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 22,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        }
+      }
+    },
+    "frame": {
+      "median_observed": 30.0,
+      "oracle_joint": 18,
+      "candidate_available": 24,
+      "methods": {
+        "image": {
+          "cases": 24,
+          "joint_success": 22,
+          "crater_selected": 0,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 2.29059656678,
+          "median_center_m": 2.547321417146
+        },
+        "geometry_fallback": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 7.163901006770001,
+          "median_center_m": 8.537034994015
+        },
+        "positive_fallback": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.19706045346,
+          "median_center_m": 8.890005351876
+        },
+        "all_fallback": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.59184471264,
+          "median_center_m": 8.890005351876
+        },
+        "nominal_veto": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.19706045346,
+          "median_center_m": 8.890005351876
+        },
+        "latent_veto": {
+          "cases": 24,
+          "joint_success": 0,
+          "crater_selected": 24,
+          "miss_veto": 0,
+          "no_candidate": 0,
+          "median_center_px": 6.19706045346,
+          "median_center_m": 8.890005351876
+        }
+      },
+      "paired_comparisons": {
+        "image": {
+          "vs_positive": {
+            "gained": 22,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "geometry_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "positive_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "all_fallback": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "nominal_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        },
+        "latent_veto": {
+          "vs_positive": {
+            "gained": 0,
+            "lost": 0
+          },
+          "vs_image": {
+            "gained": 0,
+            "lost": 22
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "all_fallback": {
+    "trials": 24,
+    "nominal": 0,
+    "corrected": 19,
+    "gained": 19,
+    "lost": 0,
+    "nominal_center_success": 0,
+    "corrected_center_success": 19
+  },
+  "geometry_fallback": {
+    "trials": 24,
+    "nominal": 0,
+    "corrected": 12,
+    "gained": 12,
+    "lost": 0,
+    "nominal_center_success": 0,
+    "corrected_center_success": 12
+  },
+  "image": {
+    "trials": 24,
+    "nominal": 20,
+    "corrected": 20,
+    "gained": 0,
+    "lost": 0,
+    "nominal_center_success": 20,
+    "corrected_center_success": 20
+  },
+  "latent_veto": {
+    "trials": 24,
+    "nominal": 0,
+    "corrected": 16,
+    "gained": 16,
+    "lost": 0,
+    "nominal_center_success": 0,
+    "corrected_center_success": 16
+  },
+  "nominal_veto": {
+    "trials": 24,
+    "nominal": 1,
+    "corrected": 17,
+    "gained": 16,
+    "lost": 0,
+    "nominal_center_success": 1,
+    "corrected_center_success": 17
+  },
+  "positive_fallback": {
+    "trials": 24,
+    "nominal": 0,
+    "corrected": 16,
+    "gained": 16,
+    "lost": 0,
+    "nominal_center_success": 0,
+    "corrected_center_success": 16
+  }
+}

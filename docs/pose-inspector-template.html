@@ -18,7 +18,7 @@
     <label>Query image<select id="side"><option value="a">Pass A</option><option value="b">Pass B</option></select></label>
     <label>Camera pose trial<select id="trial"></select></label>
     <label>Matching method<select id="method"></select></label>
-    <label>Experiment<select id="condition"><option value="repeat">Alternate pass</option><option value="same">Same-pass diagnostic</option></select></label>
+    <label>Experiment<select id="condition"></select></label>
   </div>
   <p id="passes"></p>
   <div class="legend"><span><i class="truth"></i>Generated truth</span><span><i></i>Estimated footprint</span><label><input type="checkbox" id="truth" checked> Show truth</label><label id="circleToggle"><input type="checkbox" id="circles" checked> Show detected circles</label></div>
@@ -56,8 +56,7 @@ const frameMethods=Object.fromEntries(Object.entries(hybridMethods).filter(([k])
 const $=id=>document.getElementById(id);
 function option(el,v,t){const o=document.createElement("option");o.value=v;o.textContent=t;el.append(o);}
 for(const p of DATA.pairs)option($("pair"),p.pair,names[p.pair]||p.pair);
-for(const option of [...$("condition").options])if(!DATA.rows[option.value])option.remove();
-for(const [key,label] of Object.entries({frame_geographic_frame:"New geographic sites · actual detector",frame_geographic_archived:"New geographic sites · archived detections",hybrid_nominal:"Hybrid · nominal",hybrid_thinned:"Hybrid · missed detections",hybrid_thinned_clutter:"Hybrid · misses + clutter",frame_original_archived:"Frame pilot · archived boxes",frame_original_frame:"Frame pilot · actual inference",frame_resized_archived:"Scale ablation · archived boxes",frame_resized_frame:"Scale ablation · resized input",frame_native_frame:"Scale ablation · native padded input"})){
+for(const [key,label] of Object.entries({repeat:"Alternate pass",same:"Same-pass diagnostic",frame_geographic_frame:"New geographic sites · actual detector",frame_geographic_archived:"New geographic sites · archived detections",hybrid_nominal:"Hybrid · nominal",hybrid_thinned:"Hybrid · missed detections",hybrid_thinned_clutter:"Hybrid · misses + clutter",frame_original_archived:"Frame pilot · archived boxes",frame_original_frame:"Frame pilot · actual inference",frame_resized_archived:"Scale ablation · archived boxes",frame_resized_frame:"Scale ablation · resized input",frame_native_frame:"Scale ablation · native padded input"})){
  if(DATA.rows[key])option($("condition"),key,label);
 }
 function hybrid(){return $("condition").value.startsWith("hybrid_");}

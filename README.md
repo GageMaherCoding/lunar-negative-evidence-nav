@@ -15,7 +15,11 @@ The project uses real images from the Lunar Reconnaissance Orbiter Camera (LROC)
 
 ## What we've found
 
-The clearest results so far are that image matching and crater matching fail in different situations, and that missing-crater information can sometimes help the system choose between them.
+The most recent experiment uncovered a major source of navigation error: lunar photographs and the mapped crater coordinates were displaced relative to each other. Independently measuring and correcting that displacement improved crater-based navigation on new camera views from **0/24 to 20/24** correct poses. Image matching alone still performed best (22/24), and including missing craters achieved 19/24. The original negative-evidence hypothesis remains unproven.
+
+![Measured navigation results before and after independently aligning crater map coordinates](results/geographic-alignment/registration-results.png)
+
+[Geographic testing and alignment report](docs/geographic-holdout-results.md)
 
 | Experiment | Result |
 | --- | --- |
@@ -24,7 +28,7 @@ The clearest results so far are that image matching and crater matching fail in 
 | Half removed plus three false detections | The same check improved correct estimates from 44 to 54 of 128 trials. |
 | Actual crater detector run on generated camera views | The crater-first system achieved 19/32 correct estimates versus 25/32 for image matching alone. |
 
-The missing-crater check did **not** outperform image matching alone under the severe detector failures (89/128 correct in each condition). The full missing-crater ranking method also has not consistently beaten the method that uses only detected craters. These negative results are part of the research, not omitted from it.
+In earlier stress tests, the missing-crater check did **not** outperform image matching alone under the severe detector failures (89/128 correct in each condition). The full missing-crater ranking method also has not consistently beaten the method that uses only detected craters. These negative results are part of the research, not omitted from it.
 
 ## Research question and experiments
 
@@ -83,6 +87,14 @@ We refitted the probability model using detections from generated camera frames 
 
 This demonstrates a distinction between predicting individual detection probabilities accurately and using those probabilities to choose the correct location. The next research question is how uncertainty about crater matches and unmatched detections should enter the navigation decision. [Protocol](docs/frame-calibration-protocol.md) · [Results](docs/frame-calibration-results.md)
 
+### 10. Test on entirely new lunar regions
+
+We acquired repeat photographs and crater maps from Highland Photom and Reiner Gamma, neither used to develop the navigation system. Three verified tiles produced 24 generated camera views. A fourth planned tile from March 17 Impact lacked complete image coverage and was excluded before scoring. The original image-only method got 20/24 camera poses correct, compared with 0/24 for all ordinary crater ranking methods and 1/24 for the missing-crater rejection rule.
+
+An image-based **registration** check (aligning photographs with corresponding map coordinates) found a displacement of 6–8 pixels between the new photographs and their labeled crater maps. The measurement used a separate reference photograph, not detector output or known camera positions. It improved the crater-only method to 16/24 on the first sequence. On a fresh sequence of 24 poses at those same regions, correction raised the crater-only result from 0/24 to 20/24, compared with 19/24 when including missing evidence and 22/24 using images alone.
+
+This establishes a substantial map-alignment effect on this dataset, not reliable superiority of negative evidence. The correction was investigated after the initial failure, and the fresh pose sequence uses the same inspected regions. [Frozen acquisition and evaluation](docs/geographic-holdout-protocol.md) · [Alignment diagnostic protocol](docs/geographic-registration-diagnostic-protocol.md) · [Full results and replay](docs/geographic-holdout-results.md)
+
 ## Reproduce the experiments
 
 The navigation engine uses C++20 and the standard library. Python prepares lunar images and runs the pretrained detector. The core build requires Clang and Make.
@@ -93,7 +105,17 @@ make check
 
 This compiles the code with warnings treated as errors and runs unit tests, checks for invalid memory access, and reproducible simulated experiments. GitHub Actions runs the same checks on Ubuntu.
 
-For the real-image experiments, use the archived repeat-pass images and detections prepared in the companion [lunar-crater-illumination repository](https://github.com/GageMaherCoding/lunar-crater-illumination). From this repository, with that project in a sibling directory:
+The latest geographic test can be replayed **offline, without the neural-network model or a separate imagery download**, from a small included and attributed data fixture:
+
+```sh
+make geographic-replay
+make HOLDOUT=build/geographic-replay geographic-inspector
+open build/geographic-replay/inspector.html  # macOS
+```
+
+The inspector shows the detected craters, estimated and known camera footprints, and measured errors on the new lunar regions. To replay the registration diagnostic and fresh-pose test, use the [instructions here](docs/geographic-holdout-results.md#5-reproduce-and-inspect).
+
+For the earlier real-image experiments, use the archived repeat-pass images and detections prepared in the companion [lunar-crater-illumination repository](https://github.com/GageMaherCoding/lunar-crater-illumination). From this repository, with that project in a sibling directory:
 
 ```sh
 ../lunar-crater-illumination/.venv/bin/python scripts/export_repeat_pairs.py ../lunar-crater-illumination data
@@ -115,7 +137,7 @@ The first simulated scoring experiment also has a [standalone walkthrough](docs/
 
 ## Limitations and next steps
 
-- Acquire maps of completely new lunar sites. The existing four image pairs have been inspected repeatedly, so further tests on them cannot establish geographic generalization (whether the method works in a different region).
+- Acquire another independent geographic region and validate image-to-crater-map alignment before scoring. Four earlier image pairs and three new verified pairs have now been inspected, so further tuning on these cannot establish geographic generalization (whether the method works in a different region).
 - Compare against stronger image-matching approaches and evaluate the detector at realistic camera resolutions.
 - Account for uncertain crater matches and incomplete maps before using missing observations to reject a navigation estimate.
 - Introduce a lunar elevation model and a physical camera model to estimate full three-dimensional position and orientation.

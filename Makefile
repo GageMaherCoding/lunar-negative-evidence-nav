@@ -360,6 +360,7 @@ frame-calibration-data-sanitize: frame-calibration-replay
 HOLDOUT = build/geographic-holdout
 HOLDOUT_SEED = 20270203
 MODEL_PROJECT = ../lunar-crater-illumination
+NUMPY_PYTHON ?= $(MODEL_PROJECT)/.venv/bin/python
 .PHONY: geographic-acquire geographic-export geographic-evaluate geographic-replay
 geographic-acquire:
 	$(MODEL_PROJECT)/.venv/bin/python scripts/prepare_geographic_holdout.py $(MODEL_PROJECT) data $(HOLDOUT)/data
@@ -371,13 +372,50 @@ geographic-evaluate:
 	./build/frame_benchmark $(HOLDOUT)/data $(HOLDOUT)/frames evaluate $(HOLDOUT_SEED) --holdout
 	python3 scripts/summarize_frame_detector.py $(HOLDOUT)/frames $(HOLDOUT)/frames/frame-summary.json --holdout-manifest $(HOLDOUT)/data/manifest.tsv
 
-geographic-replay: geographic-export
-	python3 scripts/infer_frame_detections.py $(HOLDOUT)/frames --replay results/geographic-holdout/frame-observations.csv --expected-count $$(($$(wc -l < $(HOLDOUT)/frames/frames.csv) - 1))
-	cp results/geographic-holdout/frame-observations.csv results/geographic-holdout/frame-detector-provenance.json $(HOLDOUT)/frames/
-	$(MAKE) geographic-evaluate
-	cmp results/geographic-holdout/frame-cases.csv $(HOLDOUT)/frames/frame-cases.csv
-	cmp results/geographic-holdout/frame-summary.json $(HOLDOUT)/frames/frame-summary.json
+.PHONY: geographic-restore
+geographic-restore:
+	python3 scripts/geographic_fixture.py restore $(HOLDOUT)/data results/geographic-holdout/fixture.zip results/geographic-holdout/fixture-sha256.json
+
+geographic-replay:
+	$(MAKE) HOLDOUT=build/geographic-replay geographic-restore geographic-export
+	python3 scripts/infer_frame_detections.py build/geographic-replay/frames --replay results/geographic-holdout/frame-observations.csv --expected-count $$(($$(wc -l < build/geographic-replay/frames/frames.csv) - 1))
+	cp results/geographic-holdout/frame-observations.csv results/geographic-holdout/frame-detector-provenance.json build/geographic-replay/frames/
+	$(MAKE) HOLDOUT=build/geographic-replay geographic-evaluate
+	cmp results/geographic-holdout/frame-cases.csv build/geographic-replay/frames/frame-cases.csv
+	cmp results/geographic-holdout/frame-summary.json build/geographic-replay/frames/frame-summary.json
 
 .PHONY: geographic-inspector
 geographic-inspector:
 	python3 scripts/build_pose_inspector.py $(HOLDOUT)/data $(HOLDOUT)/frames docs/pose-inspector-template.html $(HOLDOUT)/inspector.html --geographic
+
+# This diagnostic needs numpy for image alignment. The three reference
+# rasters are included, so the alignment and detector replay are offline.
+.PHONY: geographic-alignment-replay
+geographic-alignment-replay: geographic-replay
+	$(NUMPY_PYTHON) scripts/audit_geographic_registration.py build/geographic-replay/data build/geographic-alignment-replay/data build/geographic-alignment-replay/alignment-audit.json --reference-cache results/geographic-alignment/reference
+	cmp results/geographic-alignment/alignment-audit.json build/geographic-alignment-replay/alignment-audit.json
+	mkdir -p build/geographic-alignment-replay/frames
+	cp -R build/geographic-replay/frames/. build/geographic-alignment-replay/frames/
+	$(MAKE) HOLDOUT=build/geographic-alignment-replay geographic-evaluate
+	cmp results/geographic-alignment/frame-cases.csv build/geographic-alignment-replay/frames/frame-cases.csv
+	cmp results/geographic-alignment/frame-summary.json build/geographic-alignment-replay/frames/frame-summary.json
+	python3 scripts/compare_geographic_registration.py build/geographic-replay/frames/frame-cases.csv build/geographic-alignment-replay/frames/frame-cases.csv build/geographic-alignment-replay/paired-comparison.json
+	cmp results/geographic-alignment/paired-comparison.json build/geographic-alignment-replay/paired-comparison.json
+
+.PHONY: geographic-fresh-replay
+geographic-fresh-replay: geographic-alignment-replay
+	$(MAKE) HOLDOUT=build/geographic-fresh-replay geographic-restore
+	$(MAKE) HOLDOUT=build/geographic-fresh-replay HOLDOUT_SEED=20270204 geographic-export
+	python3 scripts/infer_frame_detections.py build/geographic-fresh-replay/frames --replay results/geographic-fresh/frame-observations.csv --expected-count $$(($$(wc -l < build/geographic-fresh-replay/frames/frames.csv) - 1))
+	cp results/geographic-fresh/frame-observations.csv results/geographic-fresh/frame-detector-provenance.json build/geographic-fresh-replay/frames/
+	$(MAKE) HOLDOUT=build/geographic-fresh-replay HOLDOUT_SEED=20270204 geographic-evaluate
+	mkdir -p build/geographic-fresh-aligned-replay/frames
+	cp -R build/geographic-alignment-replay/data/. build/geographic-fresh-aligned-replay/data/
+	cp -R build/geographic-fresh-replay/frames/. build/geographic-fresh-aligned-replay/frames/
+	$(MAKE) HOLDOUT=build/geographic-fresh-aligned-replay HOLDOUT_SEED=20270204 geographic-evaluate
+	cmp results/geographic-fresh/nominal/frame-cases.csv build/geographic-fresh-replay/frames/frame-cases.csv
+	cmp results/geographic-fresh/nominal/frame-summary.json build/geographic-fresh-replay/frames/frame-summary.json
+	cmp results/geographic-fresh/aligned/frame-cases.csv build/geographic-fresh-aligned-replay/frames/frame-cases.csv
+	cmp results/geographic-fresh/aligned/frame-summary.json build/geographic-fresh-aligned-replay/frames/frame-summary.json
+	python3 scripts/compare_geographic_registration.py build/geographic-fresh-replay/frames/frame-cases.csv build/geographic-fresh-aligned-replay/frames/frame-cases.csv build/geographic-fresh-replay/paired-comparison.json
+	cmp results/geographic-fresh/paired-comparison.json build/geographic-fresh-replay/paired-comparison.json

@@ -59,3 +59,60 @@ except ValueError:
 else:
     raise AssertionError("Unpaired comparison accepted")
 print("Geographic holdout integration and paired-comparison checks passed.")
+
+from audit_geographic_registration import choose, score_offsets, shift_catalog
+
+# The source offset is known independently of crater measurements, including
+# under a complete brightness reversal. Zero shift must stay zero.
+rng = np.random.default_rng(73)
+reference = rng.normal(size=(256, 256))
+alternate = -np.roll(reference,shift=(-4, 3),axis=(0,1))
+fit = choose(score_offsets(reference, alternate))
+assert fit["verified"] and fit["applied_xy"] == (3, -4), fit
+fit = choose(score_offsets(reference, reference))
+assert fit["applied_xy"] == (0,0), fit
+with TemporaryDirectory() as folder:
+    catalog=Path(folder)/"catalog.tsv"
+    catalog.write_text("1\t10\t20\t30\t40\t55\n2\t250\t20\t256\t40\t55\n")
+    assert shift_catalog(catalog,(3,-4))==1
+    assert catalog.read_text()=="1\t13.0\t16.0\t33.0\t36.0\t55\n"
+print("Geographic registration checks passed.")
+
+from geographic_fixture import pack, restore
+from compare_geographic_registration import compare, KEY
+with TemporaryDirectory() as folder:
+    root=Path(folder)
+    data=root/"data"
+    (data/"holdout_a").mkdir(parents=True)
+    (data/"manifest.tsv").write_text("holdout_a\ttransfer\t199\ta\tb\t1.1\n")
+    (data/"holdout-provenance.json").write_text("{}\n")
+    from geographic_fixture import FILES
+    for file in FILES:
+        (data/"holdout_a"/file).write_bytes(file.encode())
+    archive=root/"fixture.zip"
+    hashes=root/"hashes.json"
+    pack(data,archive,hashes)
+    restore(archive,hashes,root/"restored")
+    assert (root/"restored"/"holdout_a"/"a.pgm").read_bytes()==b"a.pgm"
+    hashes.write_text(hashes.read_text().replace('"manifest.tsv": "','"manifest.tsv": "0'))
+    try:
+        restore(archive,hashes,root/"invalid")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid fixture digest accepted")
+    assert not (root/"invalid").exists()
+
+row={"pair":"holdout_a","query_side":"a","trial":"0","observation_source":"frame",
+     "method":"image","split":"transfer","true_x":"1","true_y":"2","true_roll":"0",
+     "true_scale":"1","observed":"3","pred_x":"1","pred_y":"2","pred_roll":"0",
+     "pred_scale":"1","center_error_px":"0","roll_error_deg":"0","relative_scale_error":"0","joint_success":"1"}
+key=tuple(row[k] for k in KEY)
+assert compare({key:row},{key:row})["image"]["corrected"]==1
+try:
+    compare({key:row},{key:{**row,"pred_x":"3"}})
+except ValueError:
+    pass
+else:
+    raise AssertionError("Image-only output changed during catalog test")
+print("Fixture checksums and fixed trial comparison verified.")
