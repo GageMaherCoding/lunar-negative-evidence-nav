@@ -44,6 +44,12 @@ small, correlated training set may have learned a local terrain-density
 relationship rather than generalizable reliability. That interpretation
 is a hypothesis, not a causal finding.
 
+One illustrative held-out failure is March tile 370, pass A, trial 1
+(original image in the spatial study). The chosen position was about
+136 meters off on the planar map. The base model refused the estimate
+(39.5% predicted confidence), while the absence-augmented model accepted
+it (98.5%). This is a single example, not a separate evaluation.
+
 ## Reproduce the models and decisions
 
 The fitting script uses standard-library Python. Its frozen coefficients
@@ -63,6 +69,14 @@ experiments, compares all original selected poses to archived outputs,
 and checks the C++ predictions against the Python model to within
 2e-9. Memory-safety checks include the confidence prediction and the
 navigation benchmark. No neural-network download is needed.
+
+The full offline replay and all twelve sanitizer evaluations passed
+on the development Mac. Both runs verified 480 individual confidence
+predictions against Python and reproduced all original pose results.
+The standard GitHub Actions verification also passed. The visual
+inspector displays both confidence estimates for the adapted,
+detected-only selected pose, labeled by training versus held-out
+partition.
 
 [Frozen protocol](calibrated-confidence-protocol.md) ·
 [All model metrics and coefficients](../results/calibrated-confidence/calibrated-confidence-summary.json) ·
