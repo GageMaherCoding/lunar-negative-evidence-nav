@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lunar navigation: visibility inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1319;--panel:#17232b;--border:#30424d;--muted:#b0c0c8;--text:#f2f6f7;--mint:#65ddc2;--gold:#f0c66e;--red:#ff9b95}*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;background:var(--bg);color:var(--text);padding:28px;font:15px/1.45 system-ui,sans-serif}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-.03em;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}p{color:var(--muted);margin:6px 0 16px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin:16px 0;padding:18px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:11px}label{font-size:12px;color:var(--muted)}select{display:block;width:100%;margin-top:4px;color:var(--text);background:#0e191f;border:1px solid #4e616e;border-radius:7px;padding:9px;font:inherit}select:focus,input:focus{outline:2px solid var(--mint);outline-offset:2px}.views{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:7px;border:1px solid var(--border);background:#060b0e;display:block}.mapcanvas{max-width:380px;margin:auto}.querycanvas{max-width:340px;margin:auto}.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:12px 0;color:var(--muted);font-size:12px}.chip{display:inline-block;width:12px;height:12px;border:2px solid var(--mint);margin-right:5px;vertical-align:middle}.gold{border-color:var(--gold);border-style:dashed}.truth{color:var(--gold)}.ok{color:var(--mint)}.bad{color:var(--red)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:12px}.stat{background:#0f1b21;border:1px solid var(--border);border-radius:8px;padding:10px}.stat b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:12px}.barrow{display:grid;grid-template-columns:minmax(155px,1fr) 2fr 60px;gap:10px;align-items:center;margin:12px 0;font-size:14px}.track{height:12px;background:#0a1318;border-radius:6px;overflow:hidden}.fill{height:100%;background:#6b8a9d;border-radius:6px}.fill.active{background:var(--mint)}#verdict{font-size:20px;font-weight:700}#details{font-size:14px}footer{font-size:12px;color:var(--muted);margin:18px 0}@media(max-width:680px){body{padding:12px}.views{grid-template-columns:1fr}.panel{padding:12px}.barrow{grid-template-columns:minmax(90px,1fr) 1fr 42px}}
+</style></head>
+<body><h1>When the camera cannot see</h1><p>Explore measured lunar camera estimates from the visibility-aware navigation study. Every result comes from the recorded navigation experiment.</p>
+<section class="panel"><div class="controls">
+<label>Study<select id="study"></select></label><label>Tile<select id="tile"></select></label><label>Query pass<select id="side"><option value="a">A</option><option value="b">B</option></select></label><label>Camera trial<select id="trial"></select></label><label>Camera condition<select id="condition"></select></label><label>Pipeline<select id="variant"></select></label><label>Navigation method<select id="method"></select></label>
+</div><p id="passes"></p><div class="legend"><span><i class="chip gold"></i>Known generated pose</span><span><i class="chip"></i>Estimated camera footprint / detected craters</span><label><input type="checkbox" id="truth" checked> Show generated truth</label><label><input type="checkbox" id="circles" checked> Show retained detections</label></div>
+<div class="views"><div><h2>Orbital photograph</h2><canvas id="map" width="256" height="256" class="mapcanvas" aria-label="Map and predicted camera footprint"></canvas></div><div><h2>Actual camera input</h2><canvas id="query" width="96" height="96" class="querycanvas" aria-label="Camera input with retained crater circles"></canvas><p id="mask"></p></div></div>
+<div class="stats"><div class="stat"><b id="center">—</b><span>Center error (map px)</span></div><div class="stat"><b id="roll">—</b><span>Rotation error</span></div><div class="stat"><b id="scale">—</b><span>Scale error</span></div><div class="stat"><b id="matches">—</b><span>Matched / expected craters</span></div></div><p id="verdict"></p><p id="details"></p></section>
+<section class="panel"><h2>Correct poses across this study</h2><p>Same camera condition and selected navigation method; compare how each pipeline handles the inputs.</p><div id="bars"></div></section>
+<footer>Generated camera views of real orbital imagery. Display contrast is adjusted for readability only. Correct pose: center error ≤4 map pixels, rotation ≤7.5°, relative scale error ≤12.5%. This is not a flight-tested system.</footer>
+<script>
+const DATA=/*VISIBILITY_DATA*/;
+const variants={ordinary:"Ordinary",visibility:"Visibility-aware, ordinary detector",adapted:"Visibility-aware, adapted detector"};
+const methods={image:"Image only",positive:"Detected craters only",all:"Detected and missing craters",image_proposals:"Image + crater proposals",gated_positive:"Image gate + detected craters",gated_all:"Image gate + detected and missing",gated_latent:"Image gate + shared reliability"};
+const conditions={original:"Original",noise:"Noise added",occlusion:"Middle third blocked"};
+const $=id=>document.getElementById(id);
+function option(el,value,text){const o=document.createElement("option");o.value=value;o.textContent=text;el.append(o);}
+for(let i=0;i<DATA.length;i++)option($("study"),i,DATA[i].title);
+for(let i=0;i<4;i++)option($("trial"),i,"Trial "+(i+1));
+for(const [v,t] of Object.entries(conditions))option($("condition"),v,t);
+for(const [v,t] of Object.entries(variants))option($("variant"),v,t);
+for(const [v,t] of Object.entries(methods))option($("method"),v,t);
+$("method").value="gated_positive";$("variant").value="visibility";$("condition").value="occlusion";
+function configureTiles(){const s=DATA[Number($("study").value)];$("tile").replaceChildren();for(const p of Object.keys(s.pairs))option($("tile"),p,p.replace("holdout_","").replaceAll("_"," "));}
+configureTiles();
+const images=new Map();function load(src){if(!images.has(src))images.set(src,new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;}));return images.get(src);}
+function outline(ctx,row,prefix,color,dash){ctx.save();ctx.translate(row[prefix+"_x"]+.5,row[prefix+"_y"]+.5);ctx.rotate(row[prefix+"_roll"]*Math.PI/180);ctx.scale(row[prefix+"_scale"],row[prefix+"_scale"]);ctx.strokeStyle=color;ctx.lineWidth=1.7/row[prefix+"_scale"];ctx.setLineDash(dash?[4,3]:[]);ctx.strokeRect(-47.5,-47.5,95,95);ctx.restore();}
+let generation=0;
+async function render(){const token=++generation,s=DATA[Number($("study").value)],p=$("tile").value,side=$("side").value,trial=$("trial").value,c=$("condition").value,v=$("variant").value,m=$("method").value;
+ const id=p+"_"+side+"_"+trial,meta=s.pairs[p],r=s.rows[c][v][id][m],other=side==="a"?"b":"a";
+ const [map,query]=await Promise.all([load(meta.maps[other]),load(s.frames[c][id])]);if(token!==generation)return;
+ $("passes").textContent="Map: "+meta.passes[other]+" · Camera source: "+meta.passes[side];
+ const mc=$("map").getContext("2d"),qc=$("query").getContext("2d");mc.clearRect(0,0,256,256);mc.drawImage(map,0,0);qc.clearRect(0,0,96,96);qc.drawImage(query,0,0);
+ if($("truth").checked)outline(mc,r,"true","#f0c66e",true);outline(mc,r,"pred","#65ddc2",false);
+ if($("circles").checked){qc.strokeStyle="#65ddc2";qc.lineWidth=.7;for(const [x,y,d] of s.circles[c][v][id]){qc.beginPath();qc.arc(47.5+x,47.5+y,d/2,0,Math.PI*2);qc.stroke();}}
+ const invalid=s.mask[c][id].filter(x=>!x).length;$("mask").textContent=invalid?`${invalid}/96 digitally blank columns; ${v==="ordinary"?"ordinary method does not exclude them":"visibility-aware method excludes them"}.`:"No full-height digitally blank columns detected.";
+ $("center").textContent=r.center_error_px.toFixed(2);$("roll").textContent=r.roll_error_deg.toFixed(1)+"°";$("scale").textContent=(r.relative_scale_error*100).toFixed(1)+"%";$("matches").textContent=r.matched+" / "+r.expected;
+ $("verdict").textContent=r.joint_success?"Correct camera pose":"Incorrect camera pose";$("verdict").className=r.joint_success?"ok":"bad";
+ $("details").textContent=`Center error on planar grid: ${(r.center_error_px*meta.m_per_px).toFixed(1)} m · ${r.observed} retained detections · ${r.candidates} geometric candidates · ${r.admitted}/${r.shortlist} proposals within photographic gate.`;
+ $("bars").replaceChildren();for(const [key,label] of Object.entries(variants)){const cases=Object.values(s.rows[c][key]).map(x=>x[m]),count=cases.filter(x=>x.joint_success).length;const row=document.createElement("div");row.className="barrow";const name=document.createElement("span");name.textContent=label;const track=document.createElement("div");track.className="track";const bar=document.createElement("div");bar.className="fill"+(key===v?" active":"");bar.style.width=(100*count/cases.length)+"%";track.append(bar);const text=document.createElement("strong");text.textContent=count+"/"+cases.length;row.append(name,track,text);$("bars").append(row);}}
+$("study").addEventListener("change",()=>{configureTiles();render().catch(showError);});for(const id of ["tile","side","trial","condition","variant","method","truth","circles"])$(id).addEventListener("change",()=>render().catch(showError));
+function showError(error){$("verdict").textContent="Cannot display recorded case: "+error.message;$("verdict").className="bad";}
+render().catch(showError);
+</script></body></html>

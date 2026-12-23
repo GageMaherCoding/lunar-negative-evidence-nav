@@ -522,3 +522,30 @@ visibility-sanitize: visibility-replay
 	  ./build/fusion_visibility_san build/geographic-alignment-replay/data build/visibility-study-replay/$$variant/$$condition $$condition --seed 20270208 $$opts && \
 	  cmp results/visibility-aware-fusion/$$variant/$$condition/fusion-cases.csv build/visibility-study-replay/$$variant/$$condition/fusion-cases.csv || exit 1; \
 	done; done
+
+.PHONY: second-visibility-replay second-visibility-sanitize
+second-visibility-replay: second-geographic-replay
+	./build/frame_benchmark build/second-geographic-replay/aligned build/second-visibility-replay/ordinary/original export 20270207 --holdout
+	python3 scripts/replay_visibility_study.py build/second-visibility-replay results/second-geographic-visibility --expected-count 16
+	for variant in ordinary visibility adapted; do for condition in original noise occlusion; do \
+	  if [ "$$variant" = ordinary ]; then opts=""; else opts="--visible"; fi; \
+	  ./build/fusion_benchmark build/second-geographic-replay/aligned build/second-visibility-replay/$$variant/$$condition $$condition --seed 20270207 --tiles 2 $$opts && \
+	  cmp results/second-geographic-visibility/$$variant/$$condition/fusion-cases.csv build/second-visibility-replay/$$variant/$$condition/fusion-cases.csv || exit 1; \
+	done; done
+	python3 scripts/summarize_visibility.py build/second-visibility-replay build/second-visibility-replay/visibility-summary.json --manifest build/second-geographic-replay/aligned/manifest.tsv
+	cmp results/second-geographic-visibility/visibility-summary.json build/second-visibility-replay/visibility-summary.json
+
+second-visibility-sanitize: second-visibility-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_second_visibility_san
+	for variant in ordinary visibility adapted; do for condition in original noise occlusion; do \
+	  if [ "$$variant" = ordinary ]; then opts=""; else opts="--visible"; fi; \
+	  ./build/fusion_second_visibility_san build/second-geographic-replay/aligned build/second-visibility-replay/$$variant/$$condition $$condition --seed 20270207 --tiles 2 $$opts && \
+	  cmp results/second-geographic-visibility/$$variant/$$condition/fusion-cases.csv build/second-visibility-replay/$$variant/$$condition/fusion-cases.csv || exit 1; \
+	done; done
+
+.PHONY: visibility-inspector
+visibility-inspector: visibility-replay second-visibility-replay
+	python3 scripts/build_visibility_inspector.py docs/visibility-inspector-template.html build/visibility-inspector.html \
+	  --study 'Highland and Reiner (fresh poses)' build/geographic-alignment-replay/data build/visibility-study-replay results/visibility-aware-fusion \
+	  --study 'March Impact (new region)' build/second-geographic-replay/aligned build/second-visibility-replay results/second-geographic-visibility
+	node scripts/test_visibility_inspector.mjs build/visibility-inspector.html

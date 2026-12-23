@@ -15,7 +15,7 @@ The project uses real images from the Lunar Reconnaissance Orbiter Camera (LROC)
 
 ## What we've found
 
-The visibility-aware system distinguishes missing craters from terrain the camera cannot observe. On 24 new generated Highland/Reiner camera poses, it improved successful navigation under noise from 13/24 to **18/24**, and under a black obstruction from 4/24 to **18/24** using an adapted detector. Both variants preserved clean-image success (21/24). [Visibility-aware results](docs/visibility-aware-fusion-results.md)
+On a new region, March 17 Impact, the visibility-aware system recovered **10/16** poses with noise (up from 4/16) and **10/16** with part of the camera blocked (up from 2/16). It preserved clean-image success at 13/16. On previously examined Highland/Reiner terrain, the adapted method recovered 17/24 noisy and 18/24 blocked poses, compared with 13/24 and 4/24 for ordinary fusion. Missing-crater evidence still did not improve the location estimates. [New-region robustness results](docs/second-geographic-visibility-results.md) · [Earlier visibility study](docs/visibility-aware-fusion-results.md)
 
 The combined approach now also transfers to a new lunar region: at two previously unused March 17 Impact image tiles it recovered **13/16** camera poses compared with **8/16** using images alone. With half of the detections removed it recovered 11/16. [New-region validation](docs/second-geographic-holdout-results.md)
 
@@ -119,6 +119,10 @@ The two newly verified March 17 Impact tiles were not previously used to design 
 
 A digitally blank column contributes no reliable visual information. The visibility-aware method ignores image gradients near that column and skips expected craters whose outlines cross it. Smoothing both images reduced noise; excluding blank pixels from detector contrast preparation also improved detections on blocked images. On a fresh 24-pose sequence, ordinary fusion recovered 13/24 noisy and 4/24 blocked poses, versus 18/24 noisy with the unchanged detector and 18/24 blocked with an adapted detector. The exact-zero mask is a narrow artificial-corruption rule, not a real lunar shadow detector. Negative-evidence ranking still did not outperform detected-only ranking. [Protocol](docs/visibility-aware-fusion-protocol.md) · [Results](docs/visibility-aware-fusion-results.md)
 
+### 15. Test the visibility treatment on a new region
+
+The fixed visibility-aware system was applied to the two March 17 Impact tiles without tuning any settings. With the adapted detector, correct poses increased from 4/16 to 10/16 under noise and from 2/16 to 10/16 with an obstruction, while remaining 13/16 on original images. The version without detector adaptation improved stressed results but lost one clean success. Missing-crater scoring did not outperform detected-only scoring. [Results and offline replay](docs/second-geographic-visibility-results.md)
+
 ## Reproduce the experiments
 
 The navigation engine uses C++20 and the standard library. Python prepares lunar images and runs the pretrained detector. The core build requires Clang and Make.
@@ -150,7 +154,14 @@ The [results directory](results/) contains measured cases, model coefficients, a
 
 ### Open the visual walkthrough
 
-After preparing the real-image data, generate the interactive inspector to compare camera footprints, detector circles, and fallback decisions.
+To inspect the latest visibility studies without downloading the detector or photographs, build the offline interactive viewer (requires Python, NumPy and Node.js in addition to the core build tools):
+
+```sh
+make visibility-inspector
+open build/visibility-inspector.html  # macOS
+```
+
+Choose a lunar region, camera pose, image damage and navigation method to see the corresponding photographs, crater detections, estimated footprint and measured errors. For the earlier image matching and fallback decisions, prepare the real-image data as described above:
 
 ```sh
 make full-inspector
