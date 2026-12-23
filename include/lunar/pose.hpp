@@ -1,5 +1,6 @@
 #pragma once
 #include "lunar/registration.hpp"
+#include "lunar/visibility.hpp"
 #include <array>
 #include <span>
 #include <vector>
@@ -29,6 +30,10 @@ constexpr std::array<std::string_view,4> pose_method_names{
 // image search. Invalid footprints or degenerate gradients score -infinity.
 [[nodiscard]] std::vector<double> unsigned_gradient_scores(
     const Image& map,const Image& query,std::span<const SimilarityPose> poses);
+// Smooth both images and ignore gradient support crossing blank columns.
+[[nodiscard]] PoseResult estimate_visible_pose(const Image& map,const Image& query,const CameraVisibility& visibility);
+[[nodiscard]] std::vector<double> visible_gradient_scores(const Image& map,const Image& query,
+    std::span<const SimilarityPose> poses,const CameraVisibility& visibility);
 [[nodiscard]] double center_error(const SimilarityPose& a,const SimilarityPose& b) noexcept;
 [[nodiscard]] double roll_error(const SimilarityPose& a,const SimilarityPose& b) noexcept;
 [[nodiscard]] double relative_scale_error(const SimilarityPose& estimate,const SimilarityPose& truth);

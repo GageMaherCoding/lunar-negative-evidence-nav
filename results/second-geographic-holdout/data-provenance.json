@@ -1,0 +1,724 @@
+{
+  "confidence_threshold": 0.662857,
+  "tiles": [
+    {
+      "name": "holdout_march_368",
+      "tile_id": 368,
+      "split": "SomBench train; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_train.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_MARCH17_PHO_E207N3357__standard_box1__r0_c0.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E207N3357",
+      "geotransform": [
+        4407999.999999912,
+        4.02343749999992,
+        0.0,
+        656029.999999987,
+        0.0,
+        -4.02343749999992
+      ],
+      "label_source_pearson_r": 0.9988929768531264,
+      "candidate_order": [
+        "M1259101030R",
+        "M1259101030L",
+        "M1243829172R",
+        "M1243829172L",
+        "M1121401526R",
+        "M1152022883R",
+        "M1182637218R",
+        "M1152022883L",
+        "M1182637218L",
+        "M1197927842R",
+        "M1197927842L",
+        "M1302615763R",
+        "M1302615763L",
+        "M142421418R",
+        "M1346065895R"
+      ],
+      "rejected": [
+        {
+          "pass": "M1259101030R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1259101030L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        }
+      ],
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E207N3357_M1127284564L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1127284564L.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -70.84,
+            "emission_deg": 0.75,
+            "phase_deg": 70.09
+          },
+          "catalog_count": 353,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.9982162080836111,
+            "validation_selected": 0.9982162080836111,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 106
+        },
+        "b": {
+          "product_id": "NAC_PHO_E207N3357_M1243829172R",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1243829172R.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": 52.03,
+            "emission_deg": 1.18,
+            "phase_deg": 50.91
+          },
+          "catalog_count": 353,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.6651776219792285,
+            "validation_selected": 0.6651776219792285,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 71
+        }
+      }
+    },
+    {
+      "name": "holdout_march_370",
+      "tile_id": 370,
+      "split": "SomBench train; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_train.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_MARCH17_PHO_E207N3357__standard_box3__r0_c0.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E207N3357",
+      "geotransform": [
+        4407899.999999912,
+        4.02343749999992,
+        0.0,
+        619354.9999999877,
+        0.0,
+        -4.02343749999992
+      ],
+      "label_source_pearson_r": 0.9962138023599036,
+      "candidate_order": [
+        "M1259101030R",
+        "M1259101030L",
+        "M1243829172R",
+        "M1243829172L",
+        "M1121401526R",
+        "M1152022883R",
+        "M1182637218R",
+        "M1152022883L",
+        "M1182637218L",
+        "M1197927842R",
+        "M1197927842L",
+        "M1302615763R",
+        "M1302615763L",
+        "M142421418R",
+        "M1346065895R"
+      ],
+      "rejected": [
+        {
+          "pass": "M1259101030R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1259101030L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1243829172R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1243829172L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1121401526R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1152022883R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1182637218R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        }
+      ],
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E207N3357_M1277909539L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1277909539L.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -80.93,
+            "emission_deg": 1.74,
+            "phase_deg": 82.67
+          },
+          "catalog_count": 387,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.9993667586578359,
+            "validation_selected": 0.9993667586578359,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 105
+        },
+        "b": {
+          "product_id": "NAC_PHO_E207N3357_M1152022883L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1152022883L.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": 46.06,
+            "emission_deg": 8.47,
+            "phase_deg": 38.15
+          },
+          "catalog_count": 387,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.6051052591358688,
+            "validation_selected": 0.6051052591358688,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 59
+        }
+      }
+    }
+  ],
+  "acquisition_records": [
+    {
+      "name": "holdout_a15_3",
+      "tile_id": 3,
+      "split": "SomBench val; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_val.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_A15SIVB_PHO_E009S3481__standard_box2__r0_c0.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E009S3481",
+      "geotransform": [
+        5093464.9999998985,
+        4.02343749999992,
+        0.0,
+        -15289.999999999745,
+        0.0,
+        -4.02343749999992
+      ],
+      "label_source_pearson_r": 0.991170935091339,
+      "candidate_order": [
+        "M1154293236R",
+        "M1169601197R",
+        "M1138987738R",
+        "M114030251R",
+        "M1289593700R",
+        "M160030722R",
+        "M160030722L",
+        "M1213150577R",
+        "M1213150577L",
+        "M175354355R",
+        "M175354355L",
+        "M1121308768R",
+        "M1121308768L",
+        "M1121315868R",
+        "M1121315868L"
+      ],
+      "rejected": [
+        {
+          "pass": "M1154293236R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1169601197R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1138987738R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M114030251R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1289593700R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M160030722R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M160030722L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1213150577R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1213150577L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M175354355R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M175354355L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1121308768R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1121308768L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1121315868R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1121315868L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        }
+      ],
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E009S3481_M1308402325L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E009S3481/NAC_PHO_E009S3481_M1308402325L.IMG",
+          "width": 2250,
+          "height": 10335,
+          "record_bytes": 9000,
+          "data_offset": 9000,
+          "left_m": 5091259.9999998985,
+          "top_m": -2190.0000000000064,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": -1.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -74.51,
+            "emission_deg": 1.71,
+            "phase_deg": 76.22
+          },
+          "catalog_count": 176,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.9987068700157467,
+            "validation_selected": 0.9987068700157467,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          }
+        }
+      },
+      "failure": "No coverage-verified repeat pass"
+    },
+    {
+      "name": "holdout_march_368",
+      "tile_id": 368,
+      "split": "SomBench train; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_train.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_MARCH17_PHO_E207N3357__standard_box1__r0_c0.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E207N3357",
+      "geotransform": [
+        4407999.999999912,
+        4.02343749999992,
+        0.0,
+        656029.999999987,
+        0.0,
+        -4.02343749999992
+      ],
+      "label_source_pearson_r": 0.9988929768531264,
+      "candidate_order": [
+        "M1259101030R",
+        "M1259101030L",
+        "M1243829172R",
+        "M1243829172L",
+        "M1121401526R",
+        "M1152022883R",
+        "M1182637218R",
+        "M1152022883L",
+        "M1182637218L",
+        "M1197927842R",
+        "M1197927842L",
+        "M1302615763R",
+        "M1302615763L",
+        "M142421418R",
+        "M1346065895R"
+      ],
+      "rejected": [
+        {
+          "pass": "M1259101030R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1259101030L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        }
+      ],
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E207N3357_M1127284564L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1127284564L.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -70.84,
+            "emission_deg": 0.75,
+            "phase_deg": 70.09
+          },
+          "catalog_count": 353,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.9982162080836111,
+            "validation_selected": 0.9982162080836111,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 106
+        },
+        "b": {
+          "product_id": "NAC_PHO_E207N3357_M1243829172R",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1243829172R.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": 52.03,
+            "emission_deg": 1.18,
+            "phase_deg": 50.91
+          },
+          "catalog_count": 353,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.6651776219792285,
+            "validation_selected": 0.6651776219792285,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 71
+        }
+      }
+    },
+    {
+      "name": "holdout_march_370",
+      "tile_id": 370,
+      "split": "SomBench train; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_train.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_MARCH17_PHO_E207N3357__standard_box3__r0_c0.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E207N3357",
+      "geotransform": [
+        4407899.999999912,
+        4.02343749999992,
+        0.0,
+        619354.9999999877,
+        0.0,
+        -4.02343749999992
+      ],
+      "label_source_pearson_r": 0.9962138023599036,
+      "candidate_order": [
+        "M1259101030R",
+        "M1259101030L",
+        "M1243829172R",
+        "M1243829172L",
+        "M1121401526R",
+        "M1152022883R",
+        "M1182637218R",
+        "M1152022883L",
+        "M1182637218L",
+        "M1197927842R",
+        "M1197927842L",
+        "M1302615763R",
+        "M1302615763L",
+        "M142421418R",
+        "M1346065895R"
+      ],
+      "rejected": [
+        {
+          "pass": "M1259101030R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1259101030L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1243829172R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1243829172L",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1121401526R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1152022883R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        },
+        {
+          "pass": "M1182637218R",
+          "reason": "Incomplete finite reflectance/incidence coverage"
+        }
+      ],
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E207N3357_M1277909539L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1277909539L.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -80.93,
+            "emission_deg": 1.74,
+            "phase_deg": 82.67
+          },
+          "catalog_count": 387,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.9993667586578359,
+            "validation_selected": 0.9993667586578359,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 105
+        },
+        "b": {
+          "product_id": "NAC_PHO_E207N3357_M1152022883L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E207N3357/NAC_PHO_E207N3357_M1152022883L.IMG",
+          "width": 3041,
+          "height": 12882,
+          "record_bytes": 12164,
+          "data_offset": 12164,
+          "left_m": 4400169.999999912,
+          "top_m": 659239.9999999868,
+          "resolution_m": 4.9999999999999005,
+          "projection_latitude_deg": 21.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": 46.06,
+            "emission_deg": 8.47,
+            "phase_deg": 38.15
+          },
+          "catalog_count": 387,
+          "alignment": {
+            "selected_xy": [
+              0,
+              0
+            ],
+            "validation_best_xy": [
+              0,
+              0
+            ],
+            "validation_zero": 0.6051052591358688,
+            "validation_selected": 0.6051052591358688,
+            "validation_gain": 0.0,
+            "validation_blocks_improved": 0,
+            "independent_offset_error_px": 0.0,
+            "verified": false,
+            "applied_xy": [
+              0,
+              0
+            ],
+            "zero_gap_from_validation_best": 0.0,
+            "accepted_alignment": true
+          },
+          "filtered_detections": 59
+        }
+      }
+    }
+  ],
+  "acquisition_failures": {
+    "holdout_a15_3": "No coverage-verified repeat pass"
+  },
+  "detector": {
+    "checkpoint_sha256": "00ecf2973a275e67fa4f9e9e742e5c2bf98f2291905b26e65468d70544e56a41",
+    "backbone_config_sha256": "fd94d20eb2b1cd4379516da3d2c1912a56a8684e1952ee9331abd63e7c59e619",
+    "torch": "2.12.1"
+  }
+}

@@ -39,6 +39,16 @@ void tests(){
     const auto no_matches=lunar::score_crater_pose_at(catalog,{},models,.0005,96,truth);
     require(no_matches.expected==4&&no_matches.matched==0&&no_matches.scores[5]==0&&no_matches.scores[6]<0,
             "absence must penalize a valid image pose without any detected craters");
+    std::vector<double> sensor(96*96,.5);
+    for(int y=0;y<96;++y)for(int x=32;x<64;++x)sensor[static_cast<std::size_t>(y*96+x)]=0;
+    const lunar::CameraVisibility visibility(lunar::Image(96,96,sensor));
+    const auto visible=lunar::visible_camera_circles(camera,visibility,96);
+    require(visible.size()==1,"obscured circle filter incorrect");
+    const auto masked=lunar::score_crater_pose_at(catalog,visible,models,.0005,96,truth,&visibility);
+    require(masked.expected==1&&masked.matched==1,"obscured catalog craters incorrectly expected");
+    const std::vector<CatalogEntry> hidden{{10,box(128,128,12),30}};
+    const auto no_evidence=lunar::score_crater_pose_at(hidden,{},models,.0005,96,truth,&visibility);
+    require(no_evidence.expected==0&&no_evidence.scores[6]==0,"hidden crater must not incur a missing penalty");
     const std::array<double,2> probs{.2,.7};
     require(std::abs(lunar::detection_count_lower_tail(probs,0)-.24)<1e-12,"zero-hit count tail wrong");
     require(std::abs(lunar::detection_count_lower_tail(probs,1)-.86)<1e-12,"one-hit count tail wrong");

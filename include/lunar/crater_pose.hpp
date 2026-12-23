@@ -28,18 +28,24 @@ struct CraterPoseCandidate {
 [[nodiscard]] std::vector<CraterCircle> camera_circles(
     std::span<const Detection> detections,const SimilarityPose& camera,int size);
 
+// Discard detector circles touching digital blank columns. The scoring API
+// also excludes projected catalog circles touching these columns.
+[[nodiscard]] std::vector<CraterCircle> visible_camera_circles(
+    std::span<const CraterCircle> circles,const CameraVisibility& visibility,int size);
+
 // Exhaustively generate hypotheses from observation/catalog pairs, deduplicate
 // them on the protocol grid, then score identical geometric associations.
 [[nodiscard]] std::vector<CraterPoseCandidate> crater_pose_candidates(
     std::span<const CatalogEntry> catalog,std::span<const CraterCircle> observed,
-    const std::array<DetectionModel,3>& models,double clutter_per_map_pixel,int size);
+    const std::array<DetectionModel,3>& models,double clutter_per_map_pixel,int size,
+    const CameraVisibility* visibility=nullptr);
 
 // Score an externally proposed camera pose with the same matching and
 // detection terms, including when zero or one crater matches.
 [[nodiscard]] CraterPoseCandidate score_crater_pose_at(
     std::span<const CatalogEntry> catalog,std::span<const CraterCircle> observed,
     const std::array<DetectionModel,3>& models,double clutter_per_map_pixel,int size,
-    const SimilarityPose& pose);
+    const SimilarityPose& pose,const CameraVisibility* visibility=nullptr);
 
 // Training/evaluation labels only: this function requires a known camera
 // pose, and must never be called to choose a navigation hypothesis.

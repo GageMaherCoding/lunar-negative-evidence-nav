@@ -62,7 +62,32 @@ def write_circles(directory,name,circles):
     (directory/f"{name}.tsv").write_text("".join("\t".join(row)+"\n" for row in circles))
 
 
-def infer(directory,source,native=False,expected_count=32):
+def visibility_adapted_chip(frame):
+    """Suppress digital blank columns before resizing/contrast normalization."""
+    import numpy as np
+    from PIL import Image
+    if frame.shape!=(SIZE,SIZE) or not np.isfinite(frame).all() or not ((0<=frame)&(frame<=1)).all():
+        raise ValueError("Invalid camera raster")
+    visible=np.any(frame!=0,axis=0)
+    if not visible.any():
+        raise ValueError("No observable camera pixels")
+    filled=frame.copy()
+    filled[:,~visible]=np.median(frame[:,visible])
+    padded=np.pad(filled,1,mode="edge")
+    smooth=sum((1 if dy else 2)*(1 if dx else 2)*padded[1+dy:1+dy+SIZE,1+dx:1+dx+SIZE]
+               for dy in (-1,0,1) for dx in (-1,0,1))/16
+    resized=np.array(Image.fromarray(smooth.astype(np.float32)).resize((MODEL_SIZE,MODEL_SIZE),Image.Resampling.BILINEAR))
+    mask=np.broadcast_to(visible,(SIZE,SIZE)).astype(np.uint8)
+    resized_valid=np.array(Image.fromarray(mask).resize((MODEL_SIZE,MODEL_SIZE),Image.Resampling.NEAREST)).astype(bool)
+    lo,hi=np.percentile(resized[resized_valid],[10,90])
+    if not hi>lo:
+        raise ValueError("Constant observable camera pixels")
+    chip=np.rint(TARGET[0]+(resized-lo)*(TARGET[1]-TARGET[0])/(hi-lo)).clip(0,255).astype(np.uint8)
+    chip[~resized_valid]=60
+    return chip,int(visible.sum())
+
+
+def infer(directory,source,native=False,expected_count=32,visibility_adapted=False):
     # The existing local model and package environment are reused, not downloaded.
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ.setdefault("HF_HOME",str(source/"work/huggingface"))
@@ -83,7 +108,7 @@ def infer(directory,source,native=False,expected_count=32):
     meta={"checkpoint_sha256":sha256(checkpoint),"backbone_config_sha256":sha256(config),
           "torch_version":str(torch.__version__),"numpy_version":np.__version__,
           "confidence_threshold":THRESHOLD,"target_dn":TARGET,
-          "adapter":"native_pad" if native else "resize","frames":{}}
+          "adapter":"visible_resize" if visibility_adapted else "native_pad" if native else "resize","frames":{}}
     header=b"P5\n96 96\n65535\n"
     for name in names:
         start=perf_counter()
@@ -92,14 +117,17 @@ def infer(directory,source,native=False,expected_count=32):
         if not raw.startswith(header) or len(raw)!=len(header)+SIZE*SIZE*2:
             raise ValueError(f"Unexpected camera PGM {path}")
         frame=np.frombuffer(raw[len(header):],dtype=">u2").astype(np.float32).reshape(SIZE,SIZE)/65535
-        resized=frame if native else np.array(Image.fromarray(frame).resize((MODEL_SIZE,MODEL_SIZE),Image.Resampling.BILINEAR))
-        lo,hi=np.percentile(resized,[10,90])
-        if not hi>lo:
-            raise ValueError(f"Constant frame {name}")
-        chip=np.rint(TARGET[0]+(resized-lo)*(TARGET[1]-TARGET[0])/(hi-lo)).clip(0,255).astype(np.uint8)
-        if native:
-            padding=(MODEL_SIZE-SIZE)//2
-            chip=np.pad(chip,padding,constant_values=60)
+        if visibility_adapted:
+            chip,visible_columns=visibility_adapted_chip(frame)
+        else:
+            resized=frame if native else np.array(Image.fromarray(frame).resize((MODEL_SIZE,MODEL_SIZE),Image.Resampling.BILINEAR))
+            lo,hi=np.percentile(resized,[10,90])
+            if not hi>lo:
+                raise ValueError(f"Constant frame {name}")
+            chip=np.rint(TARGET[0]+(resized-lo)*(TARGET[1]-TARGET[0])/(hi-lo)).clip(0,255).astype(np.uint8)
+            if native:
+                padding=(MODEL_SIZE-SIZE)//2
+                chip=np.pad(chip,padding,constant_values=60)
         result=detect(model,chip)
         circles=filtered(result,native)
         raw_json=directory/f"{name}-raw.json"
@@ -109,6 +137,7 @@ def infer(directory,source,native=False,expected_count=32):
         meta["frames"][name]={"pgm_sha256":sha256(path),"chip_sha256":hashlib.sha256(chip.tobytes()).hexdigest(),
                               "raw_detection_sha256":sha256(raw_json),"retained":len(circles),
                               "raw_detections":len(result["boxes"])}
+        if visibility_adapted:meta["frames"][name]["visible_columns"]=visible_columns
         print(f"{name}: {len(circles)} usable circles in {perf_counter()-start:.2f} s",flush=True)
     with (directory/"frame-observations.csv").open("w",newline="") as sink:
         writer=csv.writer(sink,lineterminator="\n")
@@ -133,9 +162,11 @@ def main():
     group.add_argument("--model-project",type=Path)
     group.add_argument("--replay",type=Path)
     parser.add_argument("--expected-count", type=int, default=32)
-    parser.add_argument("--native-pad",action="store_true",help="Keep native 96px scale in 256px constant padding")
+    adapters=parser.add_mutually_exclusive_group()
+    adapters.add_argument("--native-pad",action="store_true",help="Keep native 96px scale in 256px constant padding")
+    adapters.add_argument("--visibility-adapted",action="store_true",help="Smooth and normalize only visible camera pixels")
     args=parser.parse_args()
-    if args.model_project:infer(args.directory.resolve(),args.model_project.resolve(),args.native_pad,args.expected_count)
+    if args.model_project:infer(args.directory.resolve(),args.model_project.resolve(),args.native_pad,args.expected_count,args.visibility_adapted)
     else:replay(args.directory,args.replay,args.expected_count)
 
 

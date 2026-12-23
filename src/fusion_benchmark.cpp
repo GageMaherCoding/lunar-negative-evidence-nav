@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <charconv>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -18,7 +19,7 @@ namespace {
 using lunar::experiment::Pair;
 using lunar::experiment::Fitted;
 constexpr int size=96;
-constexpr std::uint64_t seed=20270205;
+constexpr std::uint64_t default_seed=20270205;
 constexpr double gate=.02;
 using PoseKey=std::tuple<double,double,double,double>;
 PoseKey key(const lunar::SimilarityPose& p){return {p.center_x,p.center_y,p.roll_deg,p.scale};}
@@ -27,12 +28,13 @@ bool joint(const lunar::SimilarityPose& a,const lunar::SimilarityPose& b) {
 }
 void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
               const lunar::SimilarityPose& truth,const lunar::Image& frame,const lunar::PoseResult& image,
-              std::span<const lunar::CraterCircle> observations,const Fitted& fitted,std::ostream& out) {
+              std::span<const lunar::CraterCircle> observations,const Fitted& fitted,std::ostream& out,
+              const lunar::CameraVisibility* visibility=nullptr) {
     const auto& query=side=='a'?pair.a:pair.b;
     const auto& map=side=='a'?pair.b:pair.a;
-    const auto candidates=lunar::crater_pose_candidates(query.catalog,observations,fitted.models,fitted.clutter,size);
+    const auto candidates=lunar::crater_pose_candidates(query.catalog,observations,fitted.models,fitted.clutter,size,visibility);
     std::vector<lunar::CraterPoseCandidate> shortlist{
-        lunar::score_crater_pose_at(query.catalog,observations,fitted.models,fitted.clutter,size,image.pose)};
+        lunar::score_crater_pose_at(query.catalog,observations,fitted.models,fitted.clutter,size,image.pose,visibility)};
     std::set<PoseKey> seen{key(image.pose)};
     std::array<std::size_t,3> best{};
     const std::array<std::size_t,3> metrics{0,5,6};
@@ -50,7 +52,10 @@ void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
     }
     std::vector<lunar::SimilarityPose> poses;
     for(const auto& c:shortlist)poses.push_back(c.pose);
-    const auto scores=lunar::unsigned_gradient_scores(map.image,frame,poses);
+    auto image_scores=[&](std::span<const lunar::SimilarityPose> values){
+        return visibility?lunar::visible_gradient_scores(map.image,frame,values,*visibility):lunar::unsigned_gradient_scores(map.image,frame,values);
+    };
+    const auto scores=image_scores(poses);
     if(scores.front()!=image.similarity)throw std::runtime_error("image score differs from search");
     std::vector<lunar::FusionCandidate> fusion;
     for(std::size_t i=0;i<shortlist.size();++i)if(std::isfinite(scores[i]))fusion.push_back({shortlist[i],scores[i]});
@@ -73,7 +78,7 @@ void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
         if(candidates.empty())row(m==1?"positive":"all",fusion.front());
         else {
             const auto& c=candidates[best[m]];
-            const auto score=lunar::unsigned_gradient_scores(map.image,frame,std::span(&c.pose,1)).front();
+            const auto score=image_scores(std::span(&c.pose,1)).front();
             row(m==1?"positive":"all",{c,score});
         }
     }
@@ -82,11 +87,31 @@ void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
 }
 }
 int main(int argc,char** argv) {
-    if(argc!=3&&argc!=4){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY [noise|occlusion]\n";return 2;}
+    if(argc<3){std::cerr<<"Usage: fusion_benchmark ALIGNED_DATA FRAME_DIRECTORY [original|noise|occlusion] [--visible] [--seed N] [--tiles N]\n";return 2;}
     try {
         const std::filesystem::path data=argv[1],directory=argv[2];
-        const std::string_view stress=argc==4?argv[3]:"";
-        if(argc==4&&stress!="noise"&&stress!="occlusion")throw std::invalid_argument("invalid stress condition");
+        std::string_view stress;
+        bool robust=false;
+        std::uint64_t seed=default_seed;
+        int tiles=3;
+        for(int i=3;i<argc;++i) {
+            const std::string_view arg=argv[i];
+            if(arg=="--visible")robust=true;
+            else if(arg=="original"||arg=="noise"||arg=="occlusion") {
+                if(!stress.empty())throw std::invalid_argument("duplicate raster condition");
+                stress=arg;
+            }else if((arg=="--seed"||arg=="--tiles")&&i+1<argc) {
+                const std::string_view value=argv[++i];
+                if(arg=="--seed") {
+                    const auto result=std::from_chars(value.data(),value.data()+value.size(),seed);
+                    if(result.ec!=std::errc{}||result.ptr!=value.data()+value.size())throw std::invalid_argument("invalid seed");
+                }else {
+                    const auto result=std::from_chars(value.data(),value.data()+value.size(),tiles);
+                    if(result.ec!=std::errc{}||result.ptr!=value.data()+value.size()||tiles<1)throw std::invalid_argument("invalid tile count");
+                }
+            }else throw std::invalid_argument("invalid fusion option");
+        }
+        if(robust&&stress.empty())throw std::invalid_argument("visibility-aware evaluation requires a recorded raster condition");
         std::vector<Pair> pairs;
         for(const auto& spec:lunar::read_manifest(data))pairs.push_back({spec,lunar::load_pass(data,spec,'a'),lunar::load_pass(data,spec,'b')});
         const auto fitted=lunar::experiment::fit_development(pairs);
@@ -112,18 +137,20 @@ int main(int argc,char** argv) {
                         if(altered.width()!=size||altered.height()!=size)throw std::runtime_error("invalid stress raster size");
                         return altered;
                     }();
-                    const auto image=lunar::estimate_similarity_pose(map.image,frame)[2];
-                    const auto observations=lunar::experiment::read_circles(directory/(name+".tsv"));
+                    const lunar::CameraVisibility visibility(frame);
+                    const auto image=robust?lunar::estimate_visible_pose(map.image,frame,visibility):lunar::estimate_similarity_pose(map.image,frame)[2];
+                    const auto raw=lunar::experiment::read_circles(directory/(name+".tsv"));
+                    const auto observations=robust?lunar::visible_camera_circles(raw,visibility,size):raw;
                     if(stress.empty()) {
                         evaluate(pair,side,trial,"original",truth,frame,image,observations,fitted,out);
                         std::vector<lunar::CraterCircle> reduced;
                         for(std::size_t i=0;i<observations.size();i+=2)reduced.push_back(observations[i]);
                         evaluate(pair,side,trial,"alternating_removal",truth,frame,image,reduced,fitted,out);
-                    }else evaluate(pair,side,trial,stress,truth,frame,image,observations,fitted,out);
+                    }else evaluate(pair,side,trial,stress,truth,frame,image,observations,fitted,out,robust?&visibility:nullptr);
                 }
             }
             std::cout<<"Evaluated "<<pair.spec.name<<std::endl;
         }
-        if(regions!=3||!out)throw std::runtime_error("unexpected evaluation count or write failure");
+        if(regions!=tiles||!out)throw std::runtime_error("unexpected evaluation count or write failure");
     }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }

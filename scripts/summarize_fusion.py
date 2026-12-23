@@ -14,8 +14,8 @@ TRUTHS = ("true_x", "true_y", "true_roll", "true_scale")
 ERRORS = ("center_error_px", "roll_error_deg", "relative_scale_error")
 
 
-def load_table(path, conditions):
-    keys = {(p, s, t, c, m) for p in PAIRS for s in "ab" for t in range(4) for c in conditions for m in METHODS}
+def load_table(path, conditions, pairs=PAIRS):
+    keys = {(p, s, t, c, m) for p in pairs for s in "ab" for t in range(4) for c in conditions for m in METHODS}
     rows = {}
     with path.open(newline="") as source:
         for row in csv.DictReader(source):
@@ -38,7 +38,7 @@ def load_table(path, conditions):
             rows[key] = row
     if rows.keys() != keys:
         raise ValueError("Missing paired trials")
-    for p in PAIRS:
+    for p in pairs:
         for s in "ab":
             for t in range(4):
                 for condition in conditions:
@@ -53,9 +53,9 @@ def load_table(path, conditions):
     return rows
 
 
-def load(path):
-    rows = load_table(path, CONDITIONS)
-    for p in PAIRS:
+def load(path, pairs=PAIRS):
+    rows = load_table(path, CONDITIONS, pairs)
+    for p in pairs:
         for s in "ab":
             for t in range(4):
                 a = rows[p, s, t, "original", "image"]
@@ -73,14 +73,14 @@ def compare(a, b):
             "lost": sum(x["joint_success"] < y["joint_success"] for x, y in zip(a, b, strict=True))}
 
 
-def summarize_condition(rows, condition):
-    by_method = {method: [rows[p, s, t, condition, method] for p in PAIRS for s in "ab" for t in range(4)] for method in METHODS}
+def summarize_condition(rows, condition, pairs=PAIRS):
+    by_method = {method: [rows[p, s, t, condition, method] for p in pairs for s in "ab" for t in range(4)] for method in METHODS}
     result = {"methods": {}, "gated_all_comparisons": {}}
     for method, cases in by_method.items():
         result["methods"][method] = {
             "joint_success": sum(r["joint_success"] for r in cases), "trials": len(cases),
             "median_errors": {e: statistics.median(r[e] for r in cases) for e in ERRORS},
-            "by_tile": {p: sum(r["joint_success"] for r in cases if r["pair"] == p) for p in PAIRS},
+            "by_tile": {p: sum(r["joint_success"] for r in cases if r["pair"] == p) for p in pairs},
             "vs_image": compare(cases, by_method["image"]),
         }
         result["gated_all_comparisons"][method] = compare(by_method["gated_all"], cases)
@@ -92,8 +92,8 @@ def meets_primary(result):
     return (methods["gated_all"]["joint_success"] > methods["gated_positive"]["joint_success"] and methods["gated_all"]["joint_success"] >= methods["image_proposals"]["joint_success"])
 
 
-def summarize(rows):
-    result = {condition: summarize_condition(rows, condition) for condition in CONDITIONS}
+def summarize(rows, pairs=PAIRS):
+    result = {condition: summarize_condition(rows, condition, pairs) for condition in CONDITIONS}
     result["primary_criterion_met"] = meets_primary(result["original"])
     return result
 

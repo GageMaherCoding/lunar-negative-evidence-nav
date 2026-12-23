@@ -67,13 +67,14 @@ struct PoseCandidate {
     std::array<double,3> scores;
 };
 PoseCandidate compare(const std::vector<Feature>& map,const std::vector<Feature>& query,int map_width,int map_height,
-                  int size,const SimilarityPose& pose,int stride) {
+                  int size,const SimilarityPose& pose,int stride,std::span<const unsigned char> usable={}) {
     const auto r=rotation(pose);
     if(!valid_footprint(pose,r,size,map_width,map_height)) return {pose,{invalid_score,invalid_score,invalid_score}};
     Sums intensity,magnitude;
     double abs_dot=0,map_energy=0,query_energy=0,count=0;
     const double half=(size-1)/2.0;
     for(int y=1;y<size-1;y+=stride) for(int x=1;x<size-1;x+=stride) {
+        if(!usable.empty()&&!usable[static_cast<std::size_t>(x)])continue;
         const auto w=weights(project(pose,r,x,y,half),map_width,map_height);
         const auto& a=map[w.a];const auto& b=map[w.b];const auto& c=map[w.c];const auto& d=map[w.d];
         const double value=interpolate(a.intensity,b.intensity,c.intensity,d.intensity,w);
@@ -90,6 +91,8 @@ PoseCandidate compare(const std::vector<Feature>& map,const std::vector<Feature>
         query_energy+=q.magnitude*q.magnitude;
         ++count;
     }
+    if(!usable.empty()&&count*4<static_cast<double>((size-2+stride-1)/stride)*((size-2+stride-1)/stride))
+        return {pose,{invalid_score,invalid_score,invalid_score}};
     const double alignment=map_energy>1e-12 && query_energy>1e-12
         ?std::clamp(abs_dot/std::sqrt(map_energy*query_energy),0.0,1.0):invalid_score;
     return {pose,{intensity.correlation(count),magnitude.correlation(count),alignment}};
@@ -118,7 +121,8 @@ std::vector<PoseCandidate> top_candidates(const std::vector<PoseCandidate>& coar
     return top;
 }
 PoseResult refine(const std::vector<Feature>& map,const std::vector<Feature>& query,int map_width,int map_height,
-                  int size,const std::vector<PoseCandidate>& seeds,std::size_t metric,bool translation_only) {
+                  int size,const std::vector<PoseCandidate>& seeds,std::size_t metric,bool translation_only,
+                  std::span<const unsigned char> usable={}) {
     PoseResult best{{},invalid_score};
     std::set<std::tuple<double,double,double,double>> seen;
     for(const auto& candidate:seeds) {
@@ -128,12 +132,45 @@ PoseResult refine(const std::vector<Feature>& map,const std::vector<Feature>& qu
                 if(translation_only && (dr!=0 || ds!=0)) continue;
                 const SimilarityPose refined{p.center_x+dx,p.center_y+dy,p.roll_deg+dr,p.scale+ds};
                 if(!seen.emplace(refined.center_x,refined.center_y,refined.roll_deg,refined.scale).second) continue;
-                const auto scored=compare(map,query,map_width,map_height,size,refined,2);
+                const auto scored=compare(map,query,map_width,map_height,size,refined,2,usable);
                 if(scored.scores[metric]>best.similarity) best={refined,scored.scores[metric]};
             }
     }
     if(!std::isfinite(best.similarity)) throw std::runtime_error("no valid similarity pose");
     return best;
+}
+Image smoothed(const Image& image) {
+    std::vector<double> pixels(image.pixels().size());
+    constexpr std::array<double,3> k{1,2,1};
+    for(int y=0;y<image.height();++y)for(int x=0;x<image.width();++x) {
+        double value=0;
+        for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx)
+            value+=k[static_cast<std::size_t>(dx+1)]*k[static_cast<std::size_t>(dy+1)]*
+                image.pixels()[index(std::clamp(x+dx,0,image.width()-1),std::clamp(y+dy,0,image.height()-1),image.width())];
+        pixels[index(x,y,image.width())]=value/16;
+    }
+    return Image(image.width(),image.height(),std::move(pixels));
+}
+std::vector<unsigned char> usable_columns(const Image& query,const CameraVisibility& visibility) {
+    if(visibility.width()!=query.width())throw std::invalid_argument("camera visibility width mismatch");
+    std::vector<unsigned char> result(static_cast<std::size_t>(query.width()));
+    for(int x=0;x<query.width();++x)
+        result[static_cast<std::size_t>(x)]=visibility.supports(std::max(0,x-2),std::min(query.width()-1,x+2));
+    return result;
+}
+void validate_dimensions(const Image& map,const Image& query) {
+    if(map.width()!=256 || map.height()!=256 || query.width()!=query.height() || (query.width()!=48 && query.width()!=96))
+        throw std::invalid_argument("fixed benchmark expects 256x256 map and 48x48 or 96x96 camera");
+}
+std::vector<PoseCandidate> coarse_grid(const Image& map,const Image& query,const std::vector<Feature>& map_features,
+                                       const std::vector<Feature>& query_features,std::span<const unsigned char> usable={}) {
+    std::vector<PoseCandidate> coarse;
+    for(int y=32;y<=224;y+=8) for(int x=32;x<=224;x+=8)
+        for(double roll:{-30.,-15.,0.,15.,30.}) for(double scale:{.75,1.,1.25}) {
+            SimilarityPose pose{static_cast<double>(x),static_cast<double>(y),roll,scale};
+            coarse.push_back(compare(map_features,query_features,map.width(),map.height(),query.width(),pose,4,usable));
+        }
+    return coarse;
 }
 }
 
@@ -162,8 +199,7 @@ double relative_scale_error(const SimilarityPose& estimate,const SimilarityPose&
 }
 std::vector<double> unsigned_gradient_scores(const Image& map,const Image& query,
                                              std::span<const SimilarityPose> poses) {
-    if(map.width()!=256 || map.height()!=256 || query.width()!=query.height() || (query.width()!=48 && query.width()!=96))
-        throw std::invalid_argument("fixed benchmark expects 256x256 map and 48x48 or 96x96 camera");
+    validate_dimensions(map,query);
     const auto map_features=features(map),query_features=features(query);
     std::vector<double> result;
     result.reserve(poses.size());
@@ -171,16 +207,28 @@ std::vector<double> unsigned_gradient_scores(const Image& map,const Image& query
         result.push_back(compare(map_features,query_features,map.width(),map.height(),query.width(),pose,2).scores[2]);
     return result;
 }
+std::vector<double> visible_gradient_scores(const Image& map,const Image& query,std::span<const SimilarityPose> poses,
+                                           const CameraVisibility& visibility) {
+    validate_dimensions(map,query);
+    const auto usable=usable_columns(query,visibility);
+    const auto map_features=features(smoothed(map)),query_features=features(smoothed(query));
+    std::vector<double> result;
+    result.reserve(poses.size());
+    for(const auto& pose:poses)
+        result.push_back(compare(map_features,query_features,map.width(),map.height(),query.width(),pose,2,usable).scores[2]);
+    return result;
+}
+PoseResult estimate_visible_pose(const Image& map,const Image& query,const CameraVisibility& visibility) {
+    validate_dimensions(map,query);
+    const auto usable=usable_columns(query,visibility);
+    const auto map_features=features(smoothed(map)),query_features=features(smoothed(query));
+    const auto coarse=coarse_grid(map,query,map_features,query_features,usable);
+    return refine(map_features,query_features,map.width(),map.height(),query.width(),top_candidates(coarse,2,false),2,false,usable);
+}
 std::array<PoseResult,pose_method_names.size()> estimate_similarity_pose(const Image& map,const Image& query) {
-    if(map.width()!=256 || map.height()!=256 || query.width()!=query.height() || (query.width()!=48 && query.width()!=96))
-        throw std::invalid_argument("fixed benchmark expects 256x256 map and 48x48 or 96x96 camera");
+    validate_dimensions(map,query);
     const auto map_features=features(map),query_features=features(query);
-    std::vector<PoseCandidate> coarse;
-    for(int y=32;y<=224;y+=8) for(int x=32;x<=224;x+=8)
-        for(double roll:{-30.,-15.,0.,15.,30.}) for(double scale:{.75,1.,1.25}) {
-            SimilarityPose pose{static_cast<double>(x),static_cast<double>(y),roll,scale};
-            coarse.push_back(compare(map_features,query_features,map.width(),map.height(),query.width(),pose,4));
-        }
+    const auto coarse=coarse_grid(map,query,map_features,query_features);
     std::array<PoseResult,pose_method_names.size()> result;
     for(std::size_t metric=0;metric<3;++metric)
         result[metric]=refine(map_features,query_features,map.width(),map.height(),query.width(),

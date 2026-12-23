@@ -135,7 +135,7 @@ repeat-reproduce: rank-repeat
 inspector: repeat-check
 	python3 scripts/build_inspector.py data build/repeat docs/repeat-inspector-template.html build/repeat/inspector.html
 
-POSE = src/pose.cpp include/lunar/pose.hpp
+POSE = src/pose.cpp include/lunar/pose.hpp include/lunar/visibility.hpp
 POSE_SOURCES = src/registration.cpp src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/scoring.cpp src/pose.cpp src/pose_benchmark.cpp
 .PHONY: pose-benchmark pose-test pose-sanitize
 all: build/pose_benchmark build/pose_test

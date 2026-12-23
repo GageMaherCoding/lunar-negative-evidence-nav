@@ -41,6 +41,10 @@ bool fully_visible(const CraterCircle& c,int size) {
     const double bound=(size-1)*.5-c.diameter*.5-1;
     return std::abs(c.x)<=bound&&std::abs(c.y)<=bound;
 }
+bool unmasked(const CraterCircle& c,int size,const CameraVisibility* visibility) {
+    const double center=c.x+(size-1)*.5;
+    return !visibility||visibility->supports(center-c.diameter*.5,center+c.diameter*.5);
+}
 bool similar_diameter(double projected,double observed,double factor) {
     const double ratio=projected/observed;
     return ratio>=1/factor&&ratio<=factor;
@@ -72,10 +76,11 @@ std::vector<CatalogCircle> scored_catalog(std::span<const CatalogEntry> labels,
     }
     return catalog;
 }
-void validate_observations(std::span<const CraterCircle> observed,double clutter,int size) {
+void validate_observations(std::span<const CraterCircle> observed,double clutter,int size,const CameraVisibility* visibility=nullptr) {
+    if(visibility&&visibility->width()!=size)throw std::invalid_argument("camera visibility width mismatch");
     if(size!=96||!std::isfinite(clutter)||clutter<=0)throw std::invalid_argument("invalid crater pose config");
     for(const auto& q:observed)
-        if(!valid_circle(q)||!fully_visible(q,size))throw std::invalid_argument("invalid observation");
+        if(!valid_circle(q)||!fully_visible(q,size)||!unmasked(q,size,visibility))throw std::invalid_argument("invalid or obscured observation");
 }
 struct MapPair {
     std::size_t first,second;
@@ -153,12 +158,12 @@ CircleMatches match_circles(std::span<const Projected> projected,std::span<const
     return {std::move(used_catalog),std::move(residual),matched,match_residual};
 }
 CraterPoseCandidate score(const SimilarityPose& pose,const std::vector<CatalogCircle>& catalog,
-                          std::span<const CraterCircle> observations,double clutter,int size,bool allow_low_support=false) {
+                          std::span<const CraterCircle> observations,double clutter,int size,bool allow_low_support=false,const CameraVisibility* visibility=nullptr) {
     const double a=pose.roll_deg*pi/180,co=std::cos(a),si=std::sin(a);
     std::vector<Projected> projected;
     for(std::size_t i=0;i<catalog.size();++i) {
         const auto p=project(catalog[i].geometry,pose,co,si);
-        if(fully_visible(p,size))projected.push_back({p,i});
+        if(fully_visible(p,size)&&unmasked(p,size,visibility))projected.push_back({p,i});
     }
     const auto matches=match_circles(projected,observations);
     const auto& used_catalog=matches.used_catalog;
@@ -203,16 +208,27 @@ std::vector<CraterCircle> camera_circles(std::span<const Detection> detections,c
     return result;
 }
 
+std::vector<CraterCircle> visible_camera_circles(std::span<const CraterCircle> observed,
+                                                 const CameraVisibility& visibility,int size) {
+    if(size!=96||visibility.width()!=size)throw std::invalid_argument("camera visibility width mismatch");
+    std::vector<CraterCircle> result;
+    for(const auto& q:observed) {
+        if(!valid_circle(q)||!fully_visible(q,size))throw std::invalid_argument("invalid observation");
+        if(unmasked(q,size,&visibility))result.push_back(q);
+    }
+    return result;
+}
+
 std::vector<CraterPoseCandidate> crater_pose_candidates(
     std::span<const CatalogEntry> labels,std::span<const CraterCircle> observed,
-    const std::array<DetectionModel,3>& models,double clutter,int size) {
-    validate_observations(observed,clutter,size);
+    const std::array<DetectionModel,3>& models,double clutter,int size,const CameraVisibility* visibility) {
+    validate_observations(observed,clutter,size,visibility);
     if(observed.size()<2)return {};
     const auto catalog=scored_catalog(labels,models);
     const auto grid=proposals(catalog,observed,size);
     std::vector<CraterPoseCandidate> result;
     for(const auto& key:grid) {
-        auto candidate=score(decode(key),catalog,observed,clutter,size);
+        auto candidate=score(decode(key),catalog,observed,clutter,size,false,visibility);
         if(candidate.matched>=2) result.push_back(candidate);
     }
     return result;
@@ -221,10 +237,10 @@ std::vector<CraterPoseCandidate> crater_pose_candidates(
 CraterPoseCandidate score_crater_pose_at(std::span<const CatalogEntry> labels,
                                         std::span<const CraterCircle> observed,
                                         const std::array<DetectionModel,3>& models,double clutter,int size,
-                                        const SimilarityPose& pose) {
-    validate_observations(observed,clutter,size);
+                                        const SimilarityPose& pose,const CameraVisibility* visibility) {
+    validate_observations(observed,clutter,size,visibility);
     if(!valid_camera(pose,size))throw std::invalid_argument("invalid proposed camera footprint");
-    return score(pose,scored_catalog(labels,models),observed,clutter,size,true);
+    return score(pose,scored_catalog(labels,models),observed,clutter,size,true,visibility);
 }
 
 FrameCalibration calibrate_at_known_pose(std::span<const CatalogEntry> labels,
