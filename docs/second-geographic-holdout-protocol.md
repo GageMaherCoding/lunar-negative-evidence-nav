@@ -66,3 +66,15 @@ must outperform gated-positive and at least match image-proposals. Report
 failures and incomplete acquisition. No new-site performance is used to
 alter fusion or align catalogs. A separate robust-image study may be tested
 on these sites only if its method is frozen before these measurements.
+
+## Acquisition-only amendment
+
+The first attempt found zero-valued no-data pixels in the March validation
+reference; Apollo 15 acquisition timed out. No new-site navigation scores
+were produced. Retry the original Apollo 15 validation tile. Also acquire
+March standard train tiles 368 and 370, the two lowest tile IDs in that
+region's train split, and include every verified tile. Their labels could
+have been used by the upstream detector, so only navigation (not detector)
+generalization is under test. The source products are M1127284564L and
+M1277909539L respectively. Retain all original coverage/alignment rules and
+record incomplete acquisition. No site selection after navigation scoring.

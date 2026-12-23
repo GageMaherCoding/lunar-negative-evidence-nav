@@ -1,0 +1,9 @@
+{
+  "confidence_threshold": 0.662857,
+  "tiles": [],
+  "acquisition_records": [],
+  "acquisition_failures": {
+    "holdout_a15_3": "TimeoutError: The read operation timed out",
+    "holdout_march_371": "ValueError: Label-source raster contains invalid pixels"
+  }
+}

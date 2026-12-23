@@ -14,8 +14,9 @@ from audit_geographic_registration import choose, score_offsets, shift_catalog, 
 from prepare_geographic_holdout import integrate_grid, contrast_chip
 from export_repeat_pairs import sha256, write_catalog, write_detections, write_pgm, THRESHOLD
 
-SITES = (("holdout_a15_3", 3, "E009S3481", "M1308402325L"),
-         ("holdout_march_371", 371, "E207N3357", "M1139065512L"))
+SITES = (("holdout_a15_3", 3, "E009S3481", "M1308402325L", "val"),
+         ("holdout_march_368", 368, "E207N3357", "M1127284564L", "train"),
+         ("holdout_march_370", 370, "E207N3357", "M1277909539L", "train"))
 
 
 def projection(scene):
@@ -70,8 +71,8 @@ def audit(reference,raster):
 def acquire(spec,dest,reference_root):
     from prepare_apollo_pair import DATASET, SITE_PAGE, FlightPass
     from prepare_controlled_pair import read_label_chip
-    name,tile,region,source_pid=spec
-    label_url=f"{DATASET}/annotations_val.json"
+    name,tile,region,source_pid,split=spec
+    label_url=f"{DATASET}/annotations_{split}.json"
     image,labels,_,reference=read_label_chip(tile,label_url)
     if Path(image["source_image"]).stem!=f"NAC_PHO_{region}_{source_pid}":
         raise ValueError("Unexpected label product")
@@ -92,7 +93,7 @@ def acquire(spec,dest,reference_root):
         raise ValueError(f"Label-source correlation {corr}")
     folder=dest/name
     folder.mkdir(parents=True,exist_ok=True)
-    metadata={"name":name,"tile_id":tile,"split":"SomBench validation; navigation transfer",
+    metadata={"name":name,"tile_id":tile,"split":f"SomBench {split}; navigation transfer",
               "label_url":label_url,"reference_url":f"{DATASET}/{image['file_name']}","archive_site":page,
               "geotransform":image["geotransform"],"label_source_pearson_r":corr,"candidate_order":order,"rejected":[],"passes":{}}
     def save(side,scene,data,inc):
