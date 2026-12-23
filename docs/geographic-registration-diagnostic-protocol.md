@@ -42,3 +42,16 @@ algorithms exactly the same. Repeat the paired primary comparisons and count
 individual center, roll and scale successes. The resulting comparison is an
 exploratory registration intervention on the same data, not a blind validation.
 The original nominal-projection results remain unchanged.
+
+## Fresh camera-pose follow-up (frozen after the diagnostic)
+Freeze the independently estimated integer shifts from the preceding
+image-only audit, not a fitted shift from any known camera pose. Use new
+seed 20270204 with the same three verified tiles, four poses per direction,
+and newly inferred camera-frame detections. On this fixed new pose sequence,
+compare unshifted and shifted catalog geometry as above, keeping all other
+inputs identical. Primary descriptive criterion: after correction, the
+all-observation method must improve over the positive-only method and at
+least match image-only joint success. Report gains and losses in matched
+trials and per-site results; do not change the shifts or score thresholds.
+These are fresh sampled camera views of already inspected regions, not a
+new independent geographic holdout. 
