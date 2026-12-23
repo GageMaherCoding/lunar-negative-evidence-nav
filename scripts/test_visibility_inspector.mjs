@@ -36,6 +36,10 @@ const tested=await vm.runInContext(`(async()=>{let n=0;for(let i=0;i<DATA.length
     if($("verdict").textContent!==(r.joint_success?"Correct camera pose":"Incorrect camera pose"))throw Error("Wrong verdict");
     if($("bars").children.length!==3)throw Error("Missing pipeline metrics");
     if($("center").textContent!==r.center_error_px.toFixed(2))throw Error("Wrong center error");
+    const trust=study.confidence?.[condition]?.[r.pair+"_"+r.query_side+"_"+r.trial];
+    const visible=!!trust&&variant==="adapted"&&method==="gated_positive";
+    if($("confidence").hidden===visible)throw Error("Wrong confidence visibility");
+    if(visible&&$("baseProbability").textContent!==(100*trust.base).toFixed(1)+"%")throw Error("Wrong confidence probability");
     n++;
   }
 }return n;})()`,ctx);

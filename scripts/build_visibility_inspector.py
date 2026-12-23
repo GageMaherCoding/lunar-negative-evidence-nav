@@ -11,6 +11,8 @@ from summarize_fusion import load_table, METHODS
 from infer_frame_detections import spatial_mask
 from summarize_visibility import CONDITIONS, VARIANTS
 from spatial_study import CONDITIONS as SPATIAL_CONDITIONS, VARIANTS as SPATIAL_VARIANTS
+from confidence_transfer_replay import load as load_confidence
+from summarize_fusion import PAIRS
 
 CONDITION_LABELS={"original":"Original","noise":"Noise added","occlusion":"Middle third blocked",
                   "interior":"Interior rectangle","double_noise":"Two rectangles + noise"}
@@ -47,7 +49,7 @@ def retained(circles,valid):
     return chosen
 
 
-def dataset(title,data,study,recorded,spatial=False):
+def dataset(title,data,study,recorded,spatial=False,models=None):
     metadata=json.loads((data/"holdout-provenance.json").read_text())
     pairs={p["name"]:{"m_per_px":p["geotransform"][1],"passes":{k:v["product_id"] for k,v in p["passes"].items()},
                        "maps":{s:display_png(data/p["name"]/f"{s}.pgm") for s in "ab"}} for p in metadata["tiles"]}
@@ -86,7 +88,13 @@ def dataset(title,data,study,recorded,spatial=False):
                             raise ValueError(f"Detector display count differs from navigation: {frame} {variant} {condition}")
                         used[frame]=chosen
             rows[condition][variant]=by_frame;circles[condition][variant]=used
-    return {"title":title,"pairs":pairs,"frames":frames,"mask":mask,"rows":rows,"circles":circles,
+    confidence={}
+    if models:
+        for c in conditions:
+            confidence[c]={frame:{name:model.predict(methods["gated_positive"]) for name,model in models.items()}
+                           for frame,methods in rows[c]["adapted"].items()}
+    partition="Training cases (used to fit the confidence model)" if not spatial and set(names)==set(PAIRS) else "Held-out recorded cases (not used to fit the confidence model)"
+    return {"confidence":confidence,"confidence_partition":partition,"title":title,"pairs":pairs,"frames":frames,"mask":mask,"rows":rows,"circles":circles,
             "spatial":spatial,"conditions":{c:CONDITION_LABELS[c] for c in conditions},
             "variants":{v:(SPATIAL_LABELS if spatial else VARIANT_LABELS)[v] for v in variants}}
 
@@ -96,9 +104,11 @@ def main():
     p.add_argument("template",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--study",nargs=4,action="append",metavar=("TITLE","DATA","REPLAY","RESULTS"),default=[])
     p.add_argument("--spatial-study",nargs=4,action="append",metavar=("TITLE","DATA","REPLAY","RESULTS"),default=[])
+    p.add_argument("--confidence-summary",type=Path)
     a=p.parse_args()
     if not(a.study or a.spatial_study):p.error("Provide at least one study")
-    payload=[dataset(title,Path(data),Path(study),Path(results),spatial)
+    models=load_confidence(a.confidence_summary) if a.confidence_summary else None
+    payload=[dataset(title,Path(data),Path(study),Path(results),spatial,models)
              for studies,spatial in ((a.study,False),(a.spatial_study,True))
              for title,data,study,results in studies]
     template=a.template.read_text()

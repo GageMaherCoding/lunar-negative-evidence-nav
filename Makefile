@@ -601,7 +601,7 @@ spatial-sanitize: spatial-replay
 
 .PHONY: spatial-inspector
 spatial-inspector: visibility-replay second-visibility-replay spatial-replay
-	$(NUMPY_PYTHON) scripts/build_visibility_inspector.py docs/visibility-inspector-template.html build/spatial-inspector.html \
+	$(NUMPY_PYTHON) scripts/build_visibility_inspector.py docs/visibility-inspector-template.html build/spatial-inspector.html --confidence-summary results/calibrated-confidence/calibrated-confidence-summary.json \
 	  --study 'Highland and Reiner (blank columns)' build/geographic-alignment-replay/data build/visibility-study-replay results/visibility-aware-fusion \
 	  --study 'March Impact (blank columns)' build/second-geographic-replay/aligned build/second-visibility-replay results/second-geographic-visibility \
 	  --spatial-study 'Highland and Reiner (spatial mask)' build/geographic-alignment-replay/data build/spatial-replay/highland_reiner results/spatial-visibility \

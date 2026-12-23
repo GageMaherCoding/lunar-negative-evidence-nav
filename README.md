@@ -77,7 +77,7 @@ spacecraft navigation performance.
 
 The offline visual inspector displays actual orbital photographs and
 generated camera input, detected craters, the known and estimated camera
-footprints, and success counts for alternative methods. Choose a location,
+footprints, success counts for alternative methods, and experimental confidence estimates on the adapted method. Choose a location,
 camera pose, damage condition, or navigation method to see how the result
 changes.
 
