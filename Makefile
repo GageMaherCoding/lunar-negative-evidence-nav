@@ -549,3 +549,13 @@ visibility-inspector: visibility-replay second-visibility-replay
 	  --study 'Highland and Reiner (fresh poses)' build/geographic-alignment-replay/data build/visibility-study-replay results/visibility-aware-fusion \
 	  --study 'March Impact (new region)' build/second-geographic-replay/aligned build/second-visibility-replay results/second-geographic-visibility
 	node scripts/test_visibility_inspector.mjs build/visibility-inspector.html
+
+.PHONY: pose-confidence-replay pose-confidence-test
+pose-confidence-test:
+	python3 scripts/test_pose_confidence.py
+
+pose-confidence-replay: pose-confidence-test | build
+	python3 scripts/pose_confidence.py results build/pose-confidence-summary.json
+	cmp results/pose-confidence/confidence-summary.json build/pose-confidence-summary.json
+
+test: pose-confidence-test

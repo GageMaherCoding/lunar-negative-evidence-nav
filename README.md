@@ -123,6 +123,10 @@ A digitally blank column contributes no reliable visual information. The visibil
 
 The fixed visibility-aware system was applied to the two March 17 Impact tiles without tuning any settings. With the adapted detector, correct poses increased from 4/16 to 10/16 under noise and from 2/16 to 10/16 with an obstruction, while remaining 13/16 on original images. The version without detector adaptation improved stressed results but lost one clean success. Missing-crater scoring did not outperform detected-only scoring. [Results and offline replay](docs/second-geographic-visibility-results.md)
 
+### 16. Can missing craters signal an unreliable estimate?
+
+We kept the selected camera location fixed and compared six ways to decide which estimates to distrust. When accepting the same number of estimates (90 of 120 repeated-condition trials), ranking by detected craters alone accepted seven wrong estimates. Adding missing evidence accepted nine wrong estimates. A missing-crater penalty alone accepted 25 wrong estimates. This retrospective comparison does not validate a real-time confidence threshold. [Confidence comparison](docs/pose-confidence-results.md)
+
 ## Reproduce the experiments
 
 The navigation engine uses C++20 and the standard library. Python prepares lunar images and runs the pretrained detector. The core build requires Clang and Make.
