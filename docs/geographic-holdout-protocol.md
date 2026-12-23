@@ -73,3 +73,27 @@ clearly label reanalysis of the same holdout as exploratory.
 These are synthetic camera poses generated from independently captured real
 orbital images, with approximate georeferencing and a flat-map camera model.
 They are not real spacecraft descent imagery or a flight safety assessment.
+
+## Acquisition-only amendment (before any navigation scores)
+All four initial pairs failed coverage checks; see
+[initial acquisition record](../results/geographic-holdout/initial-acquisition.json).
+No holdout navigation had run. We then audited PDS raster header bounds
+with a six-label-pixel margin. A header can cover a chip while some actual
+pixels are invalid, so candidates below are ordered by archive coverage,
+similar opposite signed incidence, and small emission. Try each side in
+the fixed order, using the first that satisfies the same full finite
+coverage, grid/projection and alignment checks; record skipped candidates.
+No tile, test seed, score, threshold, calibration rule or metric changes.
+If each tile cannot be verified after these options, report partial or
+failed acquisition rather than replacing the tile.
+
+| Tile(s) | Pass A order | Pass B order |
+| --- | --- | --- |
+| 199, 214 | M1143819090L, M1128508096L, M151895211L | M1153239715R, M1229745530L, M1137928176R |
+| 369 | M1144964287R, M1114334439R, M1129638457L | M1197927842R, M1182637218R, M1302615763R |
+| 401 | M1145177302R, M1145177302L | M1167561301L, M1167547085R, M1167547085L |
+
+A network/transport failure is not evidence about coverage: abort that
+tile and retry the acquisition rather than silently selecting another
+observation. The final selected pass IDs are frozen in the output manifest
+and provenance before any localization runs.

@@ -1,0 +1,10 @@
+{
+  "confidence_threshold": 0.662857,
+  "tiles": [],
+  "acquisition_failures": {
+    "holdout_highland_199": "ValueError: Crop exceeds the extent of NAC_PHO_E011N1499_M1250914712R",
+    "holdout_highland_214": "ValueError: Crop exceeds the extent of NAC_PHO_E011N1499_M1250914712R",
+    "holdout_march_369": "ValueError: Incomplete nominal reflectance coverage",
+    "holdout_reiner_401": "ValueError: Crop exceeds the extent of NAC_PHO_E074N3010_M1167561301R"
+  }
+}
