@@ -559,3 +559,42 @@ pose-confidence-replay: pose-confidence-test | build
 	cmp results/pose-confidence/confidence-summary.json build/pose-confidence-summary.json
 
 test: pose-confidence-test
+
+.PHONY: spatial-test spatial-replay spatial-sanitize
+spatial-test:
+	python3 scripts/test_spatial_study.py
+	python3 scripts/test_spatial_summary.py
+
+test: spatial-test
+
+# All experiments are replayable from the committed detector circles and
+# checksum-verified map data; only the original detector run needs its model.
+spatial-replay: geographic-alignment-replay second-geographic-replay spatial-test
+	for study in highland_reiner march_impact; do \
+	  if [ "$$study" = highland_reiner ]; then data=build/geographic-alignment-replay/data; count=24; tiles=3; else data=build/second-geographic-replay/aligned; count=16; tiles=2; fi; \
+	  root=build/spatial-replay/$$study; recorded=results/spatial-visibility/$$study; \
+	  ./build/frame_benchmark "$$data" "$$root/column/original" export 20270209 --holdout && \
+	  python3 scripts/spatial_study.py "$$root" "$$count" --replay "$$recorded" || exit 1; \
+	  for variant in column spatial adapted; do for condition in original interior double_noise; do \
+	    if [ "$$variant" = column ]; then mode=--visible; else mode=--spatial; fi; \
+	    ./build/fusion_benchmark "$$data" "$$root/$$variant/$$condition" "$$condition" --seed 20270209 --tiles "$$tiles" "$$mode" && \
+	    cmp "$$recorded/$$variant/$$condition/fusion-cases.csv" "$$root/$$variant/$$condition/fusion-cases.csv" && \
+	    cmp "$$recorded/$$variant/$$condition/visibility-counts.csv" "$$root/$$variant/$$condition/visibility-counts.csv" || exit 1; \
+	    if [ "$$variant" != spatial ]; then cp "$$recorded/$$variant/$$condition/frame-detector-provenance.json" "$$root/$$variant/$$condition/"; fi; \
+	  done; done; \
+	done
+	python3 scripts/summarize_spatial.py build/spatial-replay build/spatial-replay/spatial-summary.json
+	cmp results/spatial-visibility/spatial-summary.json build/spatial-replay/spatial-summary.json
+
+spatial-sanitize: spatial-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_spatial_san
+	for study in highland_reiner march_impact; do \
+	  if [ "$$study" = highland_reiner ]; then data=build/geographic-alignment-replay/data; tiles=3; else data=build/second-geographic-replay/aligned; tiles=2; fi; \
+	  root=build/spatial-replay/$$study; recorded=results/spatial-visibility/$$study; \
+	  for variant in column spatial adapted; do for condition in original interior double_noise; do \
+	    if [ "$$variant" = column ]; then mode=--visible; else mode=--spatial; fi; \
+	    ./build/fusion_spatial_san "$$data" "$$root/$$variant/$$condition" "$$condition" --seed 20270209 --tiles "$$tiles" "$$mode" && \
+	    cmp "$$recorded/$$variant/$$condition/fusion-cases.csv" "$$root/$$variant/$$condition/fusion-cases.csv" && \
+	    cmp "$$recorded/$$variant/$$condition/visibility-counts.csv" "$$root/$$variant/$$condition/visibility-counts.csv" || exit 1; \
+	  done; done; \
+	done
