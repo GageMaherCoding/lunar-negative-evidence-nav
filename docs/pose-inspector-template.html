@@ -49,14 +49,15 @@ return {pose.center_x + pose.scale * (r.cos * dx - r.sin * dy),
         pose.center_y + pose.scale * (r.sin * dx + r.cos * dy)};</pre><p>The observed hard-case failures are not hidden. The image search refines five separated candidates per metric. The crater search instead generates poses from two observed/catalog crater correspondences, and the hybrid can fall back to image matching. The inspector displays recorded results; no JavaScript estimator is substituted for the C++ implementation.</p></section>
 <script>
 const DATA=/*POSE_DATA*/;
-const names={controlled:"Apollo 17 tile 22 · opposite sun",controlled_same_sun:"Apollo 17 tile 22 · similar sun",controlled_tile59:"Apollo 17 tile 59 · opposite sun",controlled_king:"King Ejecta · transfer pilot"};
+const names={controlled:"Apollo 17 tile 22 · opposite sun",controlled_same_sun:"Apollo 17 tile 22 · similar sun",controlled_tile59:"Apollo 17 tile 59 · opposite sun",controlled_king:"King Ejecta · transfer pilot",holdout_highland_199:"Highland Photom · tile 199",holdout_highland_214:"Highland Photom · tile 214",holdout_march_369:"March 17 impact",holdout_reiner_401:"Reiner Gamma"};
 const pixelMethods={intensity_ncc:"Intensity NCC",gradient_magnitude_ncc:"Gradient magnitude",unsigned_gradient:"Unsigned gradient",translation_only:"Translation only"};
 const hybridMethods={image:"Image only",geometry_fallback:"Geometry + fallback",positive_fallback:"Positive + fallback",all_fallback:"Misses + fallback",latent_fallback:"Latent + fallback",nominal_veto:"Nominal miss veto",latent_veto:"Latent miss veto"};
 const frameMethods=Object.fromEntries(Object.entries(hybridMethods).filter(([k])=>k!=="latent_fallback"));
 const $=id=>document.getElementById(id);
 function option(el,v,t){const o=document.createElement("option");o.value=v;o.textContent=t;el.append(o);}
 for(const p of DATA.pairs)option($("pair"),p.pair,names[p.pair]||p.pair);
-for(const [key,label] of Object.entries({hybrid_nominal:"Hybrid · nominal",hybrid_thinned:"Hybrid · missed detections",hybrid_thinned_clutter:"Hybrid · misses + clutter",frame_original_archived:"Frame pilot · archived boxes",frame_original_frame:"Frame pilot · actual inference",frame_resized_archived:"Scale ablation · archived boxes",frame_resized_frame:"Scale ablation · resized input",frame_native_frame:"Scale ablation · native padded input"})){
+for(const option of [...$("condition").options])if(!DATA.rows[option.value])option.remove();
+for(const [key,label] of Object.entries({frame_geographic_frame:"New geographic sites · actual detector",frame_geographic_archived:"New geographic sites · archived detections",hybrid_nominal:"Hybrid · nominal",hybrid_thinned:"Hybrid · missed detections",hybrid_thinned_clutter:"Hybrid · misses + clutter",frame_original_archived:"Frame pilot · archived boxes",frame_original_frame:"Frame pilot · actual inference",frame_resized_archived:"Scale ablation · archived boxes",frame_resized_frame:"Scale ablation · resized input",frame_native_frame:"Scale ablation · native padded input"})){
  if(DATA.rows[key])option($("condition"),key,label);
 }
 function hybrid(){return $("condition").value.startsWith("hybrid_");}
@@ -72,7 +73,8 @@ function configure(){
  const methods=currentMethods();
  $("method").value=oldMethod in methods?oldMethod:(hybrid()||frameMode())?"nominal_veto":"unsigned_gradient";
 }
-if(DATA.rows.frame_native_frame)$("condition").value="frame_native_frame";
+if(DATA.rows.frame_geographic_frame)$("condition").value="frame_geographic_frame";
+else if(DATA.rows.frame_native_frame)$("condition").value="frame_native_frame";
 else if(DATA.rows.hybrid_nominal)$("condition").value="hybrid_nominal";
 configure();
 const images=new Map();
@@ -118,7 +120,7 @@ async function render(){
    const v=Number(r[k])*factor;$(id).textContent=v.toFixed(1)+suffix;$(id).className=v<=limit?"ok":"bad";
  }
  const ok=r.joint_success==="1";$("verdict").textContent=ok?"Joint pose correct":"Joint pose incorrect";$("verdict").className=ok?"ok":"bad";
- $("coordinates").textContent="Estimated center ("+pred[0]+", "+pred[1]+"), roll "+pred[2]+"°, scale "+pred[3]+" map px / camera px.";
+ $("coordinates").textContent="Estimated center ("+pred[0]+", "+pred[1]+"), roll "+pred[2]+"°, scale "+pred[3]+" map px / camera px."+(meta.map_m_per_px?" Center error: "+(Number(r.center_error_px)*meta.map_m_per_px).toFixed(1)+" m.":"");
  const evidence=$("evidence");
  if(hybrid()||frameMode()){
    const tail=r.nominal_tail===""?"No crater candidate":"Matched "+r.positive_matched+" / "+r.positive_expected+" expected · count tail "+Number(r.nominal_tail).toFixed(3)+" (nominal), "+Number(r.latent_tail).toFixed(3)+" (latent)";

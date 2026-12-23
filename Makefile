@@ -354,3 +354,30 @@ frame-calibration-data-sanitize: frame-calibration-replay
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FRAME_CALIBRATION_SOURCES) -o build/frame_calibration_san
 	./build/frame_calibration_san data build/frames build/calibrated-frames
 	for kind in labels models cases factorial; do cmp results/frame-calibration/frame-calibration-$$kind.csv build/calibrated-frames/frame-calibration-$$kind.csv || exit 1; done
+
+# Independent geographic transfer test; the five archived Apollo development
+# passes remain the sole fitting data. Acquisition writes ignored files only.
+HOLDOUT = build/geographic-holdout
+HOLDOUT_SEED = 20270203
+MODEL_PROJECT = ../lunar-crater-illumination
+.PHONY: geographic-acquire geographic-export geographic-evaluate geographic-replay
+geographic-acquire:
+	$(MODEL_PROJECT)/.venv/bin/python scripts/prepare_geographic_holdout.py $(MODEL_PROJECT) data $(HOLDOUT)/data
+
+geographic-export: build/frame_benchmark
+	./build/frame_benchmark $(HOLDOUT)/data $(HOLDOUT)/frames export $(HOLDOUT_SEED) --holdout
+
+geographic-evaluate:
+	./build/frame_benchmark $(HOLDOUT)/data $(HOLDOUT)/frames evaluate $(HOLDOUT_SEED) --holdout
+	python3 scripts/summarize_frame_detector.py $(HOLDOUT)/frames $(HOLDOUT)/frames/frame-summary.json --holdout-manifest $(HOLDOUT)/data/manifest.tsv
+
+geographic-replay: geographic-export
+	python3 scripts/infer_frame_detections.py $(HOLDOUT)/frames --replay results/geographic-holdout/frame-observations.csv --expected-count $$(($$(wc -l < $(HOLDOUT)/frames/frames.csv) - 1))
+	cp results/geographic-holdout/frame-observations.csv results/geographic-holdout/frame-detector-provenance.json $(HOLDOUT)/frames/
+	$(MAKE) geographic-evaluate
+	cmp results/geographic-holdout/frame-cases.csv $(HOLDOUT)/frames/frame-cases.csv
+	cmp results/geographic-holdout/frame-summary.json $(HOLDOUT)/frames/frame-summary.json
+
+.PHONY: geographic-inspector
+geographic-inspector:
+	python3 scripts/build_pose_inspector.py $(HOLDOUT)/data $(HOLDOUT)/frames docs/pose-inspector-template.html $(HOLDOUT)/inspector.html --geographic

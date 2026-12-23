@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 from time import perf_counter
@@ -24,11 +25,13 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def frames(directory):
+def frames(directory, expected_count=32):
     with (directory / "frames.csv").open(newline="") as source:
         names = [r["frame"] for r in csv.DictReader(source)]
-    if len(names) != 32 or len(set(names)) != 32:
-        raise ValueError("Expected 32 unique frame IDs")
+    if expected_count < 1 or len(names) != expected_count or len(set(names)) != expected_count:
+        raise ValueError(f"Expected {expected_count} unique frame IDs")
+    if any(not re.fullmatch(r"[A-Za-z0-9_-]+", name) for name in names):
+        raise ValueError("Invalid frame ID")
     return names
 
 
@@ -59,7 +62,7 @@ def write_circles(directory,name,circles):
     (directory/f"{name}.tsv").write_text("".join("\t".join(row)+"\n" for row in circles))
 
 
-def infer(directory,source,native=False):
+def infer(directory,source,native=False,expected_count=32):
     # The existing local model and package environment are reused, not downloaded.
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ.setdefault("HF_HOME",str(source/"work/huggingface"))
@@ -72,7 +75,7 @@ def infer(directory,source,native=False):
 
     checkpoint=source/"work/model/NAC_ni_lfm_ps8_s44.ckpt"
     config=source/"work/model/backbone.yaml"
-    names=frames(directory)
+    names=frames(directory,expected_count)
     torch.set_num_threads(4)
     model=load_model(checkpoint,config)
     print("Cached detector loaded",flush=True)
@@ -113,8 +116,8 @@ def infer(directory,source,native=False):
     (directory/"frame-detector-provenance.json").write_text(json.dumps(meta,indent=2)+"\n")
 
 
-def replay(directory,observations):
-    names=frames(directory)
+def replay(directory,observations,expected_count=32):
+    names=frames(directory,expected_count)
     circles={name:[] for name in names}
     with observations.open(newline="") as source:
         for row in csv.DictReader(source):
@@ -129,10 +132,11 @@ def main():
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--model-project",type=Path)
     group.add_argument("--replay",type=Path)
+    parser.add_argument("--expected-count", type=int, default=32)
     parser.add_argument("--native-pad",action="store_true",help="Keep native 96px scale in 256px constant padding")
     args=parser.parse_args()
-    if args.model_project:infer(args.directory.resolve(),args.model_project.resolve(),args.native_pad)
-    else:replay(args.directory,args.replay)
+    if args.model_project:infer(args.directory.resolve(),args.model_project.resolve(),args.native_pad,args.expected_count)
+    else:replay(args.directory,args.replay,args.expected_count)
 
 
 if __name__=="__main__":

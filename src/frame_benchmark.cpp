@@ -88,14 +88,16 @@ void evaluate(const Pair& pair,char side,const Fitted& fitted,const std::filesys
 }
 
 int main(int argc,char** argv) {
-    if(argc!=4 && argc!=5){std::cerr<<"Usage: frame_benchmark DATA_DIRECTORY FRAME_DIRECTORY export|evaluate [SEED]\n";return 2;}
+    if(argc<4 || argc>6){std::cerr<<"Usage: frame_benchmark DATA_DIRECTORY FRAME_DIRECTORY export|evaluate [SEED [--holdout]]\n";return 2;}
     try {
         std::uint64_t seed=default_seed;
-        if(argc==5) {
+        if(argc>=5) {
             const std::string_view value=argv[4];
             const auto parsed=std::from_chars(value.data(),value.data()+value.size(),seed);
             if(parsed.ec!=std::errc{}||parsed.ptr!=value.data()+value.size())throw std::invalid_argument("invalid seed");
         }
+        const bool holdout=argc==6;
+        if(holdout&&std::string_view(argv[5])!="--holdout")throw std::invalid_argument("unexpected option");
         const std::filesystem::path data=argv[1],directory=argv[2];
         const std::string_view mode=argv[3];
         if(mode!="export"&&mode!="evaluate")throw std::invalid_argument("mode must be export or evaluate");
@@ -105,12 +107,16 @@ int main(int argc,char** argv) {
         for(const auto& spec:lunar::read_manifest(data))pairs.push_back({spec,lunar::load_pass(data,spec,'a'),lunar::load_pass(data,spec,'b')});
         const auto fitted=lunar::experiment::fit_development(pairs);
         if(fitted.training_samples!=456||fitted.training_passes!=5)throw std::runtime_error("unexpected calibration data");
+        const auto selected=[holdout](const Pair& pair){return !holdout||
+            (pair.spec.split=="transfer"&&pair.spec.name.starts_with("holdout_"));};
+        if(std::none_of(pairs.begin(),pairs.end(),selected))throw std::runtime_error("no selected evaluation pairs");
         std::ofstream out(directory/(exporting?"frames.csv":"frame-cases.csv"));
         if(!out)throw std::runtime_error("cannot create result manifest");
         out<<std::setprecision(12);
         if(exporting)out<<"frame,pair,query_side,trial\n";
         else out<<"pair,split,query_side,trial,observation_source,method,true_x,true_y,true_roll,true_scale,observed,candidates,oracle_joint,positive_matched,positive_expected,nominal_tail,latent_tail,source,pred_x,pred_y,pred_roll,pred_scale,center_error_px,roll_error_deg,relative_scale_error,joint_success\n";
         for(const auto& pair:pairs) {
+            if(!selected(pair))continue;
             evaluate(pair,'a',fitted,directory,exporting,out,seed);evaluate(pair,'b',fitted,directory,exporting,out,seed);
             std::cout<<(exporting?"Exported ":"Evaluated ")<<pair.spec.name<<'\n';
         }

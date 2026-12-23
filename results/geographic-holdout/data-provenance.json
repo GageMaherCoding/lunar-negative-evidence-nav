@@ -1,0 +1,1554 @@
+{
+  "confidence_threshold": 0.662857,
+  "tiles": [
+    {
+      "name": "holdout_highland_199",
+      "tile_id": 199,
+      "split": "official SomBench test; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_test.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_HLNDPHOTOM2_PHO_E011N1499__standard_box3__r0_c0.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E011N1499",
+      "geotransform": [
+        -918233.8,
+        1.1,
+        0.0,
+        35761.0,
+        0.0,
+        -1.1
+      ],
+      "integration_cell_m": 1.2,
+      "label_source_pearson_r": 0.9998465586186815,
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E011N1499_M1143819090L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E011N1499/NAC_PHO_E011N1499_M1143819090L.IMG",
+          "width": 6901,
+          "height": 55555,
+          "record_bytes": 27604,
+          "data_offset": 27604,
+          "left_m": -920238.0000000001,
+          "top_m": 64728.40000000001,
+          "resolution_m": 1.1,
+          "projection_latitude_deg": 1.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -56.08,
+            "emission_deg": 1.99,
+            "phase_deg": 54.09
+          },
+          "alignment": {
+            "signed_gradient": {
+              "method": "Patch correlation of east-west signed gradients after allowing contrast reversal",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 9,
+              "landmarks_passing_quality_checks": 1,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 126,
+                  "reference_y_px": 81,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 3,
+                  "gradient_correlation_at_best": 0.469602103075481,
+                  "gradient_correlation_at_zero": -0.07753989963835234,
+                  "best_minus_nonadjacent_runner_up": 0.002385896593063652,
+                  "annotation_id": 25482
+                },
+                {
+                  "reference_x_px": 65,
+                  "reference_y_px": 128,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 5,
+                  "gradient_correlation_at_best": 0.10068313073520871,
+                  "gradient_correlation_at_zero": -0.3907709493084637,
+                  "best_minus_nonadjacent_runner_up": 0.055142336706546516,
+                  "annotation_id": 25486
+                },
+                {
+                  "reference_x_px": 221,
+                  "reference_y_px": 20,
+                  "alternate_dx_px": 4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.9715871292038987,
+                  "gradient_correlation_at_zero": -0.16883961520587362,
+                  "best_minus_nonadjacent_runner_up": 0.14756116651626716,
+                  "annotation_id": 25552
+                },
+                {
+                  "reference_x_px": 199,
+                  "reference_y_px": 87,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.8814587758813759,
+                  "gradient_correlation_at_zero": -0.3056116859389753,
+                  "best_minus_nonadjacent_runner_up": 0.12593821628482404,
+                  "annotation_id": 25553
+                },
+                {
+                  "reference_x_px": 165,
+                  "reference_y_px": 103,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.7499262416571162,
+                  "gradient_correlation_at_zero": -0.5747288973934126,
+                  "best_minus_nonadjacent_runner_up": 0.030875110698987962,
+                  "annotation_id": 25510
+                },
+                {
+                  "reference_x_px": 75,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -3,
+                  "gradient_correlation_at_best": 0.35775108889969104,
+                  "gradient_correlation_at_zero": -0.518841753729843,
+                  "best_minus_nonadjacent_runner_up": 0.03012541407673941,
+                  "annotation_id": 25483
+                },
+                {
+                  "reference_x_px": 229,
+                  "reference_y_px": 220,
+                  "alternate_dx_px": -4,
+                  "alternate_dy_px": 2,
+                  "gradient_correlation_at_best": 0.37996890230697367,
+                  "gradient_correlation_at_zero": -0.2636813790577788,
+                  "best_minus_nonadjacent_runner_up": 0.01838204976145802,
+                  "annotation_id": 25484
+                },
+                {
+                  "reference_x_px": 147,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": -4,
+                  "alternate_dy_px": 2,
+                  "gradient_correlation_at_best": 0.3200392870893532,
+                  "gradient_correlation_at_zero": -0.201163499785341,
+                  "best_minus_nonadjacent_runner_up": 0.029926854810270354,
+                  "annotation_id": 25532
+                },
+                {
+                  "reference_x_px": 62,
+                  "reference_y_px": 195,
+                  "alternate_dx_px": 0,
+                  "alternate_dy_px": 5,
+                  "gradient_correlation_at_best": 0.2877296606676088,
+                  "gradient_correlation_at_zero": 0.04916267427405137,
+                  "best_minus_nonadjacent_runner_up": 0.06775948079267308,
+                  "annotation_id": 25541
+                }
+              ]
+            },
+            "magnitude_gradient": {
+              "method": "Gradient-magnitude patch correlation on one large labeled crater rim per 64-pixel cell",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 9,
+              "landmarks_passing_quality_checks": 4,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 126,
+                  "reference_y_px": 81,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.4230473636557332,
+                  "gradient_correlation_at_zero": 0.026428815850195,
+                  "best_minus_nonadjacent_runner_up": 0.040174518613264654,
+                  "annotation_id": 25482
+                },
+                {
+                  "reference_x_px": 65,
+                  "reference_y_px": 128,
+                  "alternate_dx_px": 2,
+                  "alternate_dy_px": -3,
+                  "gradient_correlation_at_best": 0.41580044050797815,
+                  "gradient_correlation_at_zero": 0.28480685997875194,
+                  "best_minus_nonadjacent_runner_up": 0.03259865762370362,
+                  "annotation_id": 25486
+                },
+                {
+                  "reference_x_px": 221,
+                  "reference_y_px": 20,
+                  "alternate_dx_px": 4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.9021402270272973,
+                  "gradient_correlation_at_zero": -0.1913129994112833,
+                  "best_minus_nonadjacent_runner_up": 0.37400996304740486,
+                  "annotation_id": 25552
+                },
+                {
+                  "reference_x_px": 199,
+                  "reference_y_px": 87,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.7586764281300994,
+                  "gradient_correlation_at_zero": -0.04653276889458956,
+                  "best_minus_nonadjacent_runner_up": 0.2599953255645398,
+                  "annotation_id": 25553
+                },
+                {
+                  "reference_x_px": 165,
+                  "reference_y_px": 103,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 2,
+                  "gradient_correlation_at_best": 0.5765185369490688,
+                  "gradient_correlation_at_zero": 0.25069463516120805,
+                  "best_minus_nonadjacent_runner_up": 0.06158161339709156,
+                  "annotation_id": 25510
+                },
+                {
+                  "reference_x_px": 75,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.3499052670993944,
+                  "gradient_correlation_at_zero": 0.08740124870592741,
+                  "best_minus_nonadjacent_runner_up": 0.10368912310915218,
+                  "annotation_id": 25483
+                },
+                {
+                  "reference_x_px": 229,
+                  "reference_y_px": 220,
+                  "alternate_dx_px": 4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.3604229003666073,
+                  "gradient_correlation_at_zero": -0.005035648797556425,
+                  "best_minus_nonadjacent_runner_up": 0.039320690780845546,
+                  "annotation_id": 25484
+                },
+                {
+                  "reference_x_px": 147,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": 3,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.42131914234603407,
+                  "gradient_correlation_at_zero": 0.038942050585135266,
+                  "best_minus_nonadjacent_runner_up": 0.10584942328791119,
+                  "annotation_id": 25532
+                },
+                {
+                  "reference_x_px": 62,
+                  "reference_y_px": 195,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.3196718226201596,
+                  "gradient_correlation_at_zero": -0.056062573592562406,
+                  "best_minus_nonadjacent_runner_up": 0.07254506165997981,
+                  "annotation_id": 25541
+                }
+              ],
+              "median_alternate_offset_xy_px": [
+                3.5,
+                0.0
+              ],
+              "offset_q1_q3_xy_px": [
+                [
+                  2.75,
+                  -0.75
+                ],
+                [
+                  4.0,
+                  0.0
+                ]
+              ],
+              "max_l2_alternate_offset_px": 4.0,
+              "shifted_variant_source_sampling_offset_xy_px": [
+                4,
+                0
+              ],
+              "shifted_variant_shift_in_content_xy_px": [
+                -4,
+                0
+              ],
+              "shifted_variant_residual_median_px": 0.5,
+              "shifted_variant_residual_max_px": 3.605551275463989,
+              "leave_one_landmark_out_residual_median_px": 1.0,
+              "leave_one_landmark_out_residual_max_px": 3.605551275463989
+            },
+            "source_sampling_offset_xy_px": [
+              0,
+              0
+            ],
+            "verified_from_image_landmarks": false,
+            "match_methods_agree": false,
+            "basis": "Nominal archive map projection"
+          },
+          "catalog_count": 103,
+          "coverage_pixels": 65536,
+          "rejected": [],
+          "filtered_detections": 105
+        },
+        "b": {
+          "product_id": "NAC_PHO_E011N1499_M1153239715R",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E011N1499/NAC_PHO_E011N1499_M1153239715R.IMG",
+          "width": 7292,
+          "height": 58278,
+          "record_bytes": 29168,
+          "data_offset": 29168,
+          "left_m": -922620.6000000001,
+          "top_m": 65645.8,
+          "resolution_m": 1.1,
+          "projection_latitude_deg": 1.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": 56.54,
+            "emission_deg": 0.54,
+            "phase_deg": 57.08
+          },
+          "alignment": {
+            "signed_gradient": {
+              "method": "Patch correlation of east-west signed gradients after allowing contrast reversal",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 9,
+              "landmarks_passing_quality_checks": 1,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 126,
+                  "reference_y_px": 81,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 3,
+                  "gradient_correlation_at_best": 0.49827016771488725,
+                  "gradient_correlation_at_zero": -0.02118157635284321,
+                  "best_minus_nonadjacent_runner_up": 0.004584900816431925,
+                  "annotation_id": 25482
+                },
+                {
+                  "reference_x_px": 65,
+                  "reference_y_px": 128,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 5,
+                  "gradient_correlation_at_best": 0.12065461587826068,
+                  "gradient_correlation_at_zero": -0.32786881578948085,
+                  "best_minus_nonadjacent_runner_up": 0.06731600795270955,
+                  "annotation_id": 25486
+                },
+                {
+                  "reference_x_px": 221,
+                  "reference_y_px": 20,
+                  "alternate_dx_px": 4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.9316991848079401,
+                  "gradient_correlation_at_zero": -0.10399444306378117,
+                  "best_minus_nonadjacent_runner_up": 0.12695069209205678,
+                  "annotation_id": 25552
+                },
+                {
+                  "reference_x_px": 199,
+                  "reference_y_px": 87,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.8495136327545296,
+                  "gradient_correlation_at_zero": -0.3441831580753742,
+                  "best_minus_nonadjacent_runner_up": 0.08413846009143355,
+                  "annotation_id": 25553
+                },
+                {
+                  "reference_x_px": 165,
+                  "reference_y_px": 103,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.727898939968828,
+                  "gradient_correlation_at_zero": -0.5571700836248787,
+                  "best_minus_nonadjacent_runner_up": 0.046252421851786574,
+                  "annotation_id": 25510
+                },
+                {
+                  "reference_x_px": 75,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.3418459994882124,
+                  "gradient_correlation_at_zero": -0.5344669607804171,
+                  "best_minus_nonadjacent_runner_up": 0.00760621534674405,
+                  "annotation_id": 25483
+                },
+                {
+                  "reference_x_px": 229,
+                  "reference_y_px": 220,
+                  "alternate_dx_px": -3,
+                  "alternate_dy_px": 5,
+                  "gradient_correlation_at_best": 0.40884783108983336,
+                  "gradient_correlation_at_zero": -0.23027772648008019,
+                  "best_minus_nonadjacent_runner_up": 0.00552814212880004,
+                  "annotation_id": 25484
+                },
+                {
+                  "reference_x_px": 147,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": -4,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.32652431907329493,
+                  "gradient_correlation_at_zero": -0.1659127828553302,
+                  "best_minus_nonadjacent_runner_up": 0.03164809323000306,
+                  "annotation_id": 25532
+                },
+                {
+                  "reference_x_px": 62,
+                  "reference_y_px": 195,
+                  "alternate_dx_px": 1,
+                  "alternate_dy_px": 5,
+                  "gradient_correlation_at_best": 0.3239073059290433,
+                  "gradient_correlation_at_zero": 0.08306117288790663,
+                  "best_minus_nonadjacent_runner_up": 0.08428057608399886,
+                  "annotation_id": 25541
+                }
+              ]
+            },
+            "magnitude_gradient": {
+              "method": "Gradient-magnitude patch correlation on one large labeled crater rim per 64-pixel cell",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 9,
+              "landmarks_passing_quality_checks": 1,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 126,
+                  "reference_y_px": 81,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.42012068754224086,
+                  "gradient_correlation_at_zero": 0.035788597555970116,
+                  "best_minus_nonadjacent_runner_up": 0.044795736969977906,
+                  "annotation_id": 25482
+                },
+                {
+                  "reference_x_px": 65,
+                  "reference_y_px": 128,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.3509279003800794,
+                  "gradient_correlation_at_zero": 0.2759282271674476,
+                  "best_minus_nonadjacent_runner_up": 0.005819980868283781,
+                  "annotation_id": 25486
+                },
+                {
+                  "reference_x_px": 221,
+                  "reference_y_px": 20,
+                  "alternate_dx_px": 4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.8063647743152956,
+                  "gradient_correlation_at_zero": -0.17412094793055313,
+                  "best_minus_nonadjacent_runner_up": 0.3177806495028181,
+                  "annotation_id": 25552
+                },
+                {
+                  "reference_x_px": 199,
+                  "reference_y_px": 87,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.7174607022456185,
+                  "gradient_correlation_at_zero": 0.007723987492025304,
+                  "best_minus_nonadjacent_runner_up": 0.17678791980810726,
+                  "annotation_id": 25553
+                },
+                {
+                  "reference_x_px": 165,
+                  "reference_y_px": 103,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 2,
+                  "gradient_correlation_at_best": 0.521768485349706,
+                  "gradient_correlation_at_zero": 0.22790714326052253,
+                  "best_minus_nonadjacent_runner_up": 0.07331275913650398,
+                  "annotation_id": 25510
+                },
+                {
+                  "reference_x_px": 75,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.23654686170591216,
+                  "gradient_correlation_at_zero": 0.1227471513326059,
+                  "best_minus_nonadjacent_runner_up": 0.05479992278205115,
+                  "annotation_id": 25483
+                },
+                {
+                  "reference_x_px": 229,
+                  "reference_y_px": 220,
+                  "alternate_dx_px": 4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.29790131112356416,
+                  "gradient_correlation_at_zero": -0.07864996354734578,
+                  "best_minus_nonadjacent_runner_up": 0.033109323022675385,
+                  "annotation_id": 25484
+                },
+                {
+                  "reference_x_px": 147,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": 3,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.34353421986533894,
+                  "gradient_correlation_at_zero": -0.022864641470036605,
+                  "best_minus_nonadjacent_runner_up": 0.06872034975713098,
+                  "annotation_id": 25532
+                },
+                {
+                  "reference_x_px": 62,
+                  "reference_y_px": 195,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.3205937781961315,
+                  "gradient_correlation_at_zero": -0.07389335001783591,
+                  "best_minus_nonadjacent_runner_up": 0.07344303480713477,
+                  "annotation_id": 25541
+                }
+              ]
+            },
+            "source_sampling_offset_xy_px": [
+              0,
+              0
+            ],
+            "verified_from_image_landmarks": false,
+            "match_methods_agree": false,
+            "basis": "Nominal archive map projection"
+          },
+          "catalog_count": 103,
+          "coverage_pixels": 65536,
+          "rejected": [],
+          "filtered_detections": 87
+        }
+      },
+      "file_sha256": {
+        "a.pgm": "a4cacbeecc459fa58c670f6623128626aa9b959cfe15f8f9306ca0b5bc5fe181",
+        "a_catalog.tsv": "b0244fca18f7faa123e72aa5904471938ae9ad860f4579ea014e90e7fcfee17e",
+        "a_detections.tsv": "0b522b04f104c3b63529548b7c8d91eda115c490148cb217c461e03f9787b95e",
+        "a_input.npy": "ec167982f94b8aba1f23a961c1927bb824a8f6f0bd2945af668bb15bda4e493d",
+        "b.pgm": "bdb9bd276ea49860e955c82956be3dc5909c376b2988d3a3ae21ce8d8076d1ee",
+        "b_catalog.tsv": "12ab5f1ab577d29a5fd8fd19fccb6192386d98fcb64ab5f7808d6c4ea1aa776a",
+        "b_detections.tsv": "997c5afb634fdb2e0295ff81bb490b77deca59693f69c624d3ce31e41e736382",
+        "b_input.npy": "f911c4f1d582473c33a7b120ea950cf6d1e8df1ccedc8f92cfa9da9f57a3f1a2"
+      }
+    },
+    {
+      "name": "holdout_highland_214",
+      "tile_id": 214,
+      "split": "official SomBench test; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_test.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_HLNDPHOTOM2_PHO_E011N1499__standard_box3__r676_c676.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E011N1499",
+      "geotransform": [
+        -917490.2000000001,
+        1.1,
+        0.0,
+        35017.4,
+        0.0,
+        -1.1
+      ],
+      "integration_cell_m": 1.2,
+      "label_source_pearson_r": 0.9998788625648173,
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E011N1499_M1143819090L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E011N1499/NAC_PHO_E011N1499_M1143819090L.IMG",
+          "width": 6901,
+          "height": 55555,
+          "record_bytes": 27604,
+          "data_offset": 27604,
+          "left_m": -920238.0000000001,
+          "top_m": 64728.40000000001,
+          "resolution_m": 1.1,
+          "projection_latitude_deg": 1.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -56.08,
+            "emission_deg": 1.99,
+            "phase_deg": 54.09
+          },
+          "alignment": {
+            "signed_gradient": {
+              "method": "Patch correlation of east-west signed gradients after allowing contrast reversal",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 11,
+              "landmarks_passing_quality_checks": 0,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 167,
+                  "reference_y_px": 65,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.62462680448423,
+                  "gradient_correlation_at_zero": -0.11131969879406403,
+                  "best_minus_nonadjacent_runner_up": 0.07147473769294699,
+                  "annotation_id": 27983
+                },
+                {
+                  "reference_x_px": 180,
+                  "reference_y_px": 158,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.7165163275132741,
+                  "gradient_correlation_at_zero": -0.011672261488964157,
+                  "best_minus_nonadjacent_runner_up": 0.05217927512706255,
+                  "annotation_id": 27951
+                },
+                {
+                  "reference_x_px": 92,
+                  "reference_y_px": 197,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.889112892496705,
+                  "gradient_correlation_at_zero": -0.24356868803365966,
+                  "best_minus_nonadjacent_runner_up": 0.0803232307601327,
+                  "annotation_id": 27955
+                },
+                {
+                  "reference_x_px": 224,
+                  "reference_y_px": 142,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5628557417729904,
+                  "gradient_correlation_at_zero": -0.2564870708486543,
+                  "best_minus_nonadjacent_runner_up": 0.05529652497629933,
+                  "annotation_id": 27971
+                },
+                {
+                  "reference_x_px": 33,
+                  "reference_y_px": 238,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.9612309112406734,
+                  "gradient_correlation_at_zero": -0.46445964049053823,
+                  "best_minus_nonadjacent_runner_up": 0.1834558168249787,
+                  "annotation_id": 27990
+                },
+                {
+                  "reference_x_px": 28,
+                  "reference_y_px": 34,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 2,
+                  "gradient_correlation_at_best": 0.35372897464322944,
+                  "gradient_correlation_at_zero": -0.2699344063900239,
+                  "best_minus_nonadjacent_runner_up": 0.02562590597679365,
+                  "annotation_id": 27996
+                },
+                {
+                  "reference_x_px": 194,
+                  "reference_y_px": 124,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.5578117312718971,
+                  "gradient_correlation_at_zero": -0.5351113668026223,
+                  "best_minus_nonadjacent_runner_up": 0.04117481879981366,
+                  "annotation_id": 27992
+                },
+                {
+                  "reference_x_px": 108,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.9394946466167868,
+                  "gradient_correlation_at_zero": -0.4136950851674492,
+                  "best_minus_nonadjacent_runner_up": 0.159260296284768,
+                  "annotation_id": 27954
+                },
+                {
+                  "reference_x_px": 153,
+                  "reference_y_px": 55,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.7290196371757739,
+                  "gradient_correlation_at_zero": -0.2563353073172418,
+                  "best_minus_nonadjacent_runner_up": 0.04294343350154517,
+                  "annotation_id": 27978
+                },
+                {
+                  "reference_x_px": 73,
+                  "reference_y_px": 115,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.6222299032943731,
+                  "gradient_correlation_at_zero": -0.20515421304622355,
+                  "best_minus_nonadjacent_runner_up": 0.10530152500051104,
+                  "annotation_id": 27998
+                },
+                {
+                  "reference_x_px": 44,
+                  "reference_y_px": 79,
+                  "alternate_dx_px": -2,
+                  "alternate_dy_px": 5,
+                  "gradient_correlation_at_best": 0.1544063991099796,
+                  "gradient_correlation_at_zero": 0.0061634576849644105,
+                  "best_minus_nonadjacent_runner_up": 0.006918088624005836,
+                  "annotation_id": 28000
+                }
+              ]
+            },
+            "magnitude_gradient": {
+              "method": "Gradient-magnitude patch correlation on one large labeled crater rim per 64-pixel cell",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 11,
+              "landmarks_passing_quality_checks": 0,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 167,
+                  "reference_y_px": 65,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5792344601140331,
+                  "gradient_correlation_at_zero": 0.06059538180193666,
+                  "best_minus_nonadjacent_runner_up": 0.09219028610513308,
+                  "annotation_id": 27983
+                },
+                {
+                  "reference_x_px": 180,
+                  "reference_y_px": 158,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.654985406571035,
+                  "gradient_correlation_at_zero": 0.02903782664383595,
+                  "best_minus_nonadjacent_runner_up": 0.09604794036997877,
+                  "annotation_id": 27951
+                },
+                {
+                  "reference_x_px": 92,
+                  "reference_y_px": 197,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.7918601489905757,
+                  "gradient_correlation_at_zero": 0.12070301062610318,
+                  "best_minus_nonadjacent_runner_up": 0.19746744426783636,
+                  "annotation_id": 27955
+                },
+                {
+                  "reference_x_px": 224,
+                  "reference_y_px": 142,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5510194538570129,
+                  "gradient_correlation_at_zero": 0.13739079059654838,
+                  "best_minus_nonadjacent_runner_up": 0.11607887724089877,
+                  "annotation_id": 27971
+                },
+                {
+                  "reference_x_px": 33,
+                  "reference_y_px": 238,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.9074007897817574,
+                  "gradient_correlation_at_zero": 0.21856458091822326,
+                  "best_minus_nonadjacent_runner_up": 0.36397221483190545,
+                  "annotation_id": 27990
+                },
+                {
+                  "reference_x_px": 28,
+                  "reference_y_px": 34,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.4369890994036286,
+                  "gradient_correlation_at_zero": 0.03803479389264645,
+                  "best_minus_nonadjacent_runner_up": 0.03692934578207008,
+                  "annotation_id": 27996
+                },
+                {
+                  "reference_x_px": 194,
+                  "reference_y_px": 124,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 2,
+                  "gradient_correlation_at_best": 0.5176250633950438,
+                  "gradient_correlation_at_zero": 0.25819975197454814,
+                  "best_minus_nonadjacent_runner_up": 0.12161485058501087,
+                  "annotation_id": 27992
+                },
+                {
+                  "reference_x_px": 108,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.9128201638069978,
+                  "gradient_correlation_at_zero": 0.22673982124372746,
+                  "best_minus_nonadjacent_runner_up": 0.2698124160986445,
+                  "annotation_id": 27954
+                },
+                {
+                  "reference_x_px": 153,
+                  "reference_y_px": 55,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.6718632185268413,
+                  "gradient_correlation_at_zero": -0.025951008271846095,
+                  "best_minus_nonadjacent_runner_up": 0.08352219157183594,
+                  "annotation_id": 27978
+                },
+                {
+                  "reference_x_px": 73,
+                  "reference_y_px": 115,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.6217999143233982,
+                  "gradient_correlation_at_zero": 0.19503958015519696,
+                  "best_minus_nonadjacent_runner_up": 0.14924756566390424,
+                  "annotation_id": 27998
+                },
+                {
+                  "reference_x_px": 44,
+                  "reference_y_px": 79,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.3722070413662583,
+                  "gradient_correlation_at_zero": -0.10960872410667345,
+                  "best_minus_nonadjacent_runner_up": 0.12117048949374282,
+                  "annotation_id": 28000
+                }
+              ]
+            },
+            "source_sampling_offset_xy_px": [
+              0,
+              0
+            ],
+            "verified_from_image_landmarks": false,
+            "match_methods_agree": false,
+            "basis": "Nominal archive map projection"
+          },
+          "catalog_count": 113,
+          "coverage_pixels": 65536,
+          "rejected": [],
+          "filtered_detections": 107
+        },
+        "b": {
+          "product_id": "NAC_PHO_E011N1499_M1153239715R",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E011N1499/NAC_PHO_E011N1499_M1153239715R.IMG",
+          "width": 7292,
+          "height": 58278,
+          "record_bytes": 29168,
+          "data_offset": 29168,
+          "left_m": -922620.6000000001,
+          "top_m": 65645.8,
+          "resolution_m": 1.1,
+          "projection_latitude_deg": 1.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": 56.54,
+            "emission_deg": 0.54,
+            "phase_deg": 57.08
+          },
+          "alignment": {
+            "signed_gradient": {
+              "method": "Patch correlation of east-west signed gradients after allowing contrast reversal",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 11,
+              "landmarks_passing_quality_checks": 0,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 167,
+                  "reference_y_px": 65,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5338169156134477,
+                  "gradient_correlation_at_zero": -0.026382780794322856,
+                  "best_minus_nonadjacent_runner_up": 0.04158051723960399,
+                  "annotation_id": 27983
+                },
+                {
+                  "reference_x_px": 180,
+                  "reference_y_px": 158,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.6876051594840482,
+                  "gradient_correlation_at_zero": 0.10834214562234062,
+                  "best_minus_nonadjacent_runner_up": 0.02776644346471091,
+                  "annotation_id": 27951
+                },
+                {
+                  "reference_x_px": 92,
+                  "reference_y_px": 197,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.8352437483165144,
+                  "gradient_correlation_at_zero": -0.05514496735204191,
+                  "best_minus_nonadjacent_runner_up": 0.08729949771158507,
+                  "annotation_id": 27955
+                },
+                {
+                  "reference_x_px": 224,
+                  "reference_y_px": 142,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5825064096965531,
+                  "gradient_correlation_at_zero": -0.18641288637048592,
+                  "best_minus_nonadjacent_runner_up": 0.08929552775196253,
+                  "annotation_id": 27971
+                },
+                {
+                  "reference_x_px": 33,
+                  "reference_y_px": 238,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.8654311830572374,
+                  "gradient_correlation_at_zero": -0.366766252662527,
+                  "best_minus_nonadjacent_runner_up": 0.11820353518196192,
+                  "annotation_id": 27990
+                },
+                {
+                  "reference_x_px": 28,
+                  "reference_y_px": 34,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 2,
+                  "gradient_correlation_at_best": 0.3272655255124236,
+                  "gradient_correlation_at_zero": -0.2757250250436289,
+                  "best_minus_nonadjacent_runner_up": 0.038063253382548734,
+                  "annotation_id": 27996
+                },
+                {
+                  "reference_x_px": 194,
+                  "reference_y_px": 124,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.567044825546983,
+                  "gradient_correlation_at_zero": -0.529187070096486,
+                  "best_minus_nonadjacent_runner_up": 0.05753479034254583,
+                  "annotation_id": 27992
+                },
+                {
+                  "reference_x_px": 108,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.8965579672111635,
+                  "gradient_correlation_at_zero": -0.3387762276621449,
+                  "best_minus_nonadjacent_runner_up": 0.10250467076329184,
+                  "annotation_id": 27954
+                },
+                {
+                  "reference_x_px": 153,
+                  "reference_y_px": 55,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.6719048183108159,
+                  "gradient_correlation_at_zero": -0.1632323985574614,
+                  "best_minus_nonadjacent_runner_up": 0.06379031773010735,
+                  "annotation_id": 27978
+                },
+                {
+                  "reference_x_px": 73,
+                  "reference_y_px": 115,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.6004603941993986,
+                  "gradient_correlation_at_zero": -0.19470809051835666,
+                  "best_minus_nonadjacent_runner_up": 0.12897820119785525,
+                  "annotation_id": 27998
+                },
+                {
+                  "reference_x_px": 44,
+                  "reference_y_px": 79,
+                  "alternate_dx_px": -2,
+                  "alternate_dy_px": 5,
+                  "gradient_correlation_at_best": 0.15169041619992757,
+                  "gradient_correlation_at_zero": -0.0012332757644570574,
+                  "best_minus_nonadjacent_runner_up": 0.02783035560428808,
+                  "annotation_id": 28000
+                }
+              ]
+            },
+            "magnitude_gradient": {
+              "method": "Gradient-magnitude patch correlation on one large labeled crater rim per 64-pixel cell",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 11,
+              "landmarks_passing_quality_checks": 0,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 167,
+                  "reference_y_px": 65,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.47881510366103697,
+                  "gradient_correlation_at_zero": 0.03914310649237964,
+                  "best_minus_nonadjacent_runner_up": 0.04609289535894723,
+                  "annotation_id": 27983
+                },
+                {
+                  "reference_x_px": 180,
+                  "reference_y_px": 158,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5186879530109353,
+                  "gradient_correlation_at_zero": 0.08580558777205459,
+                  "best_minus_nonadjacent_runner_up": 0.08841777739344181,
+                  "annotation_id": 27951
+                },
+                {
+                  "reference_x_px": 92,
+                  "reference_y_px": 197,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.646243599876349,
+                  "gradient_correlation_at_zero": 0.09398688920154297,
+                  "best_minus_nonadjacent_runner_up": 0.1345094636816433,
+                  "annotation_id": 27955
+                },
+                {
+                  "reference_x_px": 224,
+                  "reference_y_px": 142,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.5667531254566169,
+                  "gradient_correlation_at_zero": 0.1276839020698375,
+                  "best_minus_nonadjacent_runner_up": 0.11214829306354612,
+                  "annotation_id": 27971
+                },
+                {
+                  "reference_x_px": 33,
+                  "reference_y_px": 238,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.6910054897398752,
+                  "gradient_correlation_at_zero": 0.24962860917897042,
+                  "best_minus_nonadjacent_runner_up": 0.07414150126923147,
+                  "annotation_id": 27990
+                },
+                {
+                  "reference_x_px": 28,
+                  "reference_y_px": 34,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -2,
+                  "gradient_correlation_at_best": 0.41323068439294974,
+                  "gradient_correlation_at_zero": 0.035249363120566236,
+                  "best_minus_nonadjacent_runner_up": 0.0071869031443538844,
+                  "annotation_id": 27996
+                },
+                {
+                  "reference_x_px": 194,
+                  "reference_y_px": 124,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.4896290223064632,
+                  "gradient_correlation_at_zero": 0.20476871842099068,
+                  "best_minus_nonadjacent_runner_up": 0.14212679621216145,
+                  "annotation_id": 27992
+                },
+                {
+                  "reference_x_px": 108,
+                  "reference_y_px": 183,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.8377059081958796,
+                  "gradient_correlation_at_zero": 0.2012098909853935,
+                  "best_minus_nonadjacent_runner_up": 0.1728846900471518,
+                  "annotation_id": 27954
+                },
+                {
+                  "reference_x_px": 153,
+                  "reference_y_px": 55,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5940859342530449,
+                  "gradient_correlation_at_zero": -0.0975009163284545,
+                  "best_minus_nonadjacent_runner_up": 0.07821573112334701,
+                  "annotation_id": 27978
+                },
+                {
+                  "reference_x_px": 73,
+                  "reference_y_px": 115,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.6196999700837628,
+                  "gradient_correlation_at_zero": 0.19547395539986281,
+                  "best_minus_nonadjacent_runner_up": 0.10035955270314689,
+                  "annotation_id": 27998
+                },
+                {
+                  "reference_x_px": 44,
+                  "reference_y_px": 79,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.3825768753456263,
+                  "gradient_correlation_at_zero": -0.08164911113111556,
+                  "best_minus_nonadjacent_runner_up": 0.13187898345782129,
+                  "annotation_id": 28000
+                }
+              ]
+            },
+            "source_sampling_offset_xy_px": [
+              0,
+              0
+            ],
+            "verified_from_image_landmarks": false,
+            "match_methods_agree": false,
+            "basis": "Nominal archive map projection"
+          },
+          "catalog_count": 113,
+          "coverage_pixels": 65536,
+          "rejected": [],
+          "filtered_detections": 114
+        }
+      },
+      "file_sha256": {
+        "a.pgm": "8a0c9b0a50a08294efc9a5203b8bb1d87796d236c38bcb538e4747189b850c90",
+        "a_catalog.tsv": "b93dced58cb04ad8ce757f8e18679520ded44ccd62e781efdd346546a51c6516",
+        "a_detections.tsv": "da31113d034c25b5428c6fcb096f8f876af2600a9d231c954e890ddd775ce41b",
+        "a_input.npy": "552a68381ace58b82726f0b149e2b04fc1998c28fed834041dba735d6a6a8869",
+        "b.pgm": "16885646bbee3504b479915657fce3c07e6bab599b06a572de3d8e14b20f0bf7",
+        "b_catalog.tsv": "c78709c102127b8783c1f0c8dc67d92f131658bd280ad5516a723ce3638c9b0f",
+        "b_detections.tsv": "ed84c104f5c2a6787110a1b9fede1c5720644d07cffb18c84dfa52908ecc08aa",
+        "b_input.npy": "8e43de6ed2aff2d291704f8a3afb620a8757d5a18f2ac70a2c2fd6d54d2bd031"
+      }
+    },
+    {
+      "name": "holdout_reiner_401",
+      "tile_id": 401,
+      "split": "official SomBench test; navigation transfer",
+      "label_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/annotations_test.json",
+      "reference_url": "https://huggingface.co/datasets/nasa-ibm-ai4science/Sombench-NAC-Crater-Detection/resolve/79419eb3486b2dd9ad09a283802e0bb8d75c767d/images/NAC_DTM_REINER_PHO_E074N3010__standard_box5__r0_c0.npy",
+      "archive_site": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_PHO_E074N3010",
+      "geotransform": [
+        3642318.9000000004,
+        2.7,
+        0.0,
+        211566.60000000003,
+        0.0,
+        -2.7
+      ],
+      "integration_cell_m": 2.7,
+      "label_source_pearson_r": 0.9900235359820968,
+      "passes": {
+        "a": {
+          "product_id": "NAC_PHO_E074N3010_M1145177302R",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E074N3010/NAC_PHO_E074N3010_M1145177302R.IMG",
+          "width": 5640,
+          "height": 46960,
+          "record_bytes": 22560,
+          "data_offset": 22560,
+          "left_m": 3641723.8000000003,
+          "top_m": 250855.00000000003,
+          "resolution_m": 1.1,
+          "projection_latitude_deg": 7.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": -38.63,
+            "emission_deg": 15.89,
+            "phase_deg": 54.35
+          },
+          "alignment": {
+            "signed_gradient": {
+              "method": "Patch correlation of east-west signed gradients after allowing contrast reversal",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 6,
+              "landmarks_passing_quality_checks": 1,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 168,
+                  "reference_y_px": 150,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -5,
+                  "gradient_correlation_at_best": 0.18259176803102917,
+                  "gradient_correlation_at_zero": -0.03800247072394201,
+                  "best_minus_nonadjacent_runner_up": 0.007013186130433974,
+                  "annotation_id": 57338
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.2420736039927907,
+                  "gradient_correlation_at_zero": -0.09127040707698805,
+                  "best_minus_nonadjacent_runner_up": 0.04778511708060457,
+                  "annotation_id": 57302
+                },
+                {
+                  "reference_x_px": 48,
+                  "reference_y_px": 138,
+                  "alternate_dx_px": -3,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.03937639378052408,
+                  "gradient_correlation_at_zero": -0.06260075197824315,
+                  "best_minus_nonadjacent_runner_up": 0.002336156307629532,
+                  "annotation_id": 57331
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 141,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.24840768271663202,
+                  "gradient_correlation_at_zero": -0.12402348010431119,
+                  "best_minus_nonadjacent_runner_up": 0.028525018727881518,
+                  "annotation_id": 57308
+                },
+                {
+                  "reference_x_px": 70,
+                  "reference_y_px": 223,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -5,
+                  "gradient_correlation_at_best": 0.1733491125277949,
+                  "gradient_correlation_at_zero": -0.1857861747279701,
+                  "best_minus_nonadjacent_runner_up": 0.04850419965755828,
+                  "annotation_id": 57324
+                },
+                {
+                  "reference_x_px": 127,
+                  "reference_y_px": 125,
+                  "alternate_dx_px": -4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.3787267154905173,
+                  "gradient_correlation_at_zero": -0.269952013080921,
+                  "best_minus_nonadjacent_runner_up": 0.07515178427074748,
+                  "annotation_id": 57333
+                }
+              ]
+            },
+            "magnitude_gradient": {
+              "method": "Gradient-magnitude patch correlation on one large labeled crater rim per 64-pixel cell",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 6,
+              "landmarks_passing_quality_checks": 0,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 168,
+                  "reference_y_px": 150,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.16287929282793284,
+                  "gradient_correlation_at_zero": 0.15052405596492183,
+                  "best_minus_nonadjacent_runner_up": 0.005640456487763873,
+                  "annotation_id": 57338
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.30020179976382066,
+                  "gradient_correlation_at_zero": 0.061060865713081044,
+                  "best_minus_nonadjacent_runner_up": 0.0469081219711967,
+                  "annotation_id": 57302
+                },
+                {
+                  "reference_x_px": 48,
+                  "reference_y_px": 138,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.21870587199200725,
+                  "gradient_correlation_at_zero": 0.07544852584615361,
+                  "best_minus_nonadjacent_runner_up": 0.02146004794577236,
+                  "annotation_id": 57331
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 141,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.26795292319203917,
+                  "gradient_correlation_at_zero": 0.048059251760331725,
+                  "best_minus_nonadjacent_runner_up": 0.06403294720646122,
+                  "annotation_id": 57308
+                },
+                {
+                  "reference_x_px": 70,
+                  "reference_y_px": 223,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -2,
+                  "gradient_correlation_at_best": 0.23411422648104313,
+                  "gradient_correlation_at_zero": -0.017830134678121546,
+                  "best_minus_nonadjacent_runner_up": 0.007304813239006919,
+                  "annotation_id": 57324
+                },
+                {
+                  "reference_x_px": 127,
+                  "reference_y_px": 125,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5141126817685514,
+                  "gradient_correlation_at_zero": 0.18768100908554247,
+                  "best_minus_nonadjacent_runner_up": 0.07390867434998727,
+                  "annotation_id": 57333
+                }
+              ]
+            },
+            "source_sampling_offset_xy_px": [
+              0,
+              0
+            ],
+            "verified_from_image_landmarks": false,
+            "match_methods_agree": false,
+            "basis": "Nominal archive map projection"
+          },
+          "catalog_count": 26,
+          "coverage_pixels": 65536,
+          "rejected": [],
+          "filtered_detections": 72
+        },
+        "b": {
+          "product_id": "NAC_PHO_E074N3010_M1167561301L",
+          "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_PHO/E074N3010/NAC_PHO_E074N3010_M1167561301L.IMG",
+          "width": 7547,
+          "height": 54731,
+          "record_bytes": 30188,
+          "data_offset": 30188,
+          "left_m": 3640693.0,
+          "top_m": 250855.0,
+          "resolution_m": 1.0,
+          "projection_latitude_deg": 7.0,
+          "projection_longitude_deg": 180.0,
+          "projection_radius_km": 1737.4,
+          "archive_angles": {
+            "signed_incidence_deg": 41.37,
+            "emission_deg": 18.79,
+            "phase_deg": 59.89
+          },
+          "alignment": {
+            "signed_gradient": {
+              "method": "Patch correlation of east-west signed gradients after allowing contrast reversal",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 6,
+              "landmarks_passing_quality_checks": 1,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 168,
+                  "reference_y_px": 150,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -5,
+                  "gradient_correlation_at_best": 0.2052716394254047,
+                  "gradient_correlation_at_zero": 0.03883619677866553,
+                  "best_minus_nonadjacent_runner_up": 0.01154617128397456,
+                  "annotation_id": 57338
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 1,
+                  "alternate_dy_px": -5,
+                  "gradient_correlation_at_best": 0.15586625014734654,
+                  "gradient_correlation_at_zero": 0.10438322643294969,
+                  "best_minus_nonadjacent_runner_up": 0.030553826533488704,
+                  "annotation_id": 57302
+                },
+                {
+                  "reference_x_px": 48,
+                  "reference_y_px": 138,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -2,
+                  "gradient_correlation_at_best": 0.14085950824322072,
+                  "gradient_correlation_at_zero": -0.038596029763269014,
+                  "best_minus_nonadjacent_runner_up": 0.022203385869051476,
+                  "annotation_id": 57331
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 141,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 4,
+                  "gradient_correlation_at_best": 0.41705394578272104,
+                  "gradient_correlation_at_zero": 0.03564687456688216,
+                  "best_minus_nonadjacent_runner_up": 0.04863474766085285,
+                  "annotation_id": 57308
+                },
+                {
+                  "reference_x_px": 70,
+                  "reference_y_px": 223,
+                  "alternate_dx_px": 4,
+                  "alternate_dy_px": 4,
+                  "gradient_correlation_at_best": 0.27789786480262435,
+                  "gradient_correlation_at_zero": -0.004373098623756232,
+                  "best_minus_nonadjacent_runner_up": 0.006131640035007824,
+                  "annotation_id": 57324
+                },
+                {
+                  "reference_x_px": 127,
+                  "reference_y_px": 125,
+                  "alternate_dx_px": -4,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.41569752773449664,
+                  "gradient_correlation_at_zero": -0.3520537034811509,
+                  "best_minus_nonadjacent_runner_up": 0.04297678999242188,
+                  "annotation_id": 57333
+                }
+              ]
+            },
+            "magnitude_gradient": {
+              "method": "Gradient-magnitude patch correlation on one large labeled crater rim per 64-pixel cell",
+              "search_radius_xy_px": 5,
+              "landmarks_measured": 6,
+              "landmarks_passing_quality_checks": 0,
+              "minimum_correlation": 0.35,
+              "minimum_nonadjacent_peak_gap": 0.025,
+              "shift_at_search_limit_excluded": true,
+              "nominal_variant_source_sampling_offset_xy_px": [
+                0,
+                0
+              ],
+              "interpretation": "The archive projection supplies the shared grid. The shifted pilot variant uses the median landmark match as an integer source-pixel sampling offset on this grid. The alternate source raster supplies the exposed margins. Changed shadows and label-assisted landmark selection limit what this check verifies.",
+              "measurements": [
+                {
+                  "reference_x_px": 168,
+                  "reference_y_px": 150,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 1,
+                  "gradient_correlation_at_best": 0.11305653294365893,
+                  "gradient_correlation_at_zero": 0.08520435495667728,
+                  "best_minus_nonadjacent_runner_up": 0.0067421892489644974,
+                  "annotation_id": 57338
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 51,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.2633193824357483,
+                  "gradient_correlation_at_zero": 0.056935942436624,
+                  "best_minus_nonadjacent_runner_up": 0.04372662688393106,
+                  "annotation_id": 57302
+                },
+                {
+                  "reference_x_px": 48,
+                  "reference_y_px": 138,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.20187930784639593,
+                  "gradient_correlation_at_zero": 0.06764085434925499,
+                  "best_minus_nonadjacent_runner_up": 0.025586808343828205,
+                  "annotation_id": 57331
+                },
+                {
+                  "reference_x_px": 124,
+                  "reference_y_px": 141,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -1,
+                  "gradient_correlation_at_best": 0.20114959278278738,
+                  "gradient_correlation_at_zero": 0.05334235039585151,
+                  "best_minus_nonadjacent_runner_up": 0.01737223942748567,
+                  "annotation_id": 57308
+                },
+                {
+                  "reference_x_px": 70,
+                  "reference_y_px": 223,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": -5,
+                  "gradient_correlation_at_best": 0.1535476959524633,
+                  "gradient_correlation_at_zero": 0.01251814709509127,
+                  "best_minus_nonadjacent_runner_up": 0.015094227432017687,
+                  "annotation_id": 57324
+                },
+                {
+                  "reference_x_px": 127,
+                  "reference_y_px": 125,
+                  "alternate_dx_px": 5,
+                  "alternate_dy_px": 0,
+                  "gradient_correlation_at_best": 0.5439306193573469,
+                  "gradient_correlation_at_zero": 0.30802045961480173,
+                  "best_minus_nonadjacent_runner_up": 0.06072558837332631,
+                  "annotation_id": 57333
+                }
+              ]
+            },
+            "source_sampling_offset_xy_px": [
+              0,
+              0
+            ],
+            "verified_from_image_landmarks": false,
+            "match_methods_agree": false,
+            "basis": "Nominal archive map projection"
+          },
+          "catalog_count": 26,
+          "coverage_pixels": 65536,
+          "rejected": [],
+          "filtered_detections": 84
+        }
+      },
+      "file_sha256": {
+        "a.pgm": "90616861fb7df6ca474fd6b7cb8fd00fd3131552a1d0f4cf9269851ea188a3c9",
+        "a_catalog.tsv": "4f74d28784f884d09b93975034d66c0aacf6ccf4644f0193730c7e0f03ad054f",
+        "a_detections.tsv": "00c756626d684d2a21a2f896adf4d981e5d132fc9ba1e63a19fbeb819497d30f",
+        "a_input.npy": "db42ec7b57d927a993c85c3397742b726cc43c99ade4e7cb6f6d1a27e7c542b6",
+        "b.pgm": "b4c06ab113c233b27a4a7800f6aca8d836e110f74b261b12f1adcf205af5367a",
+        "b_catalog.tsv": "be6fac183861ea62f4ebce66b34508fc9d0c4c838abccff89d5d64de0628095a",
+        "b_detections.tsv": "82e594ee1c4a23a55fc0358484ffc4714274cd7bc96b37711666f9845188183d",
+        "b_input.npy": "529cd9f0dc12c1f1b82330271b8a127a0ff8370fbcef79eb66539e89072c050a"
+      }
+    }
+  ],
+  "acquisition_failures": {
+    "holdout_march_369": "ValueError: holdout_march_369 a: no verified pass: [{'pass': 'M1144964287R', 'reason': 'Incomplete nominal reflectance coverage'}, {'pass': 'M1114334439R', 'reason': 'Incomplete nominal reflectance coverage'}, {'pass': 'M1129638457L', 'reason': 'Incomplete nominal reflectance coverage'}]"
+  },
+  "detector": {
+    "checkpoint_sha256": "00ecf2973a275e67fa4f9e9e742e5c2bf98f2291905b26e65468d70544e56a41",
+    "backbone_config_sha256": "fd94d20eb2b1cd4379516da3d2c1912a56a8684e1952ee9331abd63e7c59e619",
+    "torch": "2.12.1"
+  }
+}
