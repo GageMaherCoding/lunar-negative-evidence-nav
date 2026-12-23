@@ -61,3 +61,17 @@ image-proposals within the same variant and condition. Do not claim general
 robustness or a novel negative-evidence effect unless supported. For additional
 geographic transfer only apply the fixed algorithm to the new-site fixture
 if independently verified, with no tuning using those poses.
+
+## Frozen geographic-transfer extension
+
+Two previously unscored March 17 tiles (368 and 370) passed the independent
+coverage and alignment audit. The fixed new-site baseline is being evaluated;
+no new-site scores have been inspected. Apply the exact same three variants
+and three raster conditions described above to the 16 new-site views from
+seed 20270207. No thresholds, masks, smoothing, detector preprocessing,
+calibration or comparators change. Use the original quantized raster for
+all new-site variants as in the visibility study, including running both
+ordinary and adapted detectors on each corrupted camera frame. Compare the
+same per-condition and paired criteria and report site-specific counts.
+This tests a new navigation region and includes an upstream detector
+training-split caveat; the two tiles are not two independent regions.
