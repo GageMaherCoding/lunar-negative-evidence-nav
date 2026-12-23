@@ -11,7 +11,9 @@ and all ranking models. With the same 24 poses, create two separately altered
   the original raster's 90th-minus-10th percentile pixel value (nearest-rank
   percentiles, sorted sample index floor((n-1)*q)). Use Python's `random.Random`
   seeded with the first eight bytes (big-endian) of SHA256(frame name UTF-8).
-  Round and clip to the valid 16-bit range. This is intentionally artificial
+  Round the maximum amplitude down to an integer, draw integer offsets
+  inclusively between its negative and positive values, and clip to the
+  valid 16-bit range. This is intentionally artificial
   noise relative to each frame's contrast, not a sensor-calibrated model.
 - **Obscuration**: replace columns 32 through 63 inclusive with zero intensity,
   hiding one third of the width of the 96×96 frame. This is a black artificial
