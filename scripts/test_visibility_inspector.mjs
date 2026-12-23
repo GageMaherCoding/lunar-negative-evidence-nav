@@ -27,7 +27,7 @@ document.getElementById("side").value="a";
 const ctx=vm.createContext({document,Image:MockImage,queueMicrotask,console,transforms});
 vm.runInContext(script,ctx);
 const tested=await vm.runInContext(`(async()=>{let n=0;for(let i=0;i<DATA.length;i++){
-  $("study").value=i;configureTiles();const study=DATA[i];
+  $("study").value=i;configureStudy();const study=DATA[i];
   for(const [condition,variants] of Object.entries(study.rows))for(const [variant,frames] of Object.entries(variants))for(const cases of Object.values(frames))for(const [method,r] of Object.entries(cases)){
     $("condition").value=condition;$("variant").value=variant;$("tile").value=r.pair;$("side").value=r.query_side;$("trial").value=r.trial;$("method").value=method;
     transforms.length=0;

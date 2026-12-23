@@ -545,7 +545,7 @@ second-visibility-sanitize: second-visibility-replay
 
 .PHONY: visibility-inspector
 visibility-inspector: visibility-replay second-visibility-replay
-	python3 scripts/build_visibility_inspector.py docs/visibility-inspector-template.html build/visibility-inspector.html \
+	$(NUMPY_PYTHON) scripts/build_visibility_inspector.py docs/visibility-inspector-template.html build/visibility-inspector.html \
 	  --study 'Highland and Reiner (fresh poses)' build/geographic-alignment-replay/data build/visibility-study-replay results/visibility-aware-fusion \
 	  --study 'March Impact (new region)' build/second-geographic-replay/aligned build/second-visibility-replay results/second-geographic-visibility
 	node scripts/test_visibility_inspector.mjs build/visibility-inspector.html
@@ -598,3 +598,12 @@ spatial-sanitize: spatial-replay
 	    cmp "$$recorded/$$variant/$$condition/visibility-counts.csv" "$$root/$$variant/$$condition/visibility-counts.csv" || exit 1; \
 	  done; done; \
 	done
+
+.PHONY: spatial-inspector
+spatial-inspector: visibility-replay second-visibility-replay spatial-replay
+	$(NUMPY_PYTHON) scripts/build_visibility_inspector.py docs/visibility-inspector-template.html build/spatial-inspector.html \
+	  --study 'Highland and Reiner (blank columns)' build/geographic-alignment-replay/data build/visibility-study-replay results/visibility-aware-fusion \
+	  --study 'March Impact (blank columns)' build/second-geographic-replay/aligned build/second-visibility-replay results/second-geographic-visibility \
+	  --spatial-study 'Highland and Reiner (spatial mask)' build/geographic-alignment-replay/data build/spatial-replay/highland_reiner results/spatial-visibility \
+	  --spatial-study 'March Impact (spatial mask)' build/second-geographic-replay/aligned build/spatial-replay/march_impact results/spatial-visibility
+	node scripts/test_visibility_inspector.mjs build/spatial-inspector.html

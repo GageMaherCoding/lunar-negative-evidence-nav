@@ -4,11 +4,20 @@ import argparse
 import csv
 import json
 import math
-import struct
 from pathlib import Path
+import numpy as np
 from build_inspector import display_png
 from summarize_fusion import load_table, METHODS
-from summarize_visibility import CONDITIONS,VARIANTS
+from infer_frame_detections import spatial_mask
+from summarize_visibility import CONDITIONS, VARIANTS
+from spatial_study import CONDITIONS as SPATIAL_CONDITIONS, VARIANTS as SPATIAL_VARIANTS
+
+CONDITION_LABELS={"original":"Original","noise":"Noise added","occlusion":"Middle third blocked",
+                  "interior":"Interior rectangle","double_noise":"Two rectangles + noise"}
+VARIANT_LABELS={"ordinary":"Ordinary","visibility":"Visibility-aware, ordinary detector",
+                "column":"Column mask + adapted detector","spatial":"Spatial mask, same detector",
+                "adapted":"Visibility-aware, adapted detector"}
+SPATIAL_LABELS={**VARIANT_LABELS,"adapted":"Spatial mask + adapted detector"}
 
 
 def read_circles(path):
@@ -19,36 +28,51 @@ def read_circles(path):
     return rows
 
 
-def visible_columns(path):
+def raster(path):
     raw=path.read_bytes();header=b"P5\n96 96\n65535\n"
     if not raw.startswith(header) or len(raw)!=len(header)+96*96*2:
         raise ValueError("Bad frame raster")
-    pixels=struct.unpack(">9216H",raw[len(header):])
-    return [any(pixels[y*96+x]!=0 for y in range(96)) for x in range(96)]
+    return np.frombuffer(raw[len(header):],dtype=">u2").reshape(96,96)
 
 
 def retained(circles,valid):
-    return [c for c in circles if all(valid[x] for x in range(math.floor(47.5+c[0]-c[2]/2),math.ceil(47.5+c[0]+c[2]/2)+1))]
+    chosen=[]
+    for circle in circles:
+        x,y,d=circle
+        left,right=math.floor(47.5+x-d/2),math.ceil(47.5+x+d/2)
+        top,bottom=math.floor(47.5+y-d/2),math.ceil(47.5+y+d/2)
+        if not (0<=left<=right<96 and 0<=top<=bottom<96):
+            raise ValueError("Circle exceeds camera bounds")
+        if valid[top:bottom+1,left:right+1].all():chosen.append(circle)
+    return chosen
 
 
-def dataset(title,data,study,recorded):
+def dataset(title,data,study,recorded,spatial=False):
     metadata=json.loads((data/"holdout-provenance.json").read_text())
     pairs={p["name"]:{"m_per_px":p["geotransform"][1],"passes":{k:v["product_id"] for k,v in p["passes"].items()},
                        "maps":{s:display_png(data/p["name"]/f"{s}.pgm") for s in "ab"}} for p in metadata["tiles"]}
     names=tuple(pairs)
+    conditions=SPATIAL_CONDITIONS if spatial else CONDITIONS
+    variants=SPATIAL_VARIANTS if spatial else VARIANTS
+    base="column" if spatial else "ordinary"
     frames={};rows={};circles={};mask={}
-    for condition in CONDITIONS:
+    for condition in conditions:
         frames[condition]={};mask[condition]={};rows[condition]={};circles[condition]={}
+        valid={}
         for p in names:
             for side in "ab":
                 for trial in range(4):
                     frame=f"{p}_{side}_{trial}"
-                    path=study/"ordinary"/condition/f"{frame}.pgm"
+                    path=study/base/condition/f"{frame}.pgm"
                     frames[condition][frame]=display_png(path,96,96)
-                    mask[condition][frame]=visible_columns(path)
-        for variant in VARIANTS:
+                    image=raster(path)
+                    columns=np.broadcast_to(np.any(image!=0,axis=0),image.shape)
+                    surface=spatial_mask(image) if spatial else columns
+                    valid[frame]={v:surface if spatial and v!="column" else columns for v in variants}
+                    mask[condition][frame]={v:int(m.sum()) for v,m in valid[frame].items()}
+        for variant in variants:
             table=load_table(recorded/variant/condition/"fusion-cases.csv",(condition,),names)
-            source=recorded/("ordinary" if variant=="visibility" else variant)/condition/"frame-observations.csv"
+            source=recorded/(base if variant in ("visibility","spatial") else variant)/condition/"frame-observations.csv"
             detections=read_circles(source)
             by_frame={};used={}
             for p in names:
@@ -56,21 +80,27 @@ def dataset(title,data,study,recorded):
                     for trial in range(4):
                         frame=f"{p}_{side}_{trial}"
                         raw=detections.get(frame,[])
-                        chosen=raw if variant=="ordinary" else retained(raw,mask[condition][frame])
+                        chosen=raw if variant=="ordinary" else retained(raw,valid[frame][variant])
                         by_frame[frame]={m:table[p,side,trial,condition,m] for m in METHODS}
                         if len(chosen)!=by_frame[frame]["image"]["observed"]:
-                            raise ValueError(f"Detector display count differs from C++: {frame} {variant} {condition}")
+                            raise ValueError(f"Detector display count differs from navigation: {frame} {variant} {condition}")
                         used[frame]=chosen
             rows[condition][variant]=by_frame;circles[condition][variant]=used
-    return {"title":title,"pairs":pairs,"frames":frames,"mask":mask,"rows":rows,"circles":circles}
+    return {"title":title,"pairs":pairs,"frames":frames,"mask":mask,"rows":rows,"circles":circles,
+            "spatial":spatial,"conditions":{c:CONDITION_LABELS[c] for c in conditions},
+            "variants":{v:(SPATIAL_LABELS if spatial else VARIANT_LABELS)[v] for v in variants}}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("template",type=Path);p.add_argument("output",type=Path)
-    p.add_argument("--study",nargs=4,action="append",metavar=("TITLE","DATA","REPLAY","RESULTS"),required=True)
+    p.add_argument("--study",nargs=4,action="append",metavar=("TITLE","DATA","REPLAY","RESULTS"),default=[])
+    p.add_argument("--spatial-study",nargs=4,action="append",metavar=("TITLE","DATA","REPLAY","RESULTS"),default=[])
     a=p.parse_args()
-    payload=[dataset(title,Path(data),Path(study),Path(results)) for title,data,study,results in a.study]
+    if not(a.study or a.spatial_study):p.error("Provide at least one study")
+    payload=[dataset(title,Path(data),Path(study),Path(results),spatial)
+             for studies,spatial in ((a.study,False),(a.spatial_study,True))
+             for title,data,study,results in studies]
     template=a.template.read_text()
     if template.count("/*VISIBILITY_DATA*/")!=1:raise ValueError("Expected exactly one data marker")
     a.output.parent.mkdir(parents=True,exist_ok=True)
