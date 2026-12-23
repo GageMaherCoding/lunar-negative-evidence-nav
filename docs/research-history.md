@@ -88,3 +88,7 @@ The fixed visibility-aware system was applied to the two March 17 Impact tiles w
 ### 16. Can missing craters signal an unreliable estimate?
 
 We kept the selected camera location fixed and compared six ways to decide which estimates to distrust. When accepting the same number of estimates (90 of 120 repeated-condition trials), ranking by detected craters alone accepted seven wrong estimates. Adding missing evidence accepted nine wrong estimates. A missing-crater penalty alone accepted 25 wrong estimates. This retrospective comparison does not validate a real-time confidence threshold. [Confidence comparison](pose-confidence-results.md)
+
+### 17. Expand the camera mask beyond blank columns
+
+On forty fresh poses over the five previously examined tiles, the spatial mask and adapted detector recovered 30/40 poses with an interior block versus 3/40 for the previous column-adapted method. With two blocks and noise it recovered 16/40 versus 2/40. All clean-image pose successes remained unchanged (37/40); missing-crater ranking still did not beat detected-only fusion. [Protocol](spatial-visibility-protocol.md) · [Results and offline replay](spatial-visibility-results.md)

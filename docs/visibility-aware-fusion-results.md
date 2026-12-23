@@ -31,6 +31,8 @@ These are fresh poses of previously examined locations.
 | Visibility-aware fusion, unchanged detector | 21/24 | **18/24** | 15/24 |
 | Visibility-aware fusion, adapted detector | 21/24 | 17/24 | **18/24** |
 
+![Measured robustness comparison on Highland/Reiner and March Impact](../results/visibility-aware-fusion/robustness-comparison.png)
+
 Both visibility-aware variants meet the frozen robustness criterion: improve
 noisy and obstructed success over ordinary fusion without lowering clean
 success. They accomplish this in different ways. With ordinary detector

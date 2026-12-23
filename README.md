@@ -35,8 +35,13 @@ three errors are at most 4 map pixels, 7.5 degrees, and 12.5%, respectively.
 
 ## What we found
 
-![Comparison of correct poses under camera noise and obstruction across Highland/Reiner and March 17 Impact](results/visibility-aware-fusion/robustness-comparison.png)
+![Correct camera poses comparing column visibility and spatial masks across 40 new generated views](results/spatial-visibility/spatial-comparison.png)
 
+- **Partial camera obstructions are now handled explicitly.** On 40 fresh
+  views across all five examined tiles, the new spatial mask and adapted
+  detector recovered 30/40 poses with an interior obstruction (previously
+  3/40) and 16/40 with two obstructions and noise (previously 2/40).
+  Original-image success stayed 37/40. [Spatial mask study](docs/spatial-visibility-results.md)
 - **Image and crater information work better together.** On two previously
   unused March 17 Impact tiles, the combined method recovered 13/16 poses,
   versus 8/16 using image matching alone.
@@ -77,8 +82,8 @@ With the repository cloned, a compiler, Make, Python with NumPy, and
 Node.js available:
 
 ```sh
-make visibility-inspector NUMPY_PYTHON=python3
-open build/visibility-inspector.html  # macOS
+make spatial-inspector NUMPY_PYTHON=python3
+open build/spatial-inspector.html  # macOS
 ```
 
 On another operating system, open the generated HTML in your browser.
@@ -106,6 +111,7 @@ GitHub Actions runs the same checks on Ubuntu.
 | `make second-geographic-replay NUMPY_PYTHON=python3` | Transfer to March 17 Impact |
 | `make visibility-replay NUMPY_PYTHON=python3` | Navigation with noisy and obstructed images |
 | `make second-visibility-replay NUMPY_PYTHON=python3` | Robustness transfer to March 17 Impact |
+| `make spatial-replay NUMPY_PYTHON=python3` | Spatial masks for partial-height obstructions |
 | `make pose-confidence-replay` | Missing evidence as a confidence signal |
 
 For the earliest repeat-pass image experiments, prepare the larger data

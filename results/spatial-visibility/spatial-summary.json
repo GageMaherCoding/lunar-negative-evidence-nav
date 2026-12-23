@@ -1,0 +1,3931 @@
+{
+  "studies": {
+    "highland_reiner": {
+      "original": {
+        "column": {
+          "methods": {
+            "image": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 2.15398985558,
+                "roll_error_deg": 2.40728157066,
+                "relative_scale_error": 0.0364139997568
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 3
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 19,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.70323404555,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.70323404555,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 2
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 6,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 4,
+              "lost": 0
+            },
+            "all": {
+              "gained": 6,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 24.0,
+          "median_visible_pixels": 9216.0
+        },
+        "spatial": {
+          "methods": {
+            "image": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 2.15398985558,
+                "roll_error_deg": 2.40728157066,
+                "relative_scale_error": 0.0364139997568
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 3
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 19,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.70323404555,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.70323404555,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 2
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 6,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 4,
+              "lost": 0
+            },
+            "all": {
+              "gained": 6,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 24.0,
+          "median_visible_pixels": 9216.0
+        },
+        "adapted": {
+          "methods": {
+            "image": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 2.15398985558,
+                "roll_error_deg": 2.40728157066,
+                "relative_scale_error": 0.0364139997568
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 3
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 19,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.70323404555,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.70323404555,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 2
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 23,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.25,
+                "relative_scale_error": 0.0150009775292
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 8,
+                "holdout_reiner_401": 7
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 6,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 4,
+              "lost": 0
+            },
+            "all": {
+              "gained": 6,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 24.0,
+          "median_visible_pixels": 9216.0
+        }
+      },
+      "interior": {
+        "column": {
+          "methods": {
+            "image": {
+              "joint_success": 0,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 72.10761230805,
+                "roll_error_deg": 16.32502689225,
+                "relative_scale_error": 0.264359935334
+              },
+              "by_tile": {
+                "holdout_highland_199": 0,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 7,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 60.85619999595001,
+                "roll_error_deg": 13.2526275743,
+                "relative_scale_error": 0.1466575249875
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 7,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 2,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 72.10761230805,
+                "roll_error_deg": 16.32502689225,
+                "relative_scale_error": 0.2617032034675
+              },
+              "by_tile": {
+                "holdout_highland_199": 1,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 2,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 69.3445950514,
+                "roll_error_deg": 15.0,
+                "relative_scale_error": 0.264359935334
+              },
+              "by_tile": {
+                "holdout_highland_199": 2,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 3,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 69.3445950514,
+                "roll_error_deg": 15.0,
+                "relative_scale_error": 0.2617032034675
+              },
+              "by_tile": {
+                "holdout_highland_199": 3,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 3,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 69.3445950514,
+                "roll_error_deg": 15.0,
+                "relative_scale_error": 0.2617032034675
+              },
+              "by_tile": {
+                "holdout_highland_199": 3,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 3,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 69.3445950514,
+                "roll_error_deg": 15.0,
+                "relative_scale_error": 0.2617032034675
+              },
+              "by_tile": {
+                "holdout_highland_199": 3,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 3,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 0,
+              "lost": 4
+            },
+            "all": {
+              "gained": 2,
+              "lost": 1
+            },
+            "image_proposals": {
+              "gained": 1,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 2.0,
+          "median_visible_pixels": 9216.0
+        },
+        "spatial": {
+          "methods": {
+            "image": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 2.885466739325,
+                "roll_error_deg": 2.6877521095,
+                "relative_scale_error": 0.0364139997568
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 17,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 14,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 2.634347638665,
+                "roll_error_deg": 2.54751684008,
+                "relative_scale_error": 0.041879731622
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 4
+              },
+              "vs_column_same_method": {
+                "gained": 7,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 10,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 6.8341098049,
+                "roll_error_deg": 5.0,
+                "relative_scale_error": 0.117231922401
+              },
+              "by_tile": {
+                "holdout_highland_199": 3,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 7
+              },
+              "vs_column_same_method": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 18,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.91315464661,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.0364139997568
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 16,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 18,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.91315464661,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.0331550451444
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 15,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 18,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.91315464661,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.0331550451444
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 15,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 18,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.91315464661,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.0331550451444
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 15,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 1,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 4,
+              "lost": 0
+            },
+            "all": {
+              "gained": 8,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 1.5,
+          "median_visible_pixels": 7200.0
+        },
+        "adapted": {
+          "methods": {
+            "image": {
+              "joint_success": 17,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 2.885466739325,
+                "roll_error_deg": 2.6877521095,
+                "relative_scale_error": 0.0364139997568
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 4
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 17,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 14,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.7732744983,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.040796412216
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 5,
+                "holdout_reiner_401": 2
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 5
+              },
+              "vs_column_same_method": {
+                "gained": 7,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 15,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.70323404555,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.0211701008114
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 5,
+                "holdout_reiner_401": 2
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 5
+              },
+              "vs_column_same_method": {
+                "gained": 13,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 20,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.15162932387,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.016164838947
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 5
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 18,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 21,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.15162932387,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.016164838947
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 6
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 18,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 21,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.15162932387,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.016164838947
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 6
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 18,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 21,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 1.15162932387,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.016164838947
+              },
+              "by_tile": {
+                "holdout_highland_199": 8,
+                "holdout_highland_214": 7,
+                "holdout_reiner_401": 6
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 18,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 4,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 7,
+              "lost": 0
+            },
+            "all": {
+              "gained": 6,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 1,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 14.0,
+          "median_visible_pixels": 7200.0
+        }
+      },
+      "double_noise": {
+        "column": {
+          "methods": {
+            "image": {
+              "joint_success": 0,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 67.86806267355,
+                "roll_error_deg": 17.12517130665,
+                "relative_scale_error": 0.3123402701425
+              },
+              "by_tile": {
+                "holdout_highland_199": 0,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 4,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 61.8442605506,
+                "roll_error_deg": 7.5,
+                "relative_scale_error": 0.2467455675695
+              },
+              "by_tile": {
+                "holdout_highland_199": 3,
+                "holdout_highland_214": 1,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 2,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 79.98583965534999,
+                "roll_error_deg": 9.90728157066,
+                "relative_scale_error": 0.265715571224
+              },
+              "by_tile": {
+                "holdout_highland_199": 1,
+                "holdout_highland_214": 1,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 1,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 67.86806267355,
+                "roll_error_deg": 15.23756361155,
+                "relative_scale_error": 0.3123402701425
+              },
+              "by_tile": {
+                "holdout_highland_199": 1,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 1,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 65.70173712005,
+                "roll_error_deg": 13.9125367193,
+                "relative_scale_error": 0.267071207114
+              },
+              "by_tile": {
+                "holdout_highland_199": 1,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 1,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 65.70173712005,
+                "roll_error_deg": 13.9125367193,
+                "relative_scale_error": 0.267071207114
+              },
+              "by_tile": {
+                "holdout_highland_199": 1,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 1,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 65.70173712005,
+                "roll_error_deg": 13.9125367193,
+                "relative_scale_error": 0.267071207114
+              },
+              "by_tile": {
+                "holdout_highland_199": 1,
+                "holdout_highland_214": 0,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 1,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 0,
+              "lost": 3
+            },
+            "all": {
+              "gained": 0,
+              "lost": 1
+            },
+            "image_proposals": {
+              "gained": 1,
+              "lost": 1
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 2.0,
+          "median_visible_pixels": 9216.0
+        },
+        "spatial": {
+          "methods": {
+            "image": {
+              "joint_success": 6,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 33.25609111645,
+                "roll_error_deg": 4.95248315992,
+                "relative_scale_error": 0.16511003550449999
+              },
+              "by_tile": {
+                "holdout_highland_199": 4,
+                "holdout_highland_214": 2,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 7,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 38.80169682055,
+                "roll_error_deg": 5.09271842934,
+                "relative_scale_error": 0.2320327662765
+              },
+              "by_tile": {
+                "holdout_highland_199": 5,
+                "holdout_highland_214": 2,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 1
+              },
+              "vs_column_same_method": {
+                "gained": 4,
+                "lost": 1
+              }
+            },
+            "all": {
+              "joint_success": 5,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 45.4102082663,
+                "roll_error_deg": 8.58746328067,
+                "relative_scale_error": 0.210619744049
+              },
+              "by_tile": {
+                "holdout_highland_199": 3,
+                "holdout_highland_214": 2,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 2
+              },
+              "vs_column_same_method": {
+                "gained": 4,
+                "lost": 1
+              }
+            },
+            "image_proposals": {
+              "joint_success": 10,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 14.44011978795,
+                "roll_error_deg": 4.199855585585,
+                "relative_scale_error": 0.0955682799587
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 9,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 10,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 14.44011978795,
+                "roll_error_deg": 4.199855585585,
+                "relative_scale_error": 0.0955682799587
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 9,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 10,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 14.44011978795,
+                "roll_error_deg": 4.199855585585,
+                "relative_scale_error": 0.0955682799587
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 9,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 10,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 14.44011978795,
+                "roll_error_deg": 4.199855585585,
+                "relative_scale_error": 0.0955682799587
+              },
+              "by_tile": {
+                "holdout_highland_199": 7,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 9,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 4,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 3,
+              "lost": 0
+            },
+            "all": {
+              "gained": 5,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 0.0,
+          "median_visible_pixels": 6768.0
+        },
+        "adapted": {
+          "methods": {
+            "image": {
+              "joint_success": 6,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 33.25609111645,
+                "roll_error_deg": 4.95248315992,
+                "relative_scale_error": 0.16511003550449999
+              },
+              "by_tile": {
+                "holdout_highland_199": 4,
+                "holdout_highland_214": 2,
+                "holdout_reiner_401": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 7,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 57.8479645636,
+                "roll_error_deg": 9.387607695085,
+                "relative_scale_error": 0.058913366844199996
+              },
+              "by_tile": {
+                "holdout_highland_199": 3,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 8,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 44.8664705564,
+                "roll_error_deg": 9.387607695085,
+                "relative_scale_error": 0.0799873797793
+              },
+              "by_tile": {
+                "holdout_highland_199": 4,
+                "holdout_highland_214": 3,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 11,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 5.20974448472,
+                "roll_error_deg": 1.984936037245,
+                "relative_scale_error": 0.07924004421219999
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 4,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 10,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 11,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 5.20974448472,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.07924004421219999
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 4,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 10,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 11,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 5.20974448472,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.07924004421219999
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 4,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 10,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 11,
+              "trials": 24,
+              "median_errors": {
+                "center_error_px": 5.20974448472,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.07924004421219999
+              },
+              "by_tile": {
+                "holdout_highland_199": 6,
+                "holdout_highland_214": 4,
+                "holdout_reiner_401": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 10,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 5,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 4,
+              "lost": 0
+            },
+            "all": {
+              "gained": 3,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 14.5,
+          "median_visible_pixels": 6768.0
+        }
+      }
+    },
+    "march_impact": {
+      "original": {
+        "column": {
+          "methods": {
+            "image": {
+              "joint_success": 4,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 26.387216271600003,
+                "roll_error_deg": 10.1877521095,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 13,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.2491999419,
+                "roll_error_deg": 0.800144414416,
+                "relative_scale_error": 0.027000214800950002
+              },
+              "by_tile": {
+                "holdout_march_368": 7,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 9,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 7,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 44.59908679195,
+                "roll_error_deg": 5.734936037245,
+                "relative_scale_error": 0.1760831275745
+              },
+              "by_tile": {
+                "holdout_march_368": 6,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 2
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 12,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.2491999419,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.016164838947
+              },
+              "by_tile": {
+                "holdout_march_368": 6,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 8,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 10,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 1,
+              "lost": 0
+            },
+            "all": {
+              "gained": 7,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 2,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 21.5,
+          "median_visible_pixels": 9216.0
+        },
+        "spatial": {
+          "methods": {
+            "image": {
+              "joint_success": 4,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 26.387216271600003,
+                "roll_error_deg": 10.1877521095,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 13,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.2491999419,
+                "roll_error_deg": 0.800144414416,
+                "relative_scale_error": 0.027000214800950002
+              },
+              "by_tile": {
+                "holdout_march_368": 7,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 9,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 7,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 44.59908679195,
+                "roll_error_deg": 5.734936037245,
+                "relative_scale_error": 0.1760831275745
+              },
+              "by_tile": {
+                "holdout_march_368": 6,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 2
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 12,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.2491999419,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.016164838947
+              },
+              "by_tile": {
+                "holdout_march_368": 6,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 8,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 10,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 1,
+              "lost": 0
+            },
+            "all": {
+              "gained": 7,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 2,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 21.5,
+          "median_visible_pixels": 9216.0
+        },
+        "adapted": {
+          "methods": {
+            "image": {
+              "joint_success": 4,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 26.387216271600003,
+                "roll_error_deg": 10.1877521095,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 13,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.2491999419,
+                "roll_error_deg": 0.800144414416,
+                "relative_scale_error": 0.027000214800950002
+              },
+              "by_tile": {
+                "holdout_march_368": 7,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 9,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 7,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 44.59908679195,
+                "roll_error_deg": 5.734936037245,
+                "relative_scale_error": 0.1760831275745
+              },
+              "by_tile": {
+                "holdout_march_368": 6,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 5,
+                "lost": 2
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 12,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.2491999419,
+                "roll_error_deg": 1.4875636115800002,
+                "relative_scale_error": 0.016164838947
+              },
+              "by_tile": {
+                "holdout_march_368": 6,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 8,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 14,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 0.742617329903,
+                "roll_error_deg": 1.41253671933,
+                "relative_scale_error": 0.015582908238100001
+              },
+              "by_tile": {
+                "holdout_march_368": 8,
+                "holdout_march_370": 6
+              },
+              "vs_image": {
+                "gained": 10,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 10,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 1,
+              "lost": 0
+            },
+            "all": {
+              "gained": 7,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 2,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 21.5,
+          "median_visible_pixels": 9216.0
+        }
+      },
+      "interior": {
+        "column": {
+          "methods": {
+            "image": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 69.34840026545001,
+                "roll_error_deg": 16.0874632807,
+                "relative_scale_error": 0.265715571224
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 2,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 62.72464806935,
+                "roll_error_deg": 18.51243638845,
+                "relative_scale_error": 0.2070270423575
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 84.3827774345,
+                "roll_error_deg": 18.51243638845,
+                "relative_scale_error": 0.264359935334
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 69.34840026545001,
+                "roll_error_deg": 16.0874632807,
+                "relative_scale_error": 0.265715571224
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 69.34840026545001,
+                "roll_error_deg": 16.0874632807,
+                "relative_scale_error": 0.265715571224
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 69.34840026545001,
+                "roll_error_deg": 16.0874632807,
+                "relative_scale_error": 0.265715571224
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 69.34840026545001,
+                "roll_error_deg": 16.0874632807,
+                "relative_scale_error": 0.265715571224
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 0,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 0,
+              "lost": 2
+            },
+            "all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 2.5,
+          "median_visible_pixels": 9216.0
+        },
+        "spatial": {
+          "methods": {
+            "image": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 13.08199150345,
+                "roll_error_deg": 5.7526275743349995,
+                "relative_scale_error": 0.1319822797155
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 59.57870994975,
+                "roll_error_deg": 6.487563611580001,
+                "relative_scale_error": 0.13684070804
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 2,
+                "lost": 1
+              }
+            },
+            "all": {
+              "joint_success": 2,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 76.0126806458,
+                "roll_error_deg": 13.1376076951,
+                "relative_scale_error": 0.22173984365049998
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 1
+              },
+              "vs_column_same_method": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 6,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 13.08199150345,
+                "roll_error_deg": 5.0,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 3,
+                "holdout_march_370": 3
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 5,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 13.08199150345,
+                "roll_error_deg": 5.0,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 3
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 5,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 5,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 13.08199150345,
+                "roll_error_deg": 5.0,
+                "relative_scale_error": 0.1319822797155
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 3
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 5,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 6,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 13.08199150345,
+                "roll_error_deg": 5.0,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 3,
+                "holdout_march_370": 3
+              },
+              "vs_image": {
+                "gained": 3,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 6,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 2,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 2,
+              "lost": 0
+            },
+            "all": {
+              "gained": 3,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 1
+            },
+            "gated_positive": {
+              "gained": 1,
+              "lost": 1
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 1
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 1.0,
+          "median_visible_pixels": 7200.0
+        },
+        "adapted": {
+          "methods": {
+            "image": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 13.08199150345,
+                "roll_error_deg": 5.7526275743349995,
+                "relative_scale_error": 0.1319822797155
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 9,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 2.9784210888800002,
+                "roll_error_deg": 2.5,
+                "relative_scale_error": 0.0278250669261
+              },
+              "by_tile": {
+                "holdout_march_368": 5,
+                "holdout_march_370": 4
+              },
+              "vs_image": {
+                "gained": 7,
+                "lost": 1
+              },
+              "vs_column_same_method": {
+                "gained": 8,
+                "lost": 1
+              }
+            },
+            "all": {
+              "joint_success": 4,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 61.861350384000005,
+                "roll_error_deg": 11.76506396275,
+                "relative_scale_error": 0.234934332748
+              },
+              "by_tile": {
+                "holdout_march_368": 4,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 4,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 7,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 4.0444228965099995,
+                "roll_error_deg": 1.984936037245,
+                "relative_scale_error": 0.027998200286400002
+              },
+              "by_tile": {
+                "holdout_march_368": 5,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 4,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 7,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 9,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.997434657455,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.0261378363583
+              },
+              "by_tile": {
+                "holdout_march_368": 5,
+                "holdout_march_370": 4
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 9,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 9,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.796523199905,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.0261378363583
+              },
+              "by_tile": {
+                "holdout_march_368": 5,
+                "holdout_march_370": 4
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 9,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 9,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 1.796523199905,
+                "roll_error_deg": 1.56259050383,
+                "relative_scale_error": 0.0261378363583
+              },
+              "by_tile": {
+                "holdout_march_368": 5,
+                "holdout_march_370": 4
+              },
+              "vs_image": {
+                "gained": 6,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 9,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 6,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 1,
+              "lost": 1
+            },
+            "all": {
+              "gained": 5,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 2,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 11.0,
+          "median_visible_pixels": 7200.0
+        }
+      },
+      "double_noise": {
+        "column": {
+          "methods": {
+            "image": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 64.48574677735,
+                "roll_error_deg": 26.909909145,
+                "relative_scale_error": 0.264359935334
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 1,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 61.8081323838,
+                "roll_error_deg": 15.8001444144,
+                "relative_scale_error": 0.254795346817
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 71.57495140110001,
+                "roll_error_deg": 21.25,
+                "relative_scale_error": 0.254795346817
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 64.48574677735,
+                "roll_error_deg": 26.909909145,
+                "relative_scale_error": 0.264359935334
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 1,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 57.418201180699995,
+                "roll_error_deg": 26.909909145,
+                "relative_scale_error": 0.2617032034675
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 0,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 64.48574677735,
+                "roll_error_deg": 26.909909145,
+                "relative_scale_error": 0.264359935334
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 1,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 57.418201180699995,
+                "roll_error_deg": 26.909909145,
+                "relative_scale_error": 0.2617032034675
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 0,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 0,
+              "lost": 1
+            },
+            "all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 1
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 1
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 3.0,
+          "median_visible_pixels": 9216.0
+        },
+        "spatial": {
+          "methods": {
+            "image": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 30.05051791955,
+                "roll_error_deg": 8.58746328067,
+                "relative_scale_error": 0.120485448536
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 1,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 53.65961236605,
+                "roll_error_deg": 15.0,
+                "relative_scale_error": 0.2157057389025
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 2
+              },
+              "vs_column_same_method": {
+                "gained": 1,
+                "lost": 1
+              }
+            },
+            "all": {
+              "joint_success": 1,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 74.78542306874999,
+                "roll_error_deg": 6.25,
+                "relative_scale_error": 0.214831987
+              },
+              "by_tile": {
+                "holdout_march_368": 0,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 2
+              },
+              "vs_column_same_method": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 30.05051791955,
+                "roll_error_deg": 8.58746328067,
+                "relative_scale_error": 0.120485448536
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 30.05051791955,
+                "roll_error_deg": 8.58746328067,
+                "relative_scale_error": 0.120485448536
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 30.05051791955,
+                "roll_error_deg": 8.58746328067,
+                "relative_scale_error": 0.120485448536
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 30.05051791955,
+                "roll_error_deg": 8.58746328067,
+                "relative_scale_error": 0.120485448536
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 0,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 2,
+              "lost": 0
+            },
+            "all": {
+              "gained": 2,
+              "lost": 0
+            },
+            "image_proposals": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 1.0,
+          "median_visible_pixels": 6768.0
+        },
+        "adapted": {
+          "methods": {
+            "image": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 30.05051791955,
+                "roll_error_deg": 8.58746328067,
+                "relative_scale_error": 0.120485448536
+              },
+              "by_tile": {
+                "holdout_march_368": 1,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 0,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "positive": {
+              "joint_success": 3,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 55.76897156245,
+                "roll_error_deg": 9.340090854985,
+                "relative_scale_error": 0.112166460879
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 1
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 2
+              },
+              "vs_column_same_method": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "all": {
+              "joint_success": 2,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 60.0842198583,
+                "roll_error_deg": 12.5,
+                "relative_scale_error": 0.1827124536585
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 0
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 3
+              },
+              "vs_column_same_method": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "image_proposals": {
+              "joint_success": 4,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 30.05051791955,
+                "roll_error_deg": 7.26243638842,
+                "relative_scale_error": 0.120485448536
+              },
+              "by_tile": {
+                "holdout_march_368": 2,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 1,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 4,
+                "lost": 0
+              }
+            },
+            "gated_positive": {
+              "joint_success": 5,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 17.36217813375,
+                "roll_error_deg": 5.515063962755,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 3,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 4,
+                "lost": 0
+              }
+            },
+            "gated_all": {
+              "joint_success": 5,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 17.36217813375,
+                "roll_error_deg": 5.515063962755,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 3,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 5,
+                "lost": 0
+              }
+            },
+            "gated_latent": {
+              "joint_success": 5,
+              "trials": 16,
+              "median_errors": {
+                "center_error_px": 17.36217813375,
+                "roll_error_deg": 5.515063962755,
+                "relative_scale_error": 0.11885868546850001
+              },
+              "by_tile": {
+                "holdout_march_368": 3,
+                "holdout_march_370": 2
+              },
+              "vs_image": {
+                "gained": 2,
+                "lost": 0
+              },
+              "vs_column_same_method": {
+                "gained": 4,
+                "lost": 0
+              }
+            }
+          },
+          "gated_all_comparisons": {
+            "image": {
+              "gained": 2,
+              "lost": 0
+            },
+            "positive": {
+              "gained": 2,
+              "lost": 0
+            },
+            "all": {
+              "gained": 4,
+              "lost": 1
+            },
+            "image_proposals": {
+              "gained": 1,
+              "lost": 0
+            },
+            "gated_positive": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_all": {
+              "gained": 0,
+              "lost": 0
+            },
+            "gated_latent": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "negative_evidence_criterion_met": false,
+          "median_observations": 15.0,
+          "median_visible_pixels": 6768.0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "conditions": {
+      "original": {
+        "column": {
+          "image": {
+            "joint_success": 21,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 32,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "all": {
+            "joint_success": 24,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 35,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "spatial": {
+          "image": {
+            "joint_success": 21,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 32,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "all": {
+            "joint_success": 24,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 35,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "adapted": {
+          "image": {
+            "joint_success": 21,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 32,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "all": {
+            "joint_success": 24,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 35,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 37,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "interior": {
+        "column": {
+          "image": {
+            "joint_success": 0,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 9,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "all": {
+            "joint_success": 2,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 2,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 3,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 3,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 3,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "spatial": {
+          "image": {
+            "joint_success": 20,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 20,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 17,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 9,
+              "lost": 1
+            }
+          },
+          "all": {
+            "joint_success": 12,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 10,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 24,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 22,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 23,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 20,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 23,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 20,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 24,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 21,
+              "lost": 0
+            }
+          }
+        },
+        "adapted": {
+          "image": {
+            "joint_success": 20,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 20,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 23,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 15,
+              "lost": 1
+            }
+          },
+          "all": {
+            "joint_success": 19,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 17,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 27,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 25,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 30,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 27,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 30,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 27,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 30,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 27,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "double_noise": {
+        "column": {
+          "image": {
+            "joint_success": 0,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 5,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "all": {
+            "joint_success": 2,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 1,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 2,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 1,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 2,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "spatial": {
+          "image": {
+            "joint_success": 9,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 9,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 8,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 5,
+              "lost": 2
+            }
+          },
+          "all": {
+            "joint_success": 6,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 5,
+              "lost": 1
+            }
+          },
+          "image_proposals": {
+            "joint_success": 13,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 12,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 13,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 11,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 13,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 12,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 13,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 11,
+              "lost": 0
+            }
+          }
+        },
+        "adapted": {
+          "image": {
+            "joint_success": 9,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 9,
+              "lost": 0
+            }
+          },
+          "positive": {
+            "joint_success": 10,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 5,
+              "lost": 0
+            }
+          },
+          "all": {
+            "joint_success": 10,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 8,
+              "lost": 0
+            }
+          },
+          "image_proposals": {
+            "joint_success": 15,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 14,
+              "lost": 0
+            }
+          },
+          "gated_positive": {
+            "joint_success": 16,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 14,
+              "lost": 0
+            }
+          },
+          "gated_all": {
+            "joint_success": 16,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 15,
+              "lost": 0
+            }
+          },
+          "gated_latent": {
+            "joint_success": 16,
+            "trials": 40,
+            "vs_column_same_method": {
+              "gained": 14,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    "primary_criterion_met": {
+      "spatial": true,
+      "adapted": true
+    }
+  }
+}
