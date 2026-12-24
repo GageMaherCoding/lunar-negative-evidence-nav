@@ -24,17 +24,7 @@ using lunar::experiment::Fitted;
 bool joint(const lunar::SimilarityPose& a,const lunar::SimilarityPose& b) {
     return lunar::center_error(a,b)<=4&&lunar::roll_error(a,b)<=7.5&&lunar::relative_scale_error(a,b)<=.125;
 }
-void write_camera(const std::filesystem::path& path,const lunar::Image& img) {
-    std::ofstream out(path,std::ios::binary);
-    out<<"P5\n96 96\n65535\n";
-    for(double value:img.pixels()) {
-        if(!std::isfinite(value)||value<0||value>1)throw std::runtime_error("camera sample out of range");
-        const auto dn=static_cast<unsigned>(std::lround(value*65535));
-        const std::array<unsigned char,2> bytes{static_cast<unsigned char>(dn>>8),static_cast<unsigned char>(dn&255)};
-        out.write(reinterpret_cast<const char*>(bytes.data()),2);
-    }
-    if(!out)throw std::runtime_error("failed camera raster export");
-}
+using lunar::experiment::write_camera;
 using lunar::experiment::read_circles;
 const lunar::CraterPoseCandidate& best(const std::vector<lunar::CraterPoseCandidate>& candidates,std::size_t method) {
     return *std::max_element(candidates.begin(),candidates.end(),[&](const auto& a,const auto& b){return a.scores[method]<b.scores[method];});

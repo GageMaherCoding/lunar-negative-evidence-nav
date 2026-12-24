@@ -1,6 +1,7 @@
 #pragma once
 #include "lunar/crater_pose.hpp"
 #include "lunar/synthetic.hpp"
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <random>
@@ -9,6 +10,17 @@
 #include <string>
 
 namespace lunar::experiment {
+inline void write_camera(const std::filesystem::path& path,const lunar::Image& img) {
+    std::ofstream out(path,std::ios::binary);
+    out<<"P5\n96 96\n65535\n";
+    for(double value:img.pixels()) {
+        if(!std::isfinite(value)||value<0||value>1)throw std::runtime_error("camera sample out of range");
+        const auto dn=static_cast<unsigned>(std::lround(value*65535));
+        const std::array<unsigned char,2> bytes{static_cast<unsigned char>(dn>>8),static_cast<unsigned char>(dn&255)};
+        out.write(reinterpret_cast<const char*>(bytes.data()),2);
+    }
+    if(!out)throw std::runtime_error("failed camera raster export");
+}
 inline std::vector<lunar::CraterCircle> read_circles(const std::filesystem::path& path) {
     std::ifstream in(path);
     if(!in)throw std::runtime_error("missing detector output: "+path.string());

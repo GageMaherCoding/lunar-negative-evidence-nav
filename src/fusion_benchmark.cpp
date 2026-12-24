@@ -1,6 +1,7 @@
 #include "lunar/fusion.hpp"
 #include "lunar/pgm.hpp"
 #include "frame_case_io.hpp"
+#include "frame_fusion.hpp"
 #include "confidence_model_io.hpp"
 #include "repeat_calibration.hpp"
 
@@ -21,9 +22,7 @@ using lunar::experiment::Pair;
 using lunar::experiment::Fitted;
 constexpr int size=96;
 constexpr std::uint64_t default_seed=20270205;
-constexpr double gate=.02;
-using PoseKey=std::tuple<double,double,double,double>;
-PoseKey key(const lunar::SimilarityPose& p){return {p.center_x,p.center_y,p.roll_deg,p.scale};}
+constexpr double gate=lunar::experiment::frame_image_gate;
 bool joint(const lunar::SimilarityPose& a,const lunar::SimilarityPose& b) {
     return lunar::center_error(a,b)<=4&&lunar::roll_error(a,b)<=7.5&&lunar::relative_scale_error(a,b)<=.125;
 }
@@ -34,35 +33,11 @@ void evaluate(const Pair& pair,char side,int trial,std::string_view condition,
               std::span<const lunar::ConfidenceModel> confidence={},std::ostream* confidence_out=nullptr) {
     const auto& query=side=='a'?pair.a:pair.b;
     const auto& map=side=='a'?pair.b:pair.a;
-    const auto candidates=lunar::crater_pose_candidates(query.catalog,observations,fitted.models,fitted.clutter,size,visibility);
-    std::vector<lunar::CraterPoseCandidate> shortlist{
-        lunar::score_crater_pose_at(query.catalog,observations,fitted.models,fitted.clutter,size,image.pose,visibility)};
-    std::set<PoseKey> seen{key(image.pose)};
-    std::array<std::size_t,3> best{};
-    const std::array<std::size_t,3> metrics{0,5,6};
-    for(std::size_t m=0;m<metrics.size()&&!candidates.empty();++m) {
-        std::vector<std::size_t> order(candidates.size());
-        std::iota(order.begin(),order.end(),0);
-        const auto end=order.begin()+static_cast<std::ptrdiff_t>(std::min<std::size_t>(12,order.size()));
-        std::partial_sort(order.begin(),end,order.end(),[&](auto a,auto b){
-            const auto sa=candidates[a].scores[metrics[m]],sb=candidates[b].scores[metrics[m]];
-            return sa==sb?a<b:sa>sb;
-        });
-        best[m]=order.front();
-        for(auto it=order.begin();it!=end;++it)if(seen.insert(key(candidates[*it].pose)).second)
-            shortlist.push_back(candidates[*it]);
-    }
-    std::vector<lunar::SimilarityPose> poses;
-    for(const auto& c:shortlist)poses.push_back(c.pose);
+    const auto search=lunar::experiment::search_frame_fusion(query,map,frame,image,observations,fitted,visibility);
+    const auto& [candidates,fusion,best,selected]=search;
     auto image_scores=[&](std::span<const lunar::SimilarityPose> values){
         return visibility?lunar::visible_gradient_scores(map.image,frame,values,*visibility):lunar::unsigned_gradient_scores(map.image,frame,values);
     };
-    const auto scores=image_scores(poses);
-    if(scores.front()!=image.similarity)throw std::runtime_error("image score differs from search");
-    std::vector<lunar::FusionCandidate> fusion;
-    for(std::size_t i=0;i<shortlist.size();++i)if(std::isfinite(scores[i]))fusion.push_back({shortlist[i],scores[i]});
-    if(fusion.empty())throw std::runtime_error("no finite image scores");
-    const auto selected=lunar::select_fusion(fusion,gate);
     const auto best_image_score=fusion[selected[0]].image_score;
     const auto admitted=std::count_if(fusion.begin(),fusion.end(),[&](const auto& c){return c.image_score>=best_image_score-gate;});
     auto row=[&](std::string_view method,const lunar::FusionCandidate& chosen){

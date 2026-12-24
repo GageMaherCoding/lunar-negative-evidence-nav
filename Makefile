@@ -421,7 +421,7 @@ geographic-fresh-replay: geographic-alignment-replay
 	cmp results/geographic-fresh/paired-comparison.json build/geographic-fresh-replay/paired-comparison.json
 
 FUSION_SOURCES = $(CRATER_POSE_COMMON) src/pgm.cpp src/repeat_data.cpp src/synthetic.cpp src/fusion.cpp src/confidence.cpp src/fusion_benchmark.cpp
-FUSION_DEPS = $(CRATER_POSE_DEPS) src/frame_case_io.hpp src/repeat_calibration.hpp include/lunar/fusion.hpp include/lunar/confidence.hpp src/confidence_model_io.hpp
+FUSION_DEPS = $(CRATER_POSE_DEPS) src/frame_case_io.hpp src/repeat_calibration.hpp include/lunar/fusion.hpp include/lunar/confidence.hpp src/confidence_model_io.hpp src/frame_fusion.hpp
 .PHONY: fusion-evaluate fusion-test fusion-sanitize
 all: build/fusion_benchmark
 check: build/fusion_benchmark
@@ -630,3 +630,21 @@ calibrated-confidence-replay: visibility-replay second-visibility-replay spatial
 calibrated-confidence-sanitize: calibrated-confidence-replay
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(FUSION_SOURCES) -o build/fusion_confidence_san
 	FUSION_BENCHMARK=./build/fusion_confidence_san sh scripts/replay_confidence_navigation.sh
+
+# Sequential camera experiment with bounded motion-only fallback.
+TRAJECTORY_SOURCES = $(filter-out src/fusion_benchmark.cpp,$(FUSION_SOURCES)) src/tracking.cpp src/trajectory_benchmark.cpp
+TRAJECTORY_DEPS = $(FUSION_DEPS) include/lunar/tracking.hpp src/trajectory.hpp
+build/trajectory_benchmark: $(TRAJECTORY_SOURCES) $(TRAJECTORY_DEPS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(TRAJECTORY_SOURCES) -o $@
+check: build/trajectory_benchmark
+
+.PHONY: tracking-test tracking-sanitize
+build/tracking_test: src/tracking.cpp src/synthetic.cpp tests/tracking_test.cpp $(TRAJECTORY_DEPS) | build
+	$(CXX) $(CPPFLAGS) -Isrc $(CXXFLAGS) src/tracking.cpp src/synthetic.cpp src/scoring.cpp src/registration.cpp tests/tracking_test.cpp -o $@
+tracking-test: build/tracking_test
+	./build/tracking_test
+tracking-sanitize: | build
+	$(CXX) $(CPPFLAGS) -Isrc $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer src/tracking.cpp src/synthetic.cpp src/scoring.cpp src/registration.cpp tests/tracking_test.cpp -o build/tracking_test_san
+	./build/tracking_test_san
+test: tracking-test
+sanitize: tracking-sanitize
