@@ -648,3 +648,33 @@ tracking-sanitize: | build
 	./build/tracking_test_san
 test: tracking-test
 sanitize: tracking-sanitize
+
+.PHONY: trajectory-test trajectory-replay trajectory-sanitize trajectory-inspector
+trajectory-test:
+	python3 scripts/test_trajectory.py
+test: trajectory-test
+
+trajectory-replay: geographic-alignment-replay second-geographic-replay build/trajectory_benchmark trajectory-test
+	for study in highland_reiner march_impact; do \
+	  if [ "$$study" = highland_reiner ]; then data=build/geographic-alignment-replay/data; seq=6; else data=build/second-geographic-replay/aligned; seq=4; fi; \
+	  root=build/trajectory-replay/$$study; recorded=results/trajectory/$$study; \
+	  ./build/trajectory_benchmark "$$data" "$$root/raw" export && \
+	  python3 scripts/prepare_trajectory.py "$$root/raw" "$$root/frames" "$$seq" --replay "$$recorded" && \
+	  ./build/trajectory_benchmark "$$data" "$$root/frames" evaluate results/calibrated-confidence/confidence-models.tsv && \
+	  cmp "$$recorded/trajectory-cases.csv" "$$root/frames/trajectory-cases.csv" && \
+	  cp "$$root/frames/trajectory-cases.csv" "$$root/trajectory-cases.csv" || exit 1; \
+	done
+	python3 scripts/summarize_trajectory.py build/trajectory-replay build/trajectory-replay/trajectory-summary.json
+	cmp results/trajectory/trajectory-summary.json build/trajectory-replay/trajectory-summary.json
+
+trajectory-sanitize: trajectory-replay
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer $(TRAJECTORY_SOURCES) -o build/trajectory_benchmark_san
+	for study in highland_reiner march_impact; do \
+	  if [ "$$study" = highland_reiner ]; then data=build/geographic-alignment-replay/data; else data=build/second-geographic-replay/aligned; fi; \
+	  ./build/trajectory_benchmark_san "$$data" "build/trajectory-replay/$$study/frames" evaluate results/calibrated-confidence/confidence-models.tsv && \
+	  cmp "results/trajectory/$$study/trajectory-cases.csv" "build/trajectory-replay/$$study/frames/trajectory-cases.csv" || exit 1; \
+	done
+
+trajectory-inspector: trajectory-replay
+	python3 scripts/build_trajectory_inspector.py build/trajectory-replay build/geographic-alignment-replay/data build/second-geographic-replay/aligned docs/trajectory-inspector-template.html build/trajectory-inspector.html
+	node scripts/test_trajectory_inspector.mjs build/trajectory-inspector.html

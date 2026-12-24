@@ -15,17 +15,23 @@ SCHEDULE = ("original", "original", "interior", "double_noise", "blackout",
 
 def prepare(source, destination, sequences):
     destination.mkdir(parents=True, exist_ok=True)
-    rows = list(csv.DictReader((source / "sequence.csv").open()))
+    with (source / "sequence.csv").open() as manifest:
+        rows = list(csv.DictReader(manifest))
     if len(rows) != sequences * len(SCHEDULE) or len({r["frame"] for r in rows}) != len(rows):
         raise ValueError("Unexpected sequence frame count")
     data = {}
     eligible = []
+    groups = {}
     for row in rows:
         name = row["frame"]
         step = int(row["trial"])
         condition = row["condition"]
-        if condition != SCHEDULE[step]:
+        if not 0 <= step < len(SCHEDULE) or condition != SCHEDULE[step]:
             raise ValueError("Unexpected sequence condition")
+        group = (row["pair"], row["query_side"])
+        if row["query_side"] not in ("a", "b") or name != f"{group[0]}_{group[1]}_seq_{step}" or not name.replace("_", "").isalnum():
+            raise ValueError("Invalid sequence frame ID")
+        groups.setdefault(group, set()).add(step)
         raw = (source / f"{name}.pgm").read_bytes()
         # Validate even the frame replaced by blackout.
         raw = spatial_damage(raw, name, "original")
@@ -38,6 +44,8 @@ def prepare(source, destination, sequences):
             eligible.append(row)
         data[name] = {"condition": condition, "pgm_sha256": hashlib.sha256(damaged).hexdigest(),
                       "detector_run": observable}
+    if len(groups) != sequences or any(steps != set(range(len(SCHEDULE))) for steps in groups.values()):
+        raise ValueError("Incomplete camera sequence")
     if len(eligible) != sequences * (len(SCHEDULE) - 1):
         raise ValueError("Unexpected detector input count")
     with (destination / "frames.csv").open("w", newline="") as sink:

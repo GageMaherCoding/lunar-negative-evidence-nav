@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar navigation | Sequence explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#11151a;--panel:#1a2128;--line:#34404a;--text:#edf0f2;--muted:#aebac4;--truth:#8fe5ca;--raw:#f1ac77;--track:#84bdf9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1200px;margin:auto;padding:24px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;letter-spacing:-.035em}h2{font-size:17px;margin:0 0 11px}p{margin:0 0 16px;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}.controls{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin:20px 0}label{display:grid;gap:6px;font-size:13px;color:var(--muted)}select,button,input{font:inherit;accent-color:var(--track)}select,button{padding:8px 11px;border:1px solid var(--line);border-radius:6px;background:#202933;color:var(--text)}button{cursor:pointer}input{width:160px}.layout{display:grid;grid-template-columns:minmax(270px,1.2fr) minmax(230px,.8fr);gap:16px}.map{position:relative;aspect-ratio:1;margin:auto;max-width:470px;background:#000}.map img,.map canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.camera{aspect-ratio:1;background:#000;max-width:300px;margin:auto}.camera img{width:100%;height:100%;display:block;image-rendering:pixelated}.camera img[hidden]{display:none}.legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:13px;color:var(--muted)}.swatch{width:12px;height:12px;display:inline-block;margin-right:5px;border-radius:2px}.truth{background:var(--truth)}.raw{background:var(--raw)}.track{background:var(--track)}.status{margin:12px 0;font-size:19px;font-weight:600}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.metric{background:#202933;padding:12px;border-radius:8px}.metric strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.small{font-size:13px;color:var(--muted)}.summary{margin-top:16px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}.timeline{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:14px}.timeline button{padding:8px 4px;font-size:13px}.timeline button[aria-current=true]{outline:2px solid var(--track)}.timeline button[data-source=motion_only]{background:#24415a}.timeline button[data-source=vision]{background:#22463f}.timeline button[data-source=unavailable]{background:#382e32}.footnote{margin-top:18px}.selected{color:var(--track);font-weight:600}@media(max-width:760px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.controls{gap:12px}main{padding:14px}.panel{padding:12px}table{font-size:12px}th,td{padding:6px 3px}}
+</style>
+</head>
+<body><main>
+<h1>Follow a lunar camera through a blackout</h1>
+<p>Ten simulated camera paths over real orbital photographs. Estimated paths are drawn only where the method provides a location.</p>
+<div class="controls">
+<label>Terrain and camera pass<select id="sequence"></select></label>
+<label>Tracking strategy<select id="method"><option value="track_base">Detected-crater confidence</option><option value="track_absence">Including missing craters</option></select></label>
+<label>Camera frame <span id="stepLabel">1 / 9</span><input id="step" type="range" min="0" max="8" value="0" step="1"></label>
+<button id="previous" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button><button id="play">Play sequence</button>
+</div>
+<div class="layout">
+<section class="panel"><h2>Reference terrain and camera path</h2>
+<div class="map"><img id="map" alt="Reference lunar orbital photograph"><canvas id="paths" width="512" height="512" aria-label="True, raw camera and tracked path overlays"></canvas></div>
+<div class="legend"><span><i class="swatch truth"></i>Known path</span><span><i class="swatch raw"></i>Raw camera</span><span><i class="swatch track"></i>Tracked pose</span></div>
+<div class="small">Paths through the selected frame; square outlines mark current camera footprints. Gaps mean no estimate was emitted.</div>
+</section>
+<section class="panel"><h2 id="condition">Camera view</h2><div class="camera"><img id="camera" alt="Simulated camera view of the Moon"></div>
+<div class="status" id="status" aria-live="polite"></div>
+<p id="explanation"></p>
+<div class="metrics"><div class="metric"><span class="small">Center error</span><strong id="error">—</strong><span class="small">map pixels</span></div><div class="metric"><span class="small">Camera confidence</span><strong id="confidence">—</strong><span class="small">model estimate</span></div><div class="metric"><span class="small">Motion-only age</span><strong id="age">—</strong><span class="small">frames, max 2</span></div></div>
+<div class="small">Frame-by-frame output source</div><div id="timeline" class="timeline"></div>
+</section></div>
+<section class="panel summary"><h2>All 90 frames</h2>
+<table><thead><tr><th>Method</th><th>Correct</th><th>Wrong</th><th>No estimate</th></tr></thead><tbody id="totals"></tbody></table>
+<p class="small footnote">Correct means position within 4 map pixels, rotation within 7.5°, and scale within 12.5%. These are generated flat-map views, not real descent footage or measured spacecraft motion. Camera confidence is not a safety guarantee.</p>
+</section></main>
+<script>
+const DATA=/*SEQUENCE_DATA*/;
+const $=id=>document.getElementById(id);
+const labels={vision_raw:"Raw camera",vision_base:"Confidence: detected",vision_absence:"Confidence: + missing",track_base:"Tracking: detected",track_absence:"Tracking: + missing"};
+const descriptions={original:"Unaltered camera",interior:"Interior obstruction",double_noise:"Two obstructions + noise",blackout:"Complete blackout"};
+const colors={truth:"#8fe5ca",vision_raw:"#f1ac77",track:"#84bdf9"};
+const pose=(row,prefix)=>row[prefix+"x"]===""?null:["x","y","roll","scale"].map(k=>Number(row[prefix+k]));
+const select=$("sequence");
+for(const [key,s] of Object.entries(DATA.sequences)){const o=document.createElement("option");o.value=key;o.textContent=s.pair.replace("holdout_","").replaceAll("_"," ")+" · pass "+s.side.toUpperCase();select.append(o)}
+for(const m of DATA.methods){const tr=document.createElement("tr");const c=DATA.summary.overall[m];for(const v of [labels[m],c.correct,c.wrong,c.unavailable]){const td=document.createElement("td");td.textContent=v;tr.append(td)}tr.dataset.method=m;$("totals").append(tr)}
+function drawPath(ctx,poses,color,dashed=false){
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.5;ctx.setLineDash(dashed?[6,4]:[]);
+  ctx.beginPath();let started=false;
+  for(const p of poses){if(!p){started=false;continue}const [x,y]=p;if(started)ctx.lineTo((x+.5)*2,(y+.5)*2);else{ctx.moveTo((x+.5)*2,(y+.5)*2);started=true}}
+  ctx.stroke();ctx.setLineDash([]);
+  for(const p of poses){if(!p)continue;ctx.beginPath();ctx.arc((p[0]+.5)*2,(p[1]+.5)*2,3,0,Math.PI*2);ctx.fill()}
+}
+function footprint(ctx,p,color,dashed=false){
+  if(!p)return;ctx.save();ctx.translate((p[0]+.5)*2,(p[1]+.5)*2);ctx.rotate(p[2]*Math.PI/180);
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dashed?[7,4]:[]);const width=96*p[3]*2;ctx.strokeRect(-width/2,-width/2,width,width);ctx.restore();
+}
+function render(){
+  const s=DATA.sequences[select.value],step=Number($("step").value),method=$("method").value,f=s.frames[step],r=f.methods[method],raw=f.methods.vision_raw;
+  if($("map").getAttribute("src")!==s.map)$("map").src=s.map;
+  $("camera").hidden=f.camera===null;if(f.camera)$("camera").src=f.camera;
+  $("stepLabel").textContent=(step+1)+" / 9";$("condition").textContent=descriptions[r.condition];
+  $("status").textContent=r.source==="unavailable"?"No location emitted":(r.source==="vision"?"Camera update":"Motion-only estimate")+(r.joint_success==="1"?" · correct":" · incorrect");
+  $("explanation").textContent=r.source==="vision"?"The visual estimate passed the fixed confidence threshold.":r.source==="motion_only"?"The camera was not trusted. The previous estimate was advanced using simulated motion.":"No accepted camera fix or the propagation limit was reached.";
+  $("error").textContent=r.center_error_px===""?"—":Number(r.center_error_px).toFixed(2);
+  const p=method==="track_base"?r.base_probability:r.absence_probability;
+  $("confidence").textContent=p===""?"—":(100*Number(p)).toFixed(1)+"%";
+  $("age").textContent=r.source==="unavailable"?"—":r.motion_frames;
+  const ctx=$("paths").getContext("2d");ctx.clearRect(0,0,512,512);
+  const frames=Array.from({length:step+1},(_,i)=>s.frames[i].methods);
+  drawPath(ctx,frames.map(m=>pose(m.vision_raw,"true_")),colors.truth);
+  drawPath(ctx,frames.map(m=>pose(m.vision_raw,"pred_")),colors.vision_raw,true);
+  drawPath(ctx,frames.map(m=>pose(m[method],"pred_")),colors.track);
+  footprint(ctx,pose(raw,"true_"),colors.truth);footprint(ctx,pose(raw,"pred_"),colors.vision_raw,true);
+  footprint(ctx,pose(r,"pred_"),colors.track,r.source==="motion_only");
+  $("timeline").replaceChildren();
+  for(let i=0;i<9;i++){const b=document.createElement("button");b.textContent=i+1;b.dataset.source=s.frames[i].methods[method].source;b.setAttribute("aria-current",String(i===step));b.title=descriptions[s.frames[i].methods[method].condition]+": "+b.dataset.source;b.addEventListener("click",()=>{$("step").value=i;render()});$("timeline").append(b)}
+  for(const tr of $("totals").children)tr.className=tr.dataset.method===method?"selected":"";
+}
+let timer;
+function stop(){if(timer){clearInterval(timer);timer=null}$("play").textContent="Play sequence"}
+function change(delta){$("step").value=Math.max(0,Math.min(8,Number($("step").value)+delta));render()}
+for(const id of ["sequence","method","step"])$(id).addEventListener("input",()=>{stop();render()});
+$("previous").addEventListener("click",()=>{stop();change(-1)});$("next").addEventListener("click",()=>{stop();change(1)});
+$("play").addEventListener("click",()=>{if(timer){stop();return}if(Number($("step").value)===8){$("step").value=0;render()}$("play").textContent="Pause";timer=setInterval(()=>{change(1);if(Number($("step").value)===8)stop()},850)});
+render();
+</script></body></html>

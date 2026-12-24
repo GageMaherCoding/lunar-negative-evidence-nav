@@ -1,0 +1,182 @@
+{
+  "holdout_march_368_a_seq_0": {
+    "condition": "original",
+    "pgm_sha256": "3570c77b5da6301fcc35b31ba66a09c9bb435c8afa25c6c4cc5563ebd8944ab2",
+    "detector_run": true
+  },
+  "holdout_march_368_a_seq_1": {
+    "condition": "original",
+    "pgm_sha256": "0131048db5d19c878c64f376e3c1b065de28d7fd3a86e8ade3c8e7e138e7edf6",
+    "detector_run": true
+  },
+  "holdout_march_368_a_seq_2": {
+    "condition": "interior",
+    "pgm_sha256": "983c8efdbd9d1a1cd0cc617dc674b5d51042c3382dfe42fafb971adf4ab2dce6",
+    "detector_run": true
+  },
+  "holdout_march_368_a_seq_3": {
+    "condition": "double_noise",
+    "pgm_sha256": "67a5480c4c3c7dbd6074148ab20ba5616c01c6887b13b2dcdca6971482103bb9",
+    "detector_run": true
+  },
+  "holdout_march_368_a_seq_4": {
+    "condition": "blackout",
+    "pgm_sha256": "810a7f5f68d10817a41e3055248d6281df63c7f93a89b4ffad23515695deaa11",
+    "detector_run": false
+  },
+  "holdout_march_368_a_seq_5": {
+    "condition": "double_noise",
+    "pgm_sha256": "9aab6e7fb452ebda8ebdc1f0a2a7193837e28835877474e01a151578ef7736e4",
+    "detector_run": true
+  },
+  "holdout_march_368_a_seq_6": {
+    "condition": "interior",
+    "pgm_sha256": "32534813b2314f2c728128c8cee4f0f902edbdb4690ddc4e1c326af67e93fe60",
+    "detector_run": true
+  },
+  "holdout_march_368_a_seq_7": {
+    "condition": "original",
+    "pgm_sha256": "9f5124657143fff76297df93a83cdf59260faf3e1c35ac8d74ea0531091923c4",
+    "detector_run": true
+  },
+  "holdout_march_368_a_seq_8": {
+    "condition": "original",
+    "pgm_sha256": "e2a686fd41943311c857983b01e97f27bcf67f79fb805536d827a2beaa817c0c",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_0": {
+    "condition": "original",
+    "pgm_sha256": "ee395a3a12d06972cbb12014c957e8ce71a39c25322e984c15fbf3c0bffb4235",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_1": {
+    "condition": "original",
+    "pgm_sha256": "4d00d5b9ac77713a8c349ccffcd1a0ab38152df4acb3905e0319721457f65c07",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_2": {
+    "condition": "interior",
+    "pgm_sha256": "4692a798a93ee1516f4ffb936df68953fa258f1bd72065c2c7bf27d128507b23",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_3": {
+    "condition": "double_noise",
+    "pgm_sha256": "f3fb8cc0fde7080221739012ec88f969602e224cb40f21afa3edd80d56613e3a",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_4": {
+    "condition": "blackout",
+    "pgm_sha256": "810a7f5f68d10817a41e3055248d6281df63c7f93a89b4ffad23515695deaa11",
+    "detector_run": false
+  },
+  "holdout_march_368_b_seq_5": {
+    "condition": "double_noise",
+    "pgm_sha256": "291d5c71dc35aee242f952e9570eba9c624f585df8d58502cb5f94540f5ec20e",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_6": {
+    "condition": "interior",
+    "pgm_sha256": "0a0d3b7cac976667c2bf0b94915d45531249f38e6f6c09948f6202f95abcbb3f",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_7": {
+    "condition": "original",
+    "pgm_sha256": "71325c6cd282881d1b133cedd1157979c72a8f65e3d0b1aa9bd9c1c930e94da5",
+    "detector_run": true
+  },
+  "holdout_march_368_b_seq_8": {
+    "condition": "original",
+    "pgm_sha256": "a7c6d7323ef5d35a45f971cc5be2ced5a8264bc81798740a893e0d9ae4d37707",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_0": {
+    "condition": "original",
+    "pgm_sha256": "ee31024766140e6e32f58bb30172e6bb33021da9decc44c41a23f24537b90b87",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_1": {
+    "condition": "original",
+    "pgm_sha256": "64f523dd390132d6603cc8f7eeb54e1508227f54588c76ea9ae1bc430052470c",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_2": {
+    "condition": "interior",
+    "pgm_sha256": "fb19685cf579afebb2ae7ae37184718cb45184304189752fa5b41834777a0213",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_3": {
+    "condition": "double_noise",
+    "pgm_sha256": "0ba379b2a9c279f876426cb4f0399878b39450131af58ce1a0053dc60253b35f",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_4": {
+    "condition": "blackout",
+    "pgm_sha256": "810a7f5f68d10817a41e3055248d6281df63c7f93a89b4ffad23515695deaa11",
+    "detector_run": false
+  },
+  "holdout_march_370_a_seq_5": {
+    "condition": "double_noise",
+    "pgm_sha256": "2186f508f64744475eb305d9abc77b0e8bc9125371d8efe877c25aa00ffdc678",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_6": {
+    "condition": "interior",
+    "pgm_sha256": "bdac0cdd39a71938f31d5d7c3890ba34fcfcb47da4564dab03577fb59f80aadf",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_7": {
+    "condition": "original",
+    "pgm_sha256": "2533db9ab0cd0588b623ffda2ff7f2b29c1efe14fed0b8821344c327c4bfbc08",
+    "detector_run": true
+  },
+  "holdout_march_370_a_seq_8": {
+    "condition": "original",
+    "pgm_sha256": "bbe0d7b9794e9468ebf8a4a39d99113c8ae1575c46ffdb4e36e7a7183a7fec72",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_0": {
+    "condition": "original",
+    "pgm_sha256": "f6b7f97c065fc33521a1b06674a057d73075a347109508ea1104de68ebd81879",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_1": {
+    "condition": "original",
+    "pgm_sha256": "696a32a5f84302ea0dc10d949706b474ac43a1c5a445b07206d6db5e2dd3b3f2",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_2": {
+    "condition": "interior",
+    "pgm_sha256": "2e1a45645597bd29b212fc2453446d9716c38141482e24ce13d0085a9d28ae95",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_3": {
+    "condition": "double_noise",
+    "pgm_sha256": "3e4189c7adc14a43ca0d22e17876746004f8e224197ca55916754f7c5a8441af",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_4": {
+    "condition": "blackout",
+    "pgm_sha256": "810a7f5f68d10817a41e3055248d6281df63c7f93a89b4ffad23515695deaa11",
+    "detector_run": false
+  },
+  "holdout_march_370_b_seq_5": {
+    "condition": "double_noise",
+    "pgm_sha256": "952ca06941b13f2b9702266ab6b8dae2d2cd414ad38db0aed07ef8b1cdb48dbd",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_6": {
+    "condition": "interior",
+    "pgm_sha256": "01a95c834153f43e09ff9231813bf0c7810a0caa673dde6e10b3fea4bcbf5d35",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_7": {
+    "condition": "original",
+    "pgm_sha256": "f4bb0b591324fa7e8b77c34a85d51a2e507b059caa02a030482a4c3c6928daef",
+    "detector_run": true
+  },
+  "holdout_march_370_b_seq_8": {
+    "condition": "original",
+    "pgm_sha256": "b469cd6ce6fe28073da1ce4bac4a9be94edd75b2963f750e5e88449ec02733b9",
+    "detector_run": true
+  }
+}

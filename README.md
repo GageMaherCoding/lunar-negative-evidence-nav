@@ -6,7 +6,9 @@ A camera-based navigation system compares visible terrain with a known map.
 If we expect a crater but cannot find it, perhaps our estimated location is
 wrong. Or perhaps shadows, camera damage, or limitations of the detector
 prevent us from seeing it. This project investigates how to distinguish
-those situations.
+those situations. **Our experiments found that accounting for camera
+visibility and uncertainty helped navigation, but using missing craters as
+additional evidence did not reliably improve it.**
 
 We use real photographs from the Lunar Reconnaissance Orbiter Camera (LROC)
 to generate camera views taken from different positions, orientations, and
@@ -28,6 +30,9 @@ navigation system.
 4. **Compare detected and missing evidence.** Test whether giving weight to
    craters that should have been seen but were not detected helps choose or
    reject a location.
+5. **Track the camera between photographs.** Use a trusted camera estimate
+   when available; otherwise advance the last location using simulated motion
+   for at most two frames, then report that the location is unknown.
 
 A **camera pose** includes the position, rotation, and scale (how much
 terrain appears in the photograph). A pose counts as correct when those
@@ -35,33 +40,32 @@ three errors are at most 4 map pixels, 7.5 degrees, and 12.5%, respectively.
 
 ## What we found
 
-![Correct camera poses comparing column visibility and spatial masks across 40 new generated views](results/spatial-visibility/spatial-comparison.png)
+![Correct, wrong and unavailable navigation estimates over ten simulated camera sequences](results/trajectory/trajectory-comparison.png)
 
-- **Partial camera obstructions are now handled explicitly.** On 40 fresh
-  views across the five recent study tiles, the new spatial mask and adapted
+- **Tracking improved the number of correct estimates without increasing
+  wrong outputs.** Across ten simulated paths (90 frames), the detected-crater
+  tracker returned 62 correct, none wrong and 28 unavailable, compared with
+  58 correct, 22 wrong and 10 unavailable for raw camera navigation.
+  Seven of ten complete camera blackouts received a correct motion-only
+  estimate. [Continuous navigation study](docs/trajectory-results.md)
+- **Partial camera obstructions are handled explicitly.** On 40 fresh
+  views across five study tiles, identifying blocked regions and adapting the
   detector recovered 30/40 poses with an interior obstruction (previously
   3/40) and 16/40 with two obstructions and noise (previously 2/40).
-  Original-image success stayed 37/40. [Spatial mask study](docs/spatial-visibility-results.md)
+  Unaltered-image success stayed 37/40. [Spatial mask study](docs/spatial-visibility-results.md)
 - **Image and crater information work better together.** On two previously
-  unused March 17 Impact tiles, the combined method recovered 13/16 poses,
+  unused March 17 Impact tiles, the combined method recovered 13/16 poses
   versus 8/16 using image matching alone.
-- **Distinguishing missing image regions from missing craters is useful.**
-  In March 17 Impact, accounting for digital obstructions and adapting the
-  crater detector increased correct poses from 4/16 to 10/16 with added
-  noise, and 2/16 to 10/16 when the middle third was blocked. Clean-image
-  accuracy remained 13/16.
-- **The original hypothesis remains unproven.** Including missing craters
-  did not outperform the detected-only combined method. In an exploratory
-  confidence comparison, accepting 90 of 120 repeated-condition estimates
-  produced seven wrong accepted estimates using detected craters alone,
-  versus nine when missing craters were included. A separate fitted
-  confidence model also transferred worse when given missing-crater
-  features: at a fixed cutoff, it accepted 20 wrong test estimates versus
-  none for the detected-only model. [Single-frame confidence study](docs/calibrated-confidence-results.md)
+- **The original hypothesis remains unproven.** Adding missing-crater
+  information to the confidence model accepted more wrong estimates on
+  previously unseen generated camera views. The same pattern continued
+  in the sequence experiment: the missing-crater tracker returned
+  62 correct and 12 wrong estimates.
+  [Single-frame confidence study](docs/calibrated-confidence-results.md)
 - **Map alignment matters.** Correcting independently measured shifts
   between crater coordinates and lunar photos improved crater-based
-  navigation from 0/24 to 20/24 on fresh camera views of Highland and
-  Reiner Gamma. Image matching alone recovered 22/24.
+  navigation from 0/24 to 20/24 on fresh views of Highland and Reiner Gamma.
+  Image matching alone recovered 22/24.
 
 These experiments reuse underlying camera poses across conditions. The
 March tiles are new to the navigation algorithm, but may have been used
@@ -75,23 +79,24 @@ spacecraft navigation performance.
 
 ## See it in action
 
-The offline visual inspector displays actual orbital photographs and
-generated camera input, detected craters, the known and estimated camera
-footprints, success counts for alternative methods, and experimental confidence estimates on the adapted method. Choose a location,
-camera pose, damage condition, or navigation method to see how the result
-changes.
+The offline sequence explorer shows real lunar terrain, the generated camera
+view, known and estimated camera paths, and the moments when vision is
+trusted, motion is used alone, or the system withholds a location. Replay
+any of the ten sequences or compare the two tracking strategies.
 
 With the repository cloned, a compiler, Make, Python with NumPy, and
 Node.js available:
 
 ```sh
-make spatial-inspector NUMPY_PYTHON=python3
-open build/spatial-inspector.html  # macOS
+make trajectory-inspector NUMPY_PYTHON=python3
+open build/trajectory-inspector.html  # macOS
 ```
 
 On another operating system, open the generated HTML in your browser.
 The supplied data files and recorded detector outputs mean this does not
 require downloading the neural-network model or lunar photographs.
+For a detailed single-frame comparison, run
+`make spatial-inspector NUMPY_PYTHON=python3` instead.
 
 ## Reproduce the research
 
@@ -117,6 +122,7 @@ GitHub Actions runs the same checks on Ubuntu.
 | `make spatial-replay NUMPY_PYTHON=python3` | Spatial masks for partial-height obstructions |
 | `make pose-confidence-replay` | Missing evidence as a confidence signal |
 | `make calibrated-confidence-replay NUMPY_PYTHON=python3` | Fit and transfer a single-frame trust estimate |
+| `make trajectory-replay NUMPY_PYTHON=python3` | Track a moving camera through obstructions and blackout |
 
 For the earliest repeat-pass image experiments, prepare the larger data
 set with the companion [lunar crater illumination project](https://github.com/GageMaherCoding/lunar-crater-illumination)
@@ -143,6 +149,7 @@ recorded before measuring results), raw results, and reproduction steps.
 | [include/lunar/visibility.hpp](include/lunar/visibility.hpp) | Identify unusable portions of a digital camera frame |
 | [scripts/infer_frame_detections.py](scripts/infer_frame_detections.py) | Prepare camera images and run or replay the crater detector |
 | [src/confidence.cpp](src/confidence.cpp) | Predict confidence from a pose’s image and crater scores |
+| [src/tracking.cpp](src/tracking.cpp) | Carry a trusted location forward briefly when vision is unavailable |
 | [tests/](tests/) | Deterministic checks of the navigation methods |
 
 ## Limitations and next steps
@@ -150,10 +157,11 @@ recorded before measuring results), raw results, and reproduction steps.
 - Evaluate more lunar regions and imagery held out from detector training.
 - Handle real sensor noise, natural shadows, arbitrary obstacles, and
   uncertain crater associations instead of relying on digital zero pixels.
-- Prospectively validate the single-frame confidence model on independently
-  collected imagery and realistic motion sequences.
-- Add lunar elevation and a physical camera model to estimate full
-  three-dimensional motion; test simulated descent sequences.
+- Validate camera confidence on independently collected imagery. One Reiner
+  sequence never achieved a confident fix, and tracking remained unavailable.
+- Add lunar elevation, a physical camera model, and realistic motion sensor
+  measurements for a three-dimensional descent simulation. Our current
+  tracker uses simulated relative motion in map coordinates.
 - Compare the method with stronger published navigation approaches and
   validate its novel contribution. Negative evidence and crater-based
   navigation are not new research areas by themselves.

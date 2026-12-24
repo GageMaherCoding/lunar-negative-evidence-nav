@@ -96,3 +96,16 @@ On forty fresh poses over the five previously examined tiles, the spatial mask a
 ### 18. Fit a single-frame confidence model
 
 A simple logistic model fitted on the Highland/Reiner blank-column study accepted 94 correct and no incorrect estimates across 168 recorded test cases at a fixed estimated-probability cutoff of 0.8. Adding missing-crater features accepted 20 incorrect estimates and five more correct estimates; its apparent training improvement did not transfer. These test cases reuse 56 underlying generated camera poses. The cutoff is not a validated safety rate. [Protocol](calibrated-confidence-protocol.md) · [Results](calibrated-confidence-results.md)
+
+### 19. Track a moving camera through complete loss of imagery
+
+Ten new nine-frame sequences on the five previously studied tiles tested a
+shrinking flat-map camera footprint, digital obstructions, added noise, and
+complete camera blackout. At the frozen confidence cutoff, detected-crater
+tracking with a two-frame simulated-motion fallback emitted 62 correct and
+zero wrong estimates, withholding 28. Raw camera navigation emitted 58
+correct, 22 wrong and ten unavailable. Seven of ten blackout frames received
+correct motion-only estimates. Adding missing-crater confidence features
+failed the predefined criterion (62 correct, 12 wrong). One nine-frame
+Reiner sequence remained unavailable throughout. [Protocol](trajectory-protocol.md) ·
+[Results and replay](trajectory-results.md)
